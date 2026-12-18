@@ -1,9 +1,9 @@
 ---
-name: build
+name: asmeant-build
 description: Builds an Asmeant slice one task card at a time. Dispatches a fresh executor in its own worktree for each task card, has a fresh reviewer check the result against the task card, then opens the pull request into the slice branch, merges it and ticks the slice issue. Use after plan has written the task cards and opened the slice issue. Never merges into the base branch.
 ---
 
-# build
+# asmeant-build
 
 Works through a slice's task cards, in order. The method explains why: [build](../../method/asmeant.md#the-loop), [branches and merges](../../method/asmeant.md#branches-and-merges) and [stop and hand back](../../method/asmeant.md#stop-and-hand-back). Links in this file are relative to it.
 
@@ -12,7 +12,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 ## Before you start
 
 - Read `asmeant.json`, the slice issue's task-card checklist, and the task-card folder `paths.taskCards/NN-topic/`.
-- If there is no slice issue or no task cards, stop and offer `plan`.
+- If there is no slice issue or no task cards, stop and offer `asmeant-plan`.
 - Pick the first unticked task card on the checklist. Every task card it depends on must already be merged into the slice branch.
 
 ## Steps, for each task card
@@ -30,10 +30,10 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 6. **Tick and tidy.** Tick the task card on the slice issue, with the pull request number. Remove the worktree. Go on to the next task card.
 
 7. **Hand-backs.** When an executor or reviewer hands back:
-   - If the task card is wrong or too big, send it back to `plan` to be rewritten or split. Never give it to a bigger model to push through.
+   - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.
    - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, then go on.
 
-When every task card is ticked, offer `prove`.
+When every task card is ticked, offer `asmeant-prove`.
 
 ## Stop and ask
 

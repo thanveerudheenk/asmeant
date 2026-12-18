@@ -1,6 +1,6 @@
 # Asmeant in Codex
 
-Codex reads Agent Skills, so the seven Asmeant skills work there as they are: `$setup`, `$frame`, `$shape`, `$plan`, `$build`, `$prove` and `$close`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
+Codex reads Agent Skills, so the seven Asmeant skills work there as they are: `$asmeant-setup`, `$asmeant-frame`, `$asmeant-shape`, `$asmeant-plan`, `$asmeant-build`, `$asmeant-prove` and `$asmeant-close`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
 
 ## Install the whole set, not single skills
 
@@ -10,7 +10,7 @@ Codex looks for skills in a `.agents/skills/` folder, in the project or in your 
 
 ```text
 .agents/
-├── skills/      setup, frame, shape, plan, build, prove, close
+├── skills/      asmeant-setup, asmeant-frame … asmeant-close
 ├── method/
 ├── templates/
 └── schema/
@@ -40,19 +40,21 @@ Restart Codex if the skills do not show up. Type `$` or run `/skills` to see the
 
 ## Skills that share a name
 
-Codex calls a skill by its bare name. If another skill has the same name, such as a project's own `plan`, Codex shows both and does not choose between them by any rule. When we tried it, the model picked the skill nearer the current folder. Run `/skills` to check for duplicates. To turn one off, add an entry to `~/.codex/config.toml`:
+Codex calls a skill by its bare name. If two skills have the same name, Codex shows both and does not choose between them by any rule. When we tried it, the model picked the skill nearer the current folder. That is why every Asmeant skill starts with `asmeant-`: a project's own skill called `plan` or `build` cannot run in place of `$asmeant-plan` or `$asmeant-build`.
+
+Two copies of Asmeant can still clash, for example one in the project's `.agents/` folder and an older one in your home folder. Run `/skills` to check for duplicates. To turn one off, add an entry to `~/.codex/config.toml`:
 
 ```toml
 [[skills.config]]
-path = "/path/to/the/other/plan/SKILL.md"
+path = "/path/to/the/other/asmeant-plan/SKILL.md"
 enabled = false
 ```
 
-`$setup`, `$frame`, `$build` and `$close` run only when you ask for them by name. Their `agents/openai.yaml` turns off implicit use, because they write project-wide files, merge pull requests, or open one into the base branch.
+`$asmeant-setup`, `$asmeant-frame`, `$asmeant-build` and `$asmeant-close` run only when you ask for them by name. Their `agents/openai.yaml` turns off implicit use, because they write project-wide files, merge pull requests, or open one into the base branch.
 
 ## The AGENTS.md section
 
-Run `$setup` in the project. Among other things, it writes the Asmeant section into the project's `AGENTS.md`, between the `<!-- asmeant:start -->` and `<!-- asmeant:end -->` markers, from [the template](../templates/agents-md-section.md). Codex reads `AGENTS.md` from the project root down to the current folder, so every Codex session in the project sees the rules.
+Run `$asmeant-setup` in the project. Among other things, it writes the Asmeant section into the project's `AGENTS.md`, between the `<!-- asmeant:start -->` and `<!-- asmeant:end -->` markers, from [the template](../templates/agents-md-section.md). Codex reads `AGENTS.md` from the project root down to the current folder, so every Codex session in the project sees the rules.
 
 ## No guard hook: the rules are followed as written
 
@@ -60,4 +62,4 @@ The guard hook is part of the Claude Code plugin, and it does not run in Codex. 
 
 Codex has hooks of its own, but they cannot yet ask the user, only block, so the guard is not ported to them.
 
-Even in Claude Code the hook is only a safety net ([configuration](../method/asmeant.md#configuration)). In Codex, branch protection on the base branch is the only thing that stops a push to it, so turn it on. `$setup` asks you to.
+Even in Claude Code the hook is only a safety net ([configuration](../method/asmeant.md#configuration)). In Codex, branch protection on the base branch is the only thing that stops a push to it, so turn it on. `$asmeant-setup` asks you to.

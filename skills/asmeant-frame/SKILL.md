@@ -1,17 +1,17 @@
 ---
-name: frame
-description: Interviews the owner, one question at a time, to write an Asmeant project brief, the first decision records and the first launch gate items, and ends at the Frame checkpoint, where the owner approves the brief. Use once per project, after setup and before the first slice, for a new idea or an existing codebase. Not for a project whose brief is already approved; use shape to start a slice.
+name: asmeant-frame
+description: Interviews the owner, one question at a time, to write an Asmeant project brief, the first decision records and the first launch gate items, and ends at the Frame checkpoint, where the owner approves the brief. Use once per project, after setup and before the first slice, for a new idea or an existing codebase. Not for a project whose brief is already approved; use asmeant-shape to start a slice.
 ---
 
-# frame
+# asmeant-frame
 
 Writes the project brief and takes it to the owner at Frame. The method explains why: [frame](../../method/asmeant.md#the-loop) and [the Frame checkpoint](../../method/asmeant.md#frame-checkpoint-0). Links in this file are relative to it.
 
 ## Before you start
 
 - Switch to the branch `asmeant/setup`, or make it from the base branch if it does not exist. Commit everything below on it.
-- Read `asmeant.json`. If it is missing, stop and offer `setup`.
-- Read the brief at `paths.brief`. If "Approved at Frame" has a date, stop: the project is framed, so offer `shape`. If a draft exists, carry on from it.
+- Read `asmeant.json`. If it is missing, stop and offer `asmeant-setup`.
+- Read the brief at `paths.brief`. If "Approved at Frame" has a date, stop: the project is framed, so offer `asmeant-shape`. If a draft exists, carry on from it.
 
 ## Steps
 
@@ -41,7 +41,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
    Never mark the checkpoint passed for the owner.
 
-8. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; without a code host, ask the owner to merge it. Never merge it yourself. Once it is merged, offer `shape` for the first slice on the slice map.
+8. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; without a code host, ask the owner to merge it. Never merge it yourself. Once it is merged, offer `asmeant-shape` for the first slice on the slice map.
 
 ## Stop and ask
 

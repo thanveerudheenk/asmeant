@@ -14,6 +14,7 @@ setup → frame → ★ FRAME: owner approves the project brief
           └───────────────────────── next slice from the slice map ────────────────────────┘
 ```
 
+- Each step is a skill named `asmeant-` and then the step, such as `asmeant-shape`. Run a step by that name.
 - Only the owner passes a checkpoint (★). Agents never mark one passed for them.
 - **shape** drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
 - **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
@@ -46,7 +47,7 @@ Stop and hand back when:
 - a Core task card cannot carry a protection that applies;
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
 
-An executor hands back to the lead agent. The lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. Leave the branch clean, with all work committed or none. A task card that stays stuck goes back to `plan`, to be rewritten or split, not to a bigger model.
+An executor hands back to the lead agent. The lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. Leave the branch clean, with all work committed or none. A task card that stays stuck goes back to `asmeant-plan`, to be rewritten or split, not to a bigger model.
 
 ### Where things live
 

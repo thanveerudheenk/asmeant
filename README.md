@@ -17,7 +17,27 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 ### Claude Code
 
-### Other agents
+Asmeant is not published yet, so install the plugin from a local copy of this repository. In Claude Code, run:
+
+```text
+/plugin install asmeant --marketplace <path-to-asmeant>
+```
+
+Once the repository is published on GitHub, the same command takes the repository instead of a path:
+
+```text
+/plugin install asmeant --marketplace <owner>/asmeant
+```
+
+`<owner>` is a placeholder until then. The skills appear as `/asmeant:asmeant-setup`, `/asmeant:asmeant-frame` and so on, and the guard hook turns on for any project that has an `asmeant.json`. Start in your project with `/asmeant:asmeant-setup`.
+
+### Codex
+
+Copy the skills, with the method, templates and schema beside them, into the project's `.agents/` folder. [Asmeant in Codex](adapters/codex.md) has the steps, and what replaces the guard hook.
+
+### Other agent tools
+
+Any tool that reads Agent Skills can run the skills. [Adapters](adapters/README.md) says what a page for another tool needs to cover.
 
 ## The method
 
@@ -25,15 +45,15 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 ## Skills
 
-Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `agents/openai.yaml` for Codex. The links inside a skill are relative, so keep the `skills/`, `method/`, `templates/` and `schema/` folders together.
+Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `agents/openai.yaml` for Codex. Each is named `asmeant-` and then its step, so it cannot be mixed up with another skill called `plan` or `build`. The links inside a skill are relative, so keep the `skills/`, `method/`, `templates/` and `schema/` folders together.
 
-- [setup](skills/setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
-- [frame](skills/frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
-- [shape](skills/shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
-- [plan](skills/plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
-- [build](skills/build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review, then one pull request into the slice branch.
-- [prove](skills/prove/SKILL.md): runs every scenario, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
-- [close](skills/close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
+- [asmeant-setup](skills/asmeant-setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
+- [asmeant-frame](skills/asmeant-frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
+- [asmeant-shape](skills/asmeant-shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
+- [asmeant-plan](skills/asmeant-plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
+- [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review, then one pull request into the slice branch.
+- [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
+- [asmeant-close](skills/asmeant-close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
 
 ## Templates
 

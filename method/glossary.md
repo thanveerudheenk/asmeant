@@ -20,7 +20,7 @@ The part of a slice's plan that says, in plain words, what the slice should do. 
 
 ## Contract
 
-The part of a slice doc that fixes what other code will rely on: the screens, routes and data shapes. The `shape` skill drafts it alongside the behaviour sheet, and a fresh reviewer checks one against the other. At Approve, the owner sees it as a plain summary of what users can do.
+The part of a slice doc that fixes what other code will rely on: the screens, routes and data shapes. The `asmeant-shape` skill drafts it alongside the behaviour sheet, and a fresh reviewer checks one against the other. At Approve, the owner sees it as a plain summary of what users can do.
 
 ## Core
 
@@ -40,7 +40,7 @@ The checklist of everything that must be done before the project goes public. It
 
 ## Project brief
 
-The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `frame` skill writes it once, and the `close` skill keeps it current.
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `asmeant-frame` skill writes it once, and the `asmeant-close` skill keeps it current.
 
 ## Slice
 

@@ -1,15 +1,15 @@
 ---
-name: shape
+name: asmeant-shape
 description: Starts the next slice of an Asmeant project. Collects the owner's own cases, checks earlier slice docs that overlap, drafts the behaviour sheet and contract, has a fresh reviewer check one against the other, and takes them to the owner at the Approve checkpoint. Use when the owner wants to start a slice and the project brief is approved. Does not write task cards; plan does that after Approve.
 ---
 
-# shape
+# asmeant-shape
 
 Starts a slice and takes it to the owner at Approve. The method explains why: [shape](../../method/asmeant.md#the-loop), [the Approve checkpoint](../../method/asmeant.md#approve-checkpoint-1) and [keeping slice docs current](../../method/asmeant.md#keeping-slice-docs-current). Links in this file are relative to it.
 
 ## Before you start
 
-- Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `frame`.
+- Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `asmeant-frame`.
 - Pick the slice: the first "Planned" row of the slice map, or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
 
@@ -39,7 +39,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 7. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
 
-8. **Commit and hand over.** Commit on the slice branch. Then offer `plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
+8. **Commit and hand over.** Commit on the slice branch. Then offer `asmeant-plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
 
 ## Stop and ask
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Asmeant: plan"
   short_description: "Write a slice's task cards and open its issue"
-  default_prompt: "Use $plan to write the task cards for the approved slice."
+  default_prompt: "Use $asmeant-plan to write the task cards for the approved slice."

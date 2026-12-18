@@ -1,16 +1,16 @@
 ---
-name: plan
-description: Turns an approved Asmeant slice into task cards, so that every behaviour-sheet row is a scenario check in some task card, has a fresh reviewer check them, and opens the slice issue. Use after the owner has approved a slice at Approve, or to rewrite or split a task card that build handed back. Not for a slice that is not yet approved; use shape for that.
+name: asmeant-plan
+description: Turns an approved Asmeant slice into task cards, so that every behaviour-sheet row is a scenario check in some task card, has a fresh reviewer check them, and opens the slice issue. Use after the owner has approved a slice at Approve, or to rewrite or split a task card that build handed back. Not for a slice that is not yet approved; use asmeant-shape for that.
 ---
 
-# plan
+# asmeant-plan
 
 Writes a slice's task cards and opens its slice issue. The method explains why: [plan](../../method/asmeant.md#the-loop) and [task cards](../../method/asmeant.md#task-cards). Links in this file are relative to it.
 
 ## Before you start
 
 - Read `asmeant.json`, the brief at `paths.brief`, and the slice doc at `paths.slices/NN-topic.md` on the slice branch `slice/NN-topic`.
-- If the slice doc's "Approved" line has no date, stop and offer `shape`.
+- If the slice doc's "Approved" line has no date, stop and offer `asmeant-shape`.
 - Work on the slice branch, and commit everything below on it.
 
 ## Steps
@@ -33,7 +33,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 7. **Commit, push and open the slice issue.** Commit on the slice branch and push it. Open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line, commit and push.
 
-8. **Hand over.** Offer `build`.
+8. **Hand over.** Offer `asmeant-build`.
 
 ## Stop and ask
 

@@ -1,9 +1,9 @@
 ---
-name: setup
-description: Prepares a repository for the Asmeant method. Writes asmeant.json, the docs folders, the Asmeant section of AGENTS.md and the launch gate, then offers frame. Use once per project, when the owner wants to start using Asmeant, or to add what an earlier setup left out. Not for starting a slice; use shape for that.
+name: asmeant-setup
+description: Prepares a repository for the Asmeant method. Writes asmeant.json, the docs folders, the Asmeant section of AGENTS.md and the launch gate, then offers asmeant-frame. Use once per project, when the owner wants to start using Asmeant, or to add what an earlier setup left out. Not for starting a slice; use asmeant-shape for that.
 ---
 
-# setup
+# asmeant-setup
 
 Prepares a project for Asmeant. The method explains each part: [the loop](../../method/asmeant.md#the-loop) and [configuration](../../method/asmeant.md#configuration). Links in this file are relative to it.
 
@@ -46,7 +46,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
 
 9. **Ask the owner to turn on branch protection** for the base branch on the code host: require a pull request before merging, and block force pushes. Say why in one sentence: the guard hook is a safety net, not a security boundary ([configuration](../../method/asmeant.md#configuration)). The owner does this; do not change repository settings yourself.
 
-10. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. Then offer to run `frame`.
+10. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. Then offer to run `asmeant-frame`.
 
 ## Stop and ask
 

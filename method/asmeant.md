@@ -42,7 +42,7 @@ The owner's time goes to the three checkpoints and to the decisions only they ca
 
 ## The loop
 
-Each step is an Agent Skill, so any agent that can read a `SKILL.md` file can run it. With the Claude Code plugin, they appear as `asmeant:setup`, `asmeant:frame` and so on.
+Each step is an Agent Skill, so any agent that can read a `SKILL.md` file can run it. Each skill is named `asmeant-` and then its step, such as `asmeant-shape`, so that another skill called `shape` or `plan` cannot run in its place without anyone noticing. With the Claude Code plugin, they appear as `asmeant:asmeant-setup`, `asmeant:asmeant-frame` and so on.
 
 ```text
 setup → frame → ★ FRAME: owner approves the project brief
@@ -53,7 +53,7 @@ setup → frame → ★ FRAME: owner approves the project brief
           └───────────────────────── next slice from the slice map ────────────────────────┘
 ```
 
-**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. Then it offers to run `frame`.
+**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. Then it offers to run `asmeant-frame`.
 
 **frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`).
 - It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
@@ -102,7 +102,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
-The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. What keeps the base branch safe is branch protection on the code host, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on.
+The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. What keeps the base branch safe is branch protection on the code host, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on.
 
 ## Checkpoints
 
@@ -224,7 +224,7 @@ Who hands back to whom:
 - An executor hands back to the lead agent.
 - The lead agent hands back to the owner, on the slice issue, when the question is one only the owner can answer.
 
-A task card that stays stuck goes back to `plan`, to be rewritten or split. It is not handed to a bigger model to push through.
+A task card that stays stuck goes back to `asmeant-plan`, to be rewritten or split. It is not handed to a bigger model to push through.
 
 A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. The agent leaves the branch clean, with all work committed or none, so the next agent can pick it up.
 

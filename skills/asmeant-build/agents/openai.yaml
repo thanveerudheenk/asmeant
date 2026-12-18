@@ -1,7 +1,7 @@
 interface:
   display_name: "Asmeant: build"
   short_description: "Build a slice's task cards one at a time"
-  default_prompt: "Use $build to build the next task card of this slice."
+  default_prompt: "Use $asmeant-build to build the next task card of this slice."
 
 policy:
   allow_implicit_invocation: false

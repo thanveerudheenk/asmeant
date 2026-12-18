@@ -1,9 +1,9 @@
 ---
-name: close
+name: asmeant-close
 description: Closes an Asmeant slice after the owner accepts it. Deletes the task-card folder, updates "Last verified" on every slice doc the slice touched, adds the slice's before-launch items to the launch gate, marks the slice done on the slice map, and opens the slice pull request for the owner to merge. Use only after the owner has accepted the slice at Accept.
 ---
 
-# close
+# asmeant-close
 
 Tidies an accepted slice and hands it to the owner to merge. The method explains why: [close](../../method/asmeant.md#the-loop), [docs by lifetime](../../method/asmeant.md#docs-by-lifetime) and [launch gate](../../method/asmeant.md#launch-gate). Links in this file are relative to it.
 
@@ -27,7 +27,7 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
 5. **Commit, push and open the slice pull request** from the slice branch into the base branch. Its description says "Closes #{slice issue}", what changed for users, and links to the acceptance pack and the slice doc. Ask the owner to merge it.
 
-6. **After the merge.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Then offer `shape` for the next slice on the slice map.
+6. **After the merge.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Then offer `asmeant-shape` for the next slice on the slice map.
 
 ## Stop and ask
 
