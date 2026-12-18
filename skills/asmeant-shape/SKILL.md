@@ -31,9 +31,9 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 5. **Fresh review.** Give the slice doc and the brief to a fresh agent that did not draft them. It checks that every expected outcome has a way to happen in the contract, and that nothing in the contract allows a must-never-happen row or breaks a rule. Fix what it finds, and review again until it passes. Write the date and result on the "Fresh review" line. If you cannot start a fresh agent, ask the owner to open a new session for the review; never review your own draft.
 
-6. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do". Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer. Then ask them to approve the behaviour sheet and the summary, or say what to change.
+6. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do". Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer, and write each answer in "Owner's answer" as it comes. Then ask them to approve the behaviour sheet and the summary, or say what to change.
    - On a change: update the sheet and the contract, run the fresh review again if the contract changed, then ask again.
-   - On approval, and only then: fill in the "Approved" line with today's date and the result, fill in "Owner's answer", copy each answer to "Decisions" with today's date, and write a decision record for each binding one.
+   - On approval, and only then: fill in the "Approved" line with today's date and the result, copy each answer to "Decisions" with today's date, and write a decision record for each binding one: a decision that later slices must also follow.
 
    Never mark the checkpoint passed for the owner.
 

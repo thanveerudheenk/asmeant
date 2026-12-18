@@ -16,7 +16,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 ## Steps
 
 1. **Pick the mode**, and tell the owner which one and why.
-   - **Greenfield:** there is no application code yet. Ask about every section of the brief.
+   - **Greenfield:** there is no application code yet. Ask about every section of the brief, and about the tools to build with, which become a decision record. Keep them in step with the verify command in `asmeant.json`.
    - **Existing codebase:** first read the code, README, docs, tests, schemas and CI. Draft every section you can from them, and mark each drafted answer "(researched: {file})". Ask only about the gaps and the answers you are unsure of.
 
 2. **Interview the owner, one question at a time**, working through the sections of [the brief template](../../templates/project.md) in order. Each question:
@@ -24,7 +24,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
    - comes with a recommended answer and a one-line reason, which the owner can accept or change;
    - waits for the answer before the next question.
 
-3. **Research before a policy question.** Before asking about refunds, returns, data retention, privacy, age limits, tax, or anything else that law or a provider's rules may decide, look it up. Put what you found in the recommendation, with sources. Until the owner confirms an answer, mark it "(researched: {source})" if it came from research, or "(guess)" if it is your own.
+3. **Research before a policy question.** Before asking about refunds, returns, data retention, privacy, age limits, tax, or anything else that law or a provider's rules may decide, look it up, for the place where the business operates; ask the owner where that is if you do not know. Put what you found in the recommendation, with sources. Until the owner confirms an answer, mark it "(researched: {source})" if it came from research, or "(guess)" if it is your own.
 
 4. **Write the brief** at `paths.brief` from the template, section by section as the answers come in. As the template says:
    - number the always-true rules R1, R2…, each one something a test could check;

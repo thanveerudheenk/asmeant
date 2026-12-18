@@ -106,7 +106,7 @@ All must pass before the pull request is opened:
 
 - [ ] `{verify command}` exits 0
 - [ ] Every scenario check above passes
-- [ ] No file outside "In scope" has changed: `git diff --name-only {slice branch}...HEAD`
+- [ ] No file outside "In scope" has changed, committed or not: `git diff --name-only {slice branch}` and `git status --short -uall` list only files in scope
 - [ ] Every new test that checks a rule names it by R number
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
 - [ ] {Any check specific to this task card}

@@ -1,0 +1,7 @@
+{
+  "baseBranch": "main",
+  "verifyCommand": "npm run verify",
+  "corePaths": ["src/db/**", "src/stock/**"],
+  "protectedPaths": ["asmeant.json"],
+  "gatedCommands": ["git push origin main", "git push --force", "git push -f"]
+}

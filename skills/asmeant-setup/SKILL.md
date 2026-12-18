@@ -21,7 +21,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
 
 2. **Make the setup branch.** Create `asmeant/setup` from the default branch, or switch to it if it already exists. Do everything below on it. See [branches and merges](../../method/asmeant.md#branches-and-merges).
 
-3. **Ask for the verify command.** One question, with a recommended answer and where it came from, such as "Recommended: `npm run verify`, from `package.json`." The command builds the project, runs every check and test, and exits 0 only when all pass. If no single command does that yet, recommend one that chains the ones you found.
+3. **Ask for the verify command.** One question, with a recommended answer and where it came from, such as "Recommended: `npm run verify`, from `package.json`." The command builds the project, runs every check and test, and exits 0 only when all pass. If no single command does that yet, recommend one that chains the ones you found. For a project with no code yet, recommend the command the project will use, such as `npm run verify`, and say that the first task card creates it.
 
 4. **Ask for the Core paths.** One question, with a recommended list of glob patterns and a reason for each. See [Core protections](../../method/asmeant.md#core-protections). For a project with no code yet, recommend an empty list, to fill in once Core code exists.
 
@@ -40,7 +40,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - No `AGENTS.md`: create it with the section.
    - `AGENTS.md` has both markers: show the difference, ask, then replace only the markers and what is between them.
    - `AGENTS.md` has no markers: ask, then add the section at the end.
-   - A `CLAUDE.md` that does not mention `AGENTS.md`: ask whether to add the line `@AGENTS.md`, so Claude Code reads it too.
+   - No `CLAUDE.md`, or one that does not mention `AGENTS.md`, and the owner uses Claude Code: ask whether to add the line `@AGENTS.md` to it, so Claude Code reads it too.
 
 8. **Create the launch gate** at `paths.launchGate` from [the template](../../templates/launch-gate.md). Fill in the project name, keep the first line (the outside review of Core), and delete the guidance and the example lines. If the file exists, leave it; if the outside review of Core is not on it, ask to add that line.
 
@@ -51,5 +51,5 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
 ## Stop and ask
 
 - The owner says no to changing a file: leave it, and say what is missing because of it.
-- There is no way to build or test the project, and the owner cannot name a verify command: stop, because `verifyCommand` is required.
+- The project has code but no way to build or test it, and the owner cannot name a verify command: stop, because `verifyCommand` is required.
 - An existing `asmeant.json` does not match the schema: show the problems, and ask before fixing them.

@@ -15,23 +15,25 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 ## Steps
 
-1. **Read what the task cards will need.** The slice doc, the decision records it names, `AGENTS.md`, and the code the slice will touch. Run the verify command and the test commands you will name, so the commands in each task card are checked, not guessed.
+1. **Read what the task cards will need.** The slice doc, the decision records it names, `AGENTS.md`, and the code the slice will touch. Run the verify command and the test commands you will name, so the commands in each task card are checked, not guessed. On a project with no code yet, the first task card creates them: check what you can, such as the runtime's version and the built-in tools the task cards rely on.
 
 2. **Split the work** into task cards in build order, each building part of the contract. Aim for about 400 changed lines per task card, tests included; past about 600, split it. Order them so the code builds after each one merges.
 
 3. **Write each task card** at `paths.taskCards/NN-topic/NN-topic.md` from [the template](../../templates/task-card.md), following its guidance:
    - **Planned at:** the slice branch's current short commit hash and today's date, so the executor's drift check works.
    - **Branches:** `slice/NN-topic` and `task/NN-topic/NN-topic`.
-   - **Core:** "yes" when any file in scope matches a pattern in `corePaths`. A Core task card names how it provides each Core protection that applies, and why it skips any other.
+   - **Core:** "yes" when any file in scope matches a pattern in `corePaths`. A Core task card names how it provides each Core protection that applies, and why it skips any other. If a task card creates code where a mistake does the most harm, such as money, stock, permissions or migrations, and no pattern matches it, ask the owner to add one to `corePaths` before you write the task cards.
+   - **Built by an earlier task card:** when a task card relies on code that an earlier task card in this slice creates, its "Current state" lists exactly what that task card promises (files, names, signatures and sample data), marked "built by task card NN", with a command the executor runs to check it before the first step.
+   - **Slice issue:** the issue does not exist yet; step 7 fills in its number.
    - Copy in the contract part, the rule texts and the current state. Never write "see the slice doc".
 
 4. **Cover every row.** Every expected outcome (B rows) and must-never-happen item (N rows) in the behaviour sheet becomes a scenario check in some task card. Make a list of row → task card, and fix any row without one.
 
 5. **Fill in the slice doc's "Task cards" table**, and add to its "Remaining risks" every Core protection a task card skips, with the reason.
 
-6. **Fresh review.** Give a fresh agent that did not write the task cards each task card on its own, and ask whether an agent that has never seen the project could do it with only that file and the code. Then give it the slice doc and every task card, and ask whether every B and N row is covered, and whether "Core" is right for each. Fix what it finds, and review again until it passes. If you cannot start a fresh agent, ask the owner to open a new session for the review.
+6. **Fresh review.** Give each task card on its own to a fresh agent that did not write the task cards, one agent per task card so it sees no other, and ask whether an agent that has never seen the project could do it with only that file and the code. Then give a fresh agent the slice doc and every task card, and ask whether every B and N row is covered, and whether "Core" is right for each. Fix what it finds, and review again until it passes. If you cannot start a fresh agent, ask the owner to open a new session for the review.
 
-7. **Commit, push and open the slice issue.** Commit on the slice branch and push it. Open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line, commit and push.
+7. **Commit, push and open the slice issue.** Commit on the slice branch and push it. Open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line and on each task card, commit and push.
 
 8. **Hand over.** Offer `asmeant-build`.
 
