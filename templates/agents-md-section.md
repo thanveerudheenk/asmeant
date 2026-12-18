@@ -27,6 +27,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
+- When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs.
 - Agents may create, comment on and edit a slice issue without asking.
 - Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
 
@@ -55,6 +56,8 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
 | Launch gate | `docs/launch-gate.md` | Durable, until launch |
-| Slice issue | GitHub Issues, one per slice | Closed by the slice pull request |
+| Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
+| Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch |
+| Slice issue | GitHub Issues, one per slice: task-card checklist, checkpoint results, links | Closed by the slice pull request |
 | Config | `asmeant.json` | Durable |
 <!-- asmeant:end -->

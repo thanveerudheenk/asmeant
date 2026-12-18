@@ -46,9 +46,17 @@ The file `docs/project.md`, which describes the whole project: the problem, the 
 
 One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout.
 
+## Slice branch
+
+The branch a slice is built on, named `slice/NN-topic`, such as `slice/02-checkout`. It is made from the base branch, and only the owner merges it back, after Accept. Each task card has its own branch, named `task/NN-topic/NN-topic` for the slice and then the task card, such as `task/02-checkout/02-stock-hold`, which merges into the slice branch.
+
+## Slice doc
+
+The file `docs/slices/NN-topic.md` for one slice. It lists what the slice owns, then holds its behaviour sheet, contract, decisions, task-card list and remaining risks. It is the only place the slice's decisions and risks are kept. A later slice that changes one of its lines marks the line "Changed by slice NN, D#" rather than rewriting it.
+
 ## Slice issue
 
-The one tracker issue for each slice. It records the slice's decisions, checkpoint results and risks, and holds a checklist of its task cards.
+The one tracker issue for each slice. It holds a checklist of the slice's task cards, the results of both checkpoints, and links to the slice doc and the acceptance pack. The slice's decisions and remaining risks are in the slice doc, not here.
 
 ## Task card
 

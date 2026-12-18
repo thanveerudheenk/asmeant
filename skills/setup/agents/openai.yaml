@@ -1,0 +1,7 @@
+interface:
+  display_name: "Asmeant: setup"
+  short_description: "Prepare a project for the Asmeant method"
+  default_prompt: "Use $setup to prepare this project for Asmeant."
+
+policy:
+  allow_implicit_invocation: false

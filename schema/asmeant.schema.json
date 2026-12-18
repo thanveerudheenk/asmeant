@@ -90,7 +90,7 @@
       "examples": [[".github/workflows/**", "asmeant.json"]]
     },
     "gatedCommands": {
-      "description": "Commands agents may run only with the owner's say-so, such as pushing to the base branch or publishing. Each entry matches any command that starts with it.",
+      "description": "Commands agents may run only with the owner's say-so, such as pushing to the base branch or publishing. Each entry matches any command that starts with it, so this guards against mistakes; it is not a security boundary.",
       "type": "array",
       "uniqueItems": true,
       "default": [],

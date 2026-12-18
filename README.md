@@ -25,6 +25,14 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 ## Skills
 
+Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `agents/openai.yaml` for Codex. The links inside a skill are relative, so keep the `skills/`, `method/`, `templates/` and `schema/` folders together.
+
+- [setup](skills/setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
+- [frame](skills/frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
+- [shape](skills/shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
+
+`plan`, `build`, `prove` and `close` are still to come.
+
 ## Templates
 
 - [Project brief](templates/project.md): the whole project on one page: problem, users, scope, always-true rules, constraints, decisions, open questions, slice map and launch gate seed.

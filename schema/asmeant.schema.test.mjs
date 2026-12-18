@@ -1,0 +1,84 @@
+// Tests for schema/asmeant.schema.json: every property and items entry has a
+// description, and the default paths are the ones method/asmeant.md names.
+
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+
+const read = (relative) => readFileSync(new URL(relative, import.meta.url), 'utf8');
+const schema = JSON.parse(read('./asmeant.schema.json'));
+const method = read('../method/asmeant.md');
+
+// The keys under "paths", in the order the method names their defaults.
+const PATH_KEYS = ['brief', 'decisions', 'slices', 'taskCards', 'launchGate'];
+
+/** Every property and items entry in a schema, at any depth, with where it sits. */
+function describedParts(node, where = '#') {
+  if (!node || typeof node !== 'object') return [];
+  const parts = [];
+  const visit = (child, at) => parts.push({ at, node: child }, ...describedParts(child, at));
+  for (const key of ['properties', 'patternProperties', '$defs']) {
+    for (const [name, child] of Object.entries(node[key] ?? {})) visit(child, `${where}/${key}/${name}`);
+  }
+  if (Array.isArray(node.prefixItems)) node.prefixItems.forEach((child, i) => visit(child, `${where}/prefixItems/${i}`));
+  if (node.items && typeof node.items === 'object') visit(node.items, `${where}/items`);
+  for (const key of ['allOf', 'anyOf', 'oneOf']) {
+    (node[key] ?? []).forEach((child, i) => parts.push(...describedParts(child, `${where}/${key}/${i}`)));
+  }
+  if (node.additionalProperties && typeof node.additionalProperties === 'object') {
+    parts.push(...describedParts(node.additionalProperties, `${where}/additionalProperties`));
+  }
+  return parts;
+}
+
+/** The default paths in the sentence of the method that starts "The defaults are". */
+function methodDefaultPaths(text) {
+  const line = text.split(/\r?\n/).find((l) => l.includes('The defaults are'));
+  assert.ok(line, 'method/asmeant.md should name the default paths in a sentence with "The defaults are"');
+  const sentence = line.slice(line.indexOf('The defaults are'));
+  return [...sentence.matchAll(/`([^`]+)`/g)].map((m) => m[1].replace(/\/$/, ''));
+}
+
+describe('schema descriptions', () => {
+  it('describes the schema as a whole', () => {
+    assert.equal(typeof schema.description, 'string');
+    assert.ok(schema.description.trim());
+  });
+
+  it('finds properties and items entries at every depth', () => {
+    const where = describedParts(schema).map((p) => p.at);
+    assert.ok(where.includes('#/properties/corePaths/items'));
+    assert.ok(where.includes('#/properties/paths/properties/launchGate'));
+  });
+
+  it('gives every property and items entry a description', () => {
+    const missing = describedParts(schema)
+      .filter(({ node }) => typeof node.description !== 'string' || !node.description.trim())
+      .map(({ at }) => at);
+    assert.deepEqual(missing, []);
+  });
+
+  it('flags a property or items entry with no description', () => {
+    const sample = { properties: { a: { type: 'array', items: { type: 'string' } } } };
+    const missing = describedParts(sample).filter(({ node }) => !node.description).map(({ at }) => at);
+    assert.deepEqual(missing, ['#/properties/a', '#/properties/a/items']);
+  });
+});
+
+describe('default paths', () => {
+  const paths = schema.properties.paths;
+
+  it('has exactly the path keys this test knows', () => {
+    assert.deepEqual(Object.keys(paths.properties), PATH_KEYS);
+  });
+
+  it('gives each path the default the method names', () => {
+    const fromSchema = PATH_KEYS.map((key) => paths.properties[key].default);
+    assert.deepEqual(fromSchema, methodDefaultPaths(method));
+  });
+
+  it('repeats the same defaults in the default for the whole paths object', () => {
+    const each = Object.fromEntries(PATH_KEYS.map((key) => [key, paths.properties[key].default]));
+    assert.deepEqual(paths.default, each);
+  });
+});

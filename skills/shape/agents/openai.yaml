@@ -1,0 +1,4 @@
+interface:
+  display_name: "Asmeant: shape"
+  short_description: "Start a slice: behaviour sheet, contract, Approve"
+  default_prompt: "Use $shape to start the next slice."

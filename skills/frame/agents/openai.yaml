@@ -1,0 +1,7 @@
+interface:
+  display_name: "Asmeant: frame"
+  short_description: "Interview the owner and write the project brief"
+  default_prompt: "Use $frame to write this project's brief with me."
+
+policy:
+  allow_implicit_invocation: false

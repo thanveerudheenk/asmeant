@@ -1,7 +1,8 @@
 # Task card {NN}: {What will be true when this is done}
 
 Slice: {NN} {topic}, slice issue {#issue number}
-Slice branch: {branch name}
+Slice branch: `slice/{slice NN}-{slice topic}`
+Task-card branch: `task/{slice NN}-{slice topic}/{NN}-{topic}`
 Depends on: {task card numbers, or "none"}
 Core: {yes or no}
 Planned at: commit `{short hash}`, {YYYY-MM-DD}

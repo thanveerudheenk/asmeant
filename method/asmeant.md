@@ -65,6 +65,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 **shape** starts each **slice**.
 - It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number.
+- It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
 - It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
 - Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do.
@@ -76,17 +77,17 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 **build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result, merges the pull request into the slice branch, and ticks the task card on the slice issue.
 
-**prove** runs every scenario, prepares a demo the owner can try hands-on, lists the risks that remain, and posts the **acceptance pack** on the slice issue.
+**prove** runs every scenario, prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
 
 **close** runs after the owner accepts.
-- It deletes the slice's task-card folder and stamps the slice doc with a "Last verified" date.
+- It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
 - It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
 
 ### Branches and merges
 
-- Each slice has its own branch, made from the base branch named in `asmeant.json`.
-- Each task card is one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
+- Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
+- Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
 - Only the owner merges into the base branch, and only after Accept.
 
 ### Configuration
@@ -98,6 +99,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 - which paths agents may not edit, and which commands need the owner's say-so.
 
 In Claude Code, a guard hook enforces the protected paths and commands. With other tools, agents follow them as written rules.
+
+The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. What keeps the base branch safe is branch protection on the code host, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on.
 
 ## Checkpoints
 
@@ -118,7 +121,7 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
    - **Must never happen.** "Two customers both pay for the last copy."
 3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, and nothing in the contract allows what the sheet forbids. Any mismatch is fixed before the owner sees them.
 4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
-5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The result goes on the slice issue.
+5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers go in the slice doc, and the result goes on the slice issue when `plan` opens it.
 
 Every row of the approved behaviour sheet becomes a scenario check in some task card, so it is tested before the slice is offered for Accept.
 
@@ -129,7 +132,7 @@ At the end of each slice. It takes the owner about 30 to 60 minutes.
 The agent posts the acceptance pack on the slice issue:
 - **Scenario report:** every scenario, with the expected outcome beside what actually happened.
 - **Hands-on demo:** the slice running locally with realistic sample data, and steps the owner can follow. The owner goes beyond them: they change quantities, empty the stock and try to break it.
-- **Remaining risks:** what is still unproven, in plain words.
+- **Remaining risks:** what is still unproven, in plain words, from the slice doc.
 
 The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. On Accept, `close` runs.
 
@@ -158,7 +161,7 @@ A Core task card carries every one of these **Core protections** that applies. A
 4. **Mutation proof:** break the rule on purpose, and show that the key tests fail.
 5. **A fresh technical review** by an agent that did not write the code.
 
-Each slice also keeps a **remaining-risks list**, which goes in the acceptance pack.
+Each slice also keeps a **remaining-risks list** in its slice doc, which the acceptance pack shows the owner.
 
 Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. This is an item on the launch gate, so it cannot be forgotten.
 
@@ -175,7 +178,21 @@ Every doc has a lifetime, and the rules follow from it.
 | **In flight** | Task cards | Exist only while their slice is open. |
 | **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |
 
-The slice issue is a GitHub issue, not a file in the repo. It holds the slice's decisions, both checkpoint results, the remaining risks and the task-card checklist. Task-card pull requests refer to it, and the slice pull request closes it. Agents may create, comment on and edit it without asking each time. One issue per slice is enough: no labels, estimates or extra boards are needed.
+### Keeping slice docs current
+
+A slice doc stays true after its slice closes, because later slices mark what they change.
+
+- Near its top, each slice doc lists what the slice **owns**: the screens, routes, data and rules (by R number) it made or defines. A search for a route or a rule number finds the doc that owns it.
+- `shape` reads every slice doc whose "Owns" list overlaps the new slice's contract or rules.
+- When the new slice changes one of their decisions or contract lines, the new slice's pull request marks the old line "Changed by slice NN, D#", naming the new slice and the decision that changed it. It does not rewrite the old line. A decision that has a decision record also gets a new record that replaces it.
+- `close` updates "Last verified" on every slice doc the slice touched.
+- A refactor that keeps behaviour the same does not edit slice docs. They describe behaviour and the contract, not how the code is laid out.
+
+### The slice issue
+
+The slice issue is a GitHub issue, not a file in the repo. It holds the task-card checklist, both checkpoint results, and links to the slice doc, the slice branch and the acceptance pack. The slice's decisions and remaining risks live only in the slice doc, so there is one copy to keep current. When the owner answers a question on the issue, the lead agent records the answer as a decision in the slice doc.
+
+Task-card pull requests refer to the slice issue, and the slice pull request closes it. Agents may create, comment on and edit it without asking each time. One issue per slice is enough: no labels, estimates or extra boards are needed.
 
 ## Launch gate
 

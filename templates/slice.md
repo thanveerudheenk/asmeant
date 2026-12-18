@@ -1,12 +1,24 @@
 # Slice {NN}: {Topic}
 
-Last verified: {YYYY-MM-DD, stamped by `close`}
+Last verified: {YYYY-MM-DD, stamped by `close` of this slice, and of any later slice that marks a line here}
 Slice issue: {#issue number}
-Slice branch: {branch name, for example `slice/02-checkout`}
+Slice branch: `slice/{NN}-{topic}`
 Task cards: `tasks/{NN}-{topic}/` while the slice is open; after close, a link to that folder at its last commit
 Rules this slice relies on: {R numbers from the project brief, for example R1, R2, R3}
 
-> How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Replace each `>` guidance block with the real content, and delete the guidance.
+> How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes "Owns", the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Replace each `>` guidance block with the real content, and delete the guidance.
+>
+> Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc.
+
+## Owns
+
+> What goes here: the screens, routes, data and rules (by R number) this slice makes or is the main place to define, so a search for any of them finds this doc. A later slice whose contract or rules overlap this list reads this doc first.
+>
+> Example:
+> - Screens: basket, checkout, order confirmation
+> - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`
+> - Data: order, stock hold
+> - Rules: R2, R3
 
 ## Behaviour sheet
 
@@ -72,13 +84,13 @@ Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 
 ## Decisions
 
-> What goes here: every decision made during the slice: the owner's answers above, and technical choices made since. A binding one also gets a decision record.
+> What goes here: every decision made during the slice: the owner's answers above, answers the owner gives later on the slice issue, and technical choices made since. This is the slice's only list of decisions; the slice issue links here. A binding one also gets a decision record.
 >
-> Example:
+> Example, with a line a later slice changed:
 >
 > | ID | Decision | Made by | Date | Decision record |
 > |---|---|---|---|---|
-> | D1 | No reservations for out-of-stock books in this slice | Owner | {YYYY-MM-DD} | none |
+> | D1 | No reservations for out-of-stock books in this slice. Changed by slice 05, D2 | Owner | {YYYY-MM-DD} | none |
 > | D3 | Hold basket stock with a row lock, not a counter in memory | Lead agent | {YYYY-MM-DD} | 004 |
 
 ## Task cards
@@ -95,6 +107,6 @@ Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 
 ## Remaining risks
 
-> What goes here: what is still unproven when the slice is offered for Accept, in plain words. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
+> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue links here, and the acceptance pack shows it to the owner. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
 >
 > Example: The payment callback is tested against the provider's test mode only. Before launch: test one real payment end to end (added to the launch gate).
