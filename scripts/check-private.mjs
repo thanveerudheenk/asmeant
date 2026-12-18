@@ -8,6 +8,12 @@
 //   git config asmeant.privateTerms <path>
 // or the ASMEANT_PRIVATE_TERMS environment variable.
 //
+// List format: one entry per line; lines starting with `#` are comments; blank lines
+// are skipped. Matching ignores case. An entry that starts and ends with a letter or
+// digit matches whole words only. An entry wrapped in `*…*` matches the text between
+// the asterisks anywhere, even inside a longer word. Any other entry matches as a
+// plain substring.
+//
 // Reports where each match is and which term matched, never the rest of the line.
 // Uses only Node's built-in modules.
 
@@ -19,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const NOREPLY_SUFFIX = '@users.noreply.github.com';
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
 
-/** Reads the list format: one term per line, `#` starts a comment line, blank lines skipped. */
+/** Reads the list: one entry per line, `#` starts a comment line, blank lines skipped. */
 export function parseTerms(text) {
   return text
     .split(/\r?\n/)
@@ -32,10 +38,17 @@ function escapeRegExp(text) {
 }
 
 /**
- * A term that starts and ends with a letter or digit matches whole words only;
- * any other term matches as a plain substring. Matching ignores case.
+ * How a list entry matches, always ignoring case:
+ * - wrapped in `*…*`, such as `*name*`: the text between the asterisks matches as a
+ *   substring anywhere, so it is caught inside longer words like `nameConfig`;
+ * - starting and ending with a letter or digit: whole words only, so `name` catches
+ *   `name-dev` but not `nameConfig`;
+ * - anything else: a plain substring, asterisks and all.
  */
 export function termPattern(term) {
+  if (term.length > 2 && term.startsWith('*') && term.endsWith('*')) {
+    return new RegExp(escapeRegExp(term.slice(1, -1)), 'iu');
+  }
   const body = escapeRegExp(term);
   const wholeWord =
     LETTER_OR_DIGIT.test(term.at(0) ?? '') && LETTER_OR_DIGIT.test(term.at(-1) ?? '');

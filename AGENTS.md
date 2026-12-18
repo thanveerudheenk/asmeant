@@ -12,6 +12,7 @@ These rules are for any AI agent, or person, changing this repo. Asmeant is a pu
 
 - Every example uses the made-up bookshop: a small shop that sells books, counts its stock and takes payment. For instance, "a book is never sold when its stock count is zero".
 - Never use names, data, text, examples or history from a real project, company or person.
+- Images show only the made-up bookshop. Never add a screenshot of a real project.
 - Write every file fresh. Do not paste text from other sources. If something is adapted from an openly licensed source, credit it in `LICENSE` in the same commit.
 
 ## Keeping private terms out
@@ -27,9 +28,14 @@ The repo is public, and git keeps everything ever committed. A word committed an
   export ASMEANT_PRIVATE_TERMS=<path-to-your-list>
   ```
 
+- The list has one entry per line. Lines starting with `#` are comments, and blank lines are skipped. Matching ignores case:
+  - an entry that starts and ends with a letter or digit, such as `zorblat`, matches whole words only. It catches `zorblat-dev` but not `zorblatConfig`;
+  - an entry wrapped in asterisks, such as `*zorblat*`, matches anywhere, even inside a longer word: `zorblatConfig`, `myZorblat`, `ZORBLATAPI`;
+  - any other entry, such as `@example.com`, matches as a plain substring.
 - Never commit the list, its path, or any term from it. Not in files, tests, commit messages or branch names.
 - Tests use invented terms only, such as "zorblat", and `example.com` for email addresses.
 - If the check finds a term in a commit, stop and tell the owner before anything is pushed. A new commit that deletes the term does not fix it.
+- Use plain tags only (`git tag <name>`), never annotated tags with a message. The check reads tag names but not tag messages.
 
 ## Before every commit
 

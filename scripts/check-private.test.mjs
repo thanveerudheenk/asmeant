@@ -49,6 +49,20 @@ describe('makeMatcher', () => {
     assert.deepEqual(match('reader@example.org'), []);
   });
 
+  it('matches an entry wrapped in *…* as a substring anywhere, ignoring case', () => {
+    const match = makeMatcher(['*zorblat*']);
+    assert.deepEqual(match('zorblatConfig'), ['*zorblat*']);
+    assert.deepEqual(match('myZorblat'), ['*zorblat*']);
+    assert.deepEqual(match('ZORBLATAPI'), ['*zorblat*']);
+    assert.deepEqual(match('zorbla'), []);
+  });
+
+  it('still matches a plain entry as whole words only', () => {
+    const match = makeMatcher(['zorblat']);
+    assert.deepEqual(match('zorblatConfig'), []);
+    assert.deepEqual(match('zorblat-dev'), ['zorblat']);
+  });
+
   it('treats characters in a term literally', () => {
     const match = makeMatcher(['z.b']);
     assert.deepEqual(match('see z.b here'), ['z.b']);
