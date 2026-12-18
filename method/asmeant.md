@@ -1,0 +1,226 @@
+# The Asmeant method
+
+Asmeant is a way to build software with AI agents when the person in charge does not read most of the code. The owner says what the software should do before it is built, and tries it before it is accepted. Agents do the rest, and machines check what they can.
+
+The [glossary](glossary.md) defines the terms this page uses. The examples on this page use a made-up bookshop: a small shop that sells books online, counts its stock and takes payment.
+
+## Contents
+
+1. [Principles](#principles)
+2. [Roles](#roles)
+3. [The loop](#the-loop)
+4. [Checkpoints](#checkpoints)
+5. [Task cards](#task-cards)
+6. [Core protections](#core-protections)
+7. [Docs by lifetime](#docs-by-lifetime)
+8. [Launch gate](#launch-gate)
+9. [Stop and hand back](#stop-and-hand-back)
+10. [What to add later, and when](#what-to-add-later-and-when)
+
+## Principles
+
+1. **The owner decides behaviour; agents decide code.** The owner never has to read code to know whether the software does what they meant.
+2. **Agree on "correct" before the code exists.** When one agent writes the plan, another writes the code and a third reviews it, a single misunderstanding can pass all three. Writing down the expected behaviour first, and having the owner approve it, is the cheapest place to catch that.
+3. **The owner tries it, hands-on.** A scripted walk-through only shows what the agent chose to show. The owner changes the inputs and tries to break it.
+4. **Ask for decisions, not a quota.** Agents bring the few questions that need business judgment. They do not hand the owner a long list of examples to read.
+5. **Protect what a demo cannot show.** No demo proves that stock never oversells or that a payment is never taken twice. Risky code carries stated protections, and an outside human reviews it before launch.
+6. **Small and self-contained.** One task card, one fresh agent, one small pull request. A fresh agent starts with only what it needs, so its context stays small.
+7. **Docs live as long as they stay true.** Plans for work in progress are deleted when the work is done. Durable docs change in the same pull request as the code they describe.
+8. **Measure before adding.** A new step earns its place by catching problems. A step that never catches anything gets trimmed.
+
+## Roles
+
+| Role | Who | Does |
+|---|---|---|
+| **Owner** | The one person who decides what is built | Approves the project brief and each behaviour sheet, makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
+| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
+| **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree and opens one pull request into the slice branch. |
+| **Fresh reviewer** | A fresh agent that did not write the code | Reviews each task-card pull request against its task card, and checks that a Core task card carries its protections. |
+| **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
+
+The owner's time goes to the three checkpoints and to the decisions only they can make. Everything else is agent work.
+
+## The loop
+
+Each step is an Agent Skill, so any agent that can read a `SKILL.md` file can run it. With the Claude Code plugin, they appear as `asmeant:setup`, `asmeant:frame` and so on.
+
+```text
+setup → frame → ★ FRAME: owner approves the project brief
+          │
+          ▼
+        shape → ★ APPROVE → plan → build (one task card at a time) → prove → ★ ACCEPT → close
+          ▲                                                                                │
+          └───────────────────────── next slice from the slice map ────────────────────────┘
+```
+
+**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and an empty launch gate. Then it offers to run `frame`.
+
+**frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`).
+- It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
+- Before a question about policy, such as refunds or data retention, it researches first and marks which answers came from research and which are its own guesses.
+- On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
+- It numbers the rules that must always be true, so that tests can cite them: "R3: a book's stock count is never below zero."
+- It turns each binding decision into a decision record.
+- It orders the **slice map** so that something the owner can use and demo comes early.
+
+**shape** starts each **slice**.
+- It reads the project brief, so the slice inherits its rules.
+- It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
+- It lists the decisions only the owner can make.
+
+**plan** turns the approved behaviour sheet into work.
+- It writes the slice doc's contract: the screens, routes and data shapes other code will rely on.
+- It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
+- It opens the **slice issue**.
+
+**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result, merges the pull request into the slice branch, and ticks the task card on the slice issue.
+
+**prove** runs every scenario, prepares a demo the owner can try hands-on, lists the risks that remain, and posts the **acceptance pack** on the slice issue.
+
+**close** runs after the owner accepts.
+- It deletes the slice's task-card folder and stamps the slice doc with a "Last verified" date.
+- It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
+- It opens the slice pull request into the base branch, which the owner merges.
+
+### Branches and merges
+
+- Each slice has its own branch, made from the base branch named in `asmeant.json`.
+- Each task card is one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
+- Only the owner merges into the base branch, and only after Accept.
+
+### Configuration
+
+`asmeant.json` holds what differs between projects:
+- the base branch and the command that verifies the build;
+- the path patterns that count as Core;
+- where slice docs and task cards live;
+- which paths agents may not edit, and which commands need the owner's say-so.
+
+In Claude Code, a guard hook enforces the protected paths and commands. With other tools, agents follow them as written rules.
+
+## Checkpoints
+
+There are three. Everything between them is agent work.
+
+### Frame (checkpoint 0)
+
+Once per project. The owner reads the project brief and approves it, or says what to change. No slice starts before this.
+
+### Approve (checkpoint 1)
+
+At the start of each slice, before any code. It takes the owner about 15 to 30 minutes.
+
+1. Before reading the agent's draft, the owner writes two or three cases of their own. Writing first keeps the draft from steering them.
+2. The agent drafts the behaviour sheet:
+   - **Expected outcomes**, in plain words. "A customer who orders the last copy gets it; the next customer sees 'out of stock'."
+   - **Decisions only the owner can make**, usually three to seven, each with a recommended answer. "Can a customer reserve a book that is out of stock?"
+   - **Must never happen.** "Two customers both pay for the last copy."
+3. The owner approves the behaviour sheet and the contract, or changes them. The result goes on the slice issue.
+
+Every row of the approved behaviour sheet becomes a scenario check in some task card, so it is tested before the slice is offered for Accept.
+
+### Accept (checkpoint 2)
+
+At the end of each slice. It takes the owner about 30 to 60 minutes.
+
+The agent posts the acceptance pack on the slice issue:
+- **Scenario report:** every scenario, with the expected outcome beside what actually happened.
+- **Hands-on demo:** the slice running locally with realistic sample data, and steps the owner can follow. The owner goes beyond them: they change quantities, empty the stock and try to break it.
+- **Remaining risks:** what is still unproven, in plain words.
+
+The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. On Accept, `close` runs.
+
+## Task cards
+
+A task card is one unit of agent work.
+
+- **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the files to touch, the rules it must keep (by number), its accept checks, and any Core protections.
+- **Small.** About 400 changed lines, tests included and generated files left out. Past about 600, split it into two task cards.
+- **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged.
+- **One pull request.** Each task card becomes one pull request into the slice branch. It is done when that pull request merges.
+- **Tracked on the slice issue.** The issue's checklist shows which task cards are merged. Agents may tick and edit it without asking.
+- **A file, not an issue.** Task cards live as files in the slice's task-card folder, because executors read them inside their worktrees, and a long task card can outgrow a tracker's size limit for an issue's text.
+- **Deleted at close.** When the slice closes, its task-card folder is deleted. Git history keeps it, and the slice doc links to the folder at its last commit.
+
+## Core protections
+
+**Core** is the part of a project where a mistake does the most harm. In the bookshop it is taking payment, counting stock and deciding which staff can issue refunds. Each project names its Core as path patterns in `asmeant.json`. A task card that touches those paths is a Core task card.
+
+A Core task card carries all of these **Core protections**:
+
+1. **Constraints** in the database or type system that make the invalid state impossible. For example, a stock count column that cannot go below zero.
+2. **Race tests** that run competing actions at once, with data chosen so that a broken rule gives a different result. For example, two orders for the last copy.
+3. **Property tests** that check the rule over many generated inputs, not a few chosen ones.
+4. **Mutation proof:** break the rule on purpose, and show that the key tests fail.
+5. **A fresh technical review** by an agent that did not write the code.
+
+Each slice also keeps a **remaining-risks list**, which goes in the acceptance pack.
+
+Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. This is an item on the launch gate, so it cannot be forgotten.
+
+These protections replace line-by-line reading by the owner. A demo shows the owner what the software does. The protections show that the risky rules hold when nobody is watching.
+
+## Docs by lifetime
+
+Every doc has a lifetime, and the rules follow from it.
+
+| Lifetime | What | Rule |
+|---|---|---|
+| **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited: a new one replaces it and says so. Each slice doc carries a "Last verified" date. |
+| **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
+| **In flight** | Task cards | Exist only while their slice is open. |
+| **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |
+
+The slice issue is in the tracker, not in the repo. It holds the slice's decisions, both checkpoint results, the remaining risks and the task-card checklist. Task-card pull requests refer to it, and the slice pull request closes it. Agents may create, comment on and edit it without asking each time. One issue per slice is enough: no labels, estimates or extra boards are needed.
+
+## Launch gate
+
+The launch gate is one checklist of everything that must be done before the project goes public. `setup` creates it, `frame` adds the first items from the project brief, and `close` adds every "before launch" item a slice turns up.
+
+- Each line links to the doc that set it, which stays the source of its detail.
+- The outside human review of Core is always on it.
+- In the bookshop, other lines might be "a rate limit in front of the checkout" or "a lawyer has checked the returns policy".
+
+The project goes public only when every line is done.
+
+## Stop and hand back
+
+An agent that keeps going on a guess does more harm than one that stops. An agent stops and hands back when:
+
+- a business decision is needed that the project brief and the behaviour sheet do not answer;
+- the work would break a numbered rule or a "must never happen" item;
+- a task card turns out larger than about 600 lines, or needs files it does not name;
+- a check fails, and fixing it would change the approved behaviour;
+- the same check still fails after two honest attempts;
+- a Core change cannot carry all its Core protections;
+- the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
+
+Who hands back to whom:
+- An executor hands back to the lead agent.
+- The lead agent hands back to the owner, on the slice issue, when the question is one only the owner can answer.
+
+A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. The agent leaves the branch clean, with all work committed or none, so the next agent can pick it up.
+
+## What to add later, and when
+
+Asmeant starts small on purpose. Add something only when a measurement shows it is needed.
+
+**Measure from the first slice:**
+- the owner's minutes at each checkpoint;
+- tokens spent per accepted behaviour;
+- handwritten lines per pull request;
+- misunderstandings caught at Approve or Accept;
+- rework after Accept.
+
+**Trim when the steps are ceremony.** Two results mean the checkpoints cost more than they catch:
+- they take the owner more than about an hour and a half per slice;
+- the owner never changes a behaviour sheet, and the demos never find a problem.
+
+**Add when the numbers ask for it:**
+
+| Addition | Add it when | How |
+|---|---|---|
+| A code search or code graph tool | A breakdown of token use shows that finding code is a large share | Try it on about five fixed tasks, with and without it. Keep it only if complex tasks use at least 20% fewer input tokens with no loss of correctness. Never make a build or CI depend on it, and keep its index outside the repo. |
+| A doc search tool | Reading docs still costs a lot after finished task cards are deleted | The same with-and-without trial. |
+| A different build tool | Building, not deciding, is still the costly part after a few slices | A sandboxed trial on similar work, scored on fixes needed and owner time. |
+| One issue per task card | The owner wants to follow single task cards in the tracker | Add them under the slice issue, which stays the place for decisions and checkpoints. |
