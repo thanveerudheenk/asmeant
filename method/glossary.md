@@ -36,7 +36,7 @@ Checkpoint 0, once per project, before the first slice. The owner reads and appr
 
 ## Launch gate
 
-The checklist of everything that must be done before the project goes public. It starts in the project brief, and slices add to it as they close.
+The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, and slices add to it as they close.
 
 ## Project brief
 

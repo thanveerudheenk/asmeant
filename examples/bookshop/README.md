@@ -34,11 +34,11 @@ The fresh reviews were done by fresh agents that had not written what they revie
 - **The task cards are a snapshot taken after plan.** In a real project they live only while the slice is open: `asmeant-close` deletes the slice's task-card folder, and the slice doc then links to it at its last commit.
 - **No slice issue was opened.** The scratch repository was not on GitHub, so `slice-issue.md` holds the body the issue would have had, and the slice doc and task cards say the issue was not opened. `asmeant-plan` now needs GitHub and stops without it, so a run like this one today would stop at plan until the repository is on GitHub.
 - **Commit hashes, such as "Planned at: commit `7dd5363`", belong to the scratch repository's history**, which was deleted after the run. They are not commits in this repository.
-- **"Last verified" in the slice doc reads "not yet, slice open".** `asmeant-close` stamps it with a date when the slice closes.
-- **The skills changed after this run.** Three changes reach these files:
+- **The skills changed after this run.** Four changes reach these files:
   - On a new project, `asmeant-setup` now writes `verifyCommand` and `corePaths` as `set later by asmeant-frame`, and `asmeant-frame` sets them after the tools are decided and the rules are written. This run used the earlier setup, which asked for both: `owner-answers.md`, decision 004 and the `asmeant.json` row above record it as it happened. Run today, frame would set `npm run verify` after decision 004, and the Core paths after the rules, so `asmeant.json` would end the same.
   - Each task card now starts by checking that the executor is on its own branch.
   - Each scenario check's expected result names the tests it runs, and a run that matches no test is a failure.
+  - A slice doc's "Last verified" reads "not yet, slice open" until `asmeant-close` stamps it with a date.
 
-  The slice doc and the two task cards were updated by hand for these changes after the run. Nothing else was.
+  The slice doc and the two task cards were updated by hand for these changes after the run. Apart from a note in `owner-answers.md` that plan has since gained a step, nothing else from the run was changed.
 - **Not copied:** the scratch repository's README and the empty `.gitkeep` files `asmeant-setup` made to keep the folders.

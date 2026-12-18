@@ -50,4 +50,4 @@ One answer per section of the brief, in the order frame asks.
 
 ## asmeant-plan, slice 01
 
-- **Core paths, now that stock code is planned.** **Added during the run:** plan has no step for this, but task card 01 creates the stock count table while `corePaths` was still empty, and `asmeant.json` is a protected path, so the lead agent asked. "Yes, add `src/db/**` and `src/stock/**`."
+- **Core paths, now that stock code is planned.** **Added during the run:** plan had no step for this at the time of this run (it has one now), but task card 01 creates the stock count table while `corePaths` was still empty, and `asmeant.json` is a protected path, so the lead agent asked. "Yes, add `src/db/**` and `src/stock/**`."

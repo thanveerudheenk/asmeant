@@ -10,15 +10,15 @@
 
 ## Scenario report
 
-> What goes here: every row of the behaviour sheet, the owner's cases included, with what was expected beside what actually happened when it ran on the slice branch.
+> What goes here: every row of the behaviour sheet, the owner's cases included, with what was expected beside what actually happened when it ran on the slice branch, and the tests that ran. A row whose run matched no test is a failure.
 >
 > Example:
 >
-> | Row | Scenario | Expected | Actual | Result |
-> |---|---|---|---|---|
-> | B1 | Pay for the last copy | Order confirmed, stock 0 | Order confirmed, stock 0 | Pass |
-> | B3 | Payment fails | No order, stock unchanged | No order, stock unchanged | Pass |
-> | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | One succeeds, stock 0 | Pass |
+> | Row | Scenario | Expected | Tests that ran | Actual | Result |
+> |---|---|---|---|---|---|
+> | B1 | Pay for the last copy | Order confirmed, stock 0 | 1: `B1, R3: paying for the last copy confirms the order` | Order confirmed, stock 0 | Pass |
+> | B3 | Payment fails | No order, stock unchanged | 1: `B3, R2: a failed payment makes no order` | No order, stock unchanged | Pass |
+> | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | 2, both named "N1, R3:" | One succeeds, stock 0 | Pass |
 
 ## Try it yourself
 

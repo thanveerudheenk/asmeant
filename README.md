@@ -78,3 +78,5 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 [The bookshop example](examples/bookshop/README.md) shows what `asmeant-setup`, `asmeant-frame`, `asmeant-shape` and `asmeant-plan` write for a new project: the config, the `AGENTS.md` section, the project brief, decision records, the launch gate, the first slice doc, its task cards and its slice issue. A made-up owner answered from a script, which is in the same folder.
 
 ## License
+
+MIT. See [LICENSE](LICENSE).

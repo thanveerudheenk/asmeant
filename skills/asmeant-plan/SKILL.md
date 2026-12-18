@@ -43,5 +43,5 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 ## Stop and ask
 
 - A row cannot be covered without changing the approved contract: the owner decides. Show the row and a recommended change.
-- The work needs a business decision the slice doc does not answer: ask the owner on the slice issue, with a recommended answer, and record the answer as a decision in the slice doc.
+- The work needs a business decision the slice doc does not answer: ask the owner, on the slice issue if it is open yet, with a recommended answer, and record the answer as a decision in the slice doc.
 - A task card cannot be kept under about 600 lines without leaving the code broken between two task cards: say why, and recommend how to split the work.

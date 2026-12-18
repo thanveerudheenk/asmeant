@@ -29,10 +29,10 @@ Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 ## Rules kept
 
-> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check.
+> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check: a test's name contains the rule number and a colon, such as "R3:" or "B2, R3:".
 >
 > Example:
-> - **R3** A book's stock count is never below zero. Test name starts "R3:".
+> - **R3** A book's stock count is never below zero. Test names contain "R3:".
 
 ## Files
 
