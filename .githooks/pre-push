@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a push if any private term or non-noreply email is in the repo or its history.
+# Opt in with: git config core.hooksPath .githooks
+exec node scripts/check-private.mjs

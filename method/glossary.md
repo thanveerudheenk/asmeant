@@ -1,0 +1,51 @@
+# Glossary
+
+The words Asmeant uses, in alphabetical order.
+
+## Accept
+
+Checkpoint 2, at the end of each slice. The owner tries the built slice by hand, reads the acceptance pack, and then either accepts the slice or turns it back with reasons.
+
+## Acceptance pack
+
+What the agent hands the owner at Accept. It has three parts: a scenario report that sets each expected outcome beside what really happened, a demo the owner can try for themselves, and a list of the risks that are still open.
+
+## Approve
+
+Checkpoint 1, at the start of each slice. The owner approves the slice's behaviour sheet and its contract. No code is written for the slice until this happens.
+
+## Behaviour sheet
+
+The part of a slice's plan that says, in plain words, what the slice should do. It lists the expected outcomes, the business decisions only the owner can make, and the things that must never happen. In a bookshop, one such thing might be "a book is never sold when its stock count is zero".
+
+## Core
+
+The parts of a project where a mistake does the most harm, such as money, stock, permissions and data migrations. Each project names its own Core. In a bookshop, Core would be taking payment, counting stock and deciding which staff can issue refunds.
+
+## Core protections
+
+The extra safeguards a task card must carry when it touches Core: database constraints, tests for race conditions, property-based tests, mutation proof that the tests catch a planted bug, and a review by a fresh agent that did not write the code.
+
+## Frame
+
+Checkpoint 0, once per project, before the first slice. The owner reads and approves the project brief.
+
+## Launch gate
+
+The checklist of everything that must be done before the project goes public. It starts in the project brief, and slices add to it as they close.
+
+## Project brief
+
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `frame` skill writes it once, and the `close` skill keeps it current.
+
+## Slice
+
+One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout.
+
+## Slice issue
+
+The one tracker issue for each slice. It records the slice's decisions, checkpoint results and risks, and holds a checklist of its task cards.
+
+## Task card
+
+One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch.
