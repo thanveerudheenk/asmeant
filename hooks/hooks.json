@@ -1,0 +1,18 @@
+{
+  "description": "Asmeant guard: asks the owner before an edit to a path in protectedPaths, or a command that starts with an entry in gatedCommands, from the project's asmeant.json.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

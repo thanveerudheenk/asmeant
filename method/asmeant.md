@@ -75,7 +75,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
 - It opens the **slice issue** on GitHub.
 
-**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result against the task card, opens the pull request into the slice branch, merges it, and ticks the task card on the slice issue.
+**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result against the task card, opens the pull request into the slice branch, runs the verify command on the task-card branch, merges it, and ticks the task card on the slice issue. It runs the verify command itself before every merge, whether or not the project has CI.
 
 **prove** runs every scenario, prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
 
@@ -90,6 +90,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
 - `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then.
 - Only the owner merges into the base branch: a slice branch only after Accept, and `asmeant/setup` only after Frame.
+- Agents may push `asmeant/setup`, slice branches and task-card branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
 
 ### Configuration
 
@@ -99,7 +100,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - where the project brief, decision records, slice docs, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
 - which paths agents may not edit, and which commands need the owner's say-so.
 
-In Claude Code, a guard hook enforces the protected paths and commands. With other tools, agents follow them as written rules.
+In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
 The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. What keeps the base branch safe is branch protection on the code host, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on.
 

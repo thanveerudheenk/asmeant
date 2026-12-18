@@ -1,0 +1,14 @@
+{
+  "name": "asmeant",
+  "description": "The Asmeant method as a Claude Code plugin.",
+  "owner": {
+    "name": "Asmeant contributors"
+  },
+  "plugins": [
+    {
+      "name": "asmeant",
+      "source": "./",
+      "description": "Seven skills for the Asmeant loop, from setup to close, and a guard hook for protected paths and gated commands."
+    }
+  ]
+}

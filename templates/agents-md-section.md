@@ -29,6 +29,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.
 - Agents may create, comment on and edit a slice issue without asking.
+- Agents may push `asmeant/setup`, slice branches and task-card branches. Never push to `{base branch}`.
 - Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
 
 ### Stop and hand back

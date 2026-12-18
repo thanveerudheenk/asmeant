@@ -25,7 +25,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 4. **Fresh review.** Give a fresh agent that did not write the code the task card and the diff from the slice branch to the task-card branch. It checks the work against the task card: only files in scope changed, every step and accept check is met, tests that check a rule name it by number, and a Core task card carries every protection that applies. If it finds problems, send them to an executor to fix, then review again.
 
-5. **Open the pull request and merge it.** Push the task-card branch and open a pull request into the slice branch. Its description says "Refs #{slice issue}", what the task card builds, and the result of each accept check. When its checks pass, merge it into the slice branch.
+5. **Open the pull request and merge it.** Push the task-card branch and open a pull request into the slice branch. Its description says "Refs #{slice issue}", what the task card builds, and the result of each accept check. Before merging, run `verifyCommand` yourself on the task-card branch, whether or not the project has CI; it must exit 0. Merge into the slice branch when it passes and any CI checks pass.
 
 6. **Tick and tidy.** Tick the task card on the slice issue, with the pull request number. Remove the worktree. Go on to the next task card.
 
