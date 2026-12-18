@@ -22,4 +22,4 @@ Replaced by: {NNN, or "nothing yet"}
 
 > What goes here: what becomes easier, what becomes harder, and which rules or slices this affects.
 >
-> Example: The shop never sees card details. Checkout leaves the shop's site for a moment, and the order is only confirmed when the provider reports the payment, which supports R2 (an order is paid for at most once).
+> Example: The shop never sees card details. Checkout leaves the shop's site for a moment, and the order is only confirmed when the provider reports the payment, which supports R3 (an order is paid for at most once).

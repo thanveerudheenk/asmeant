@@ -53,7 +53,7 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 
 | What | Where | Lifetime |
 |---|---|---|
-| Project brief | `docs/project.md` | Durable; `close` keeps it current |
+| Project brief | `docs/project.md` | Durable; `shape` adds rules, `close` keeps it current |
 | Decision records | `docs/decisions/NNN-{topic}.md` | Durable; replaced, never edited |
 | Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |

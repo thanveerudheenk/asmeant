@@ -18,7 +18,7 @@ Rules this slice relies on: {R numbers from the project brief, for example R1, R
 > - Screens: basket, checkout, order confirmation
 > - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`
 > - Data: order, stock hold
-> - Rules: R2, R3
+> - Rules: R1, R2, R3
 
 ## Behaviour sheet
 
@@ -38,9 +38,9 @@ The owner approves this section at Approve.
 >
 > | ID | When | Then | Rule |
 > |---|---|---|---|
-> | B1 | A customer pays for the last copy of a book | The order is confirmed and the stock count goes to zero | R3 |
-> | B2 | Another customer then opens that book | They see "out of stock" and cannot add it to the basket | R3 |
-> | B3 | A customer's payment fails | No order is made, and the stock count is unchanged | R2 |
+> | B1 | A customer pays for the last copy of a book | The order is confirmed and the stock count goes to zero | R2 |
+> | B2 | Another customer then opens that book | They see "out of stock" and cannot add it to the basket | R1 |
+> | B3 | A customer's payment fails | No order is made, and the stock count is unchanged | R3 |
 
 ### Decisions for the owner
 
@@ -58,8 +58,8 @@ The owner approves this section at Approve.
 > What goes here: outcomes that would be a serious failure, each with the rule it protects. Each one also becomes a scenario check.
 >
 > Example:
-> - **N1** Two customers both pay for the last copy. (R3)
-> - **N2** A customer is charged twice for one order. (R2)
+> - **N1** Two customers both pay for the last copy. (R1)
+> - **N2** A customer is charged twice for one order. (R3)
 
 ## Contract
 
@@ -81,7 +81,7 @@ Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shap
 > Example:
 > - Screens: basket, checkout, order confirmation.
 > - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`.
-> - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The `Order` type is the source of detail, and the tests named "R2:" check it.
+> - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The `Order` type is the source of detail, and the tests named "R3:" check it.
 
 ## Decisions
 

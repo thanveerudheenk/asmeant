@@ -20,7 +20,7 @@ Codex looks for skills in a `.agents/skills/` folder, in the project or in your 
 
 **For every project**: copy them into `.agents/` in your home folder instead.
 
-From a copy of this repository, with the project as the current folder:
+Get a copy of this repository with `git clone https://github.com/thanveerudheenk/asmeant`. Then, with the project as the current folder:
 
 ```sh
 # macOS, Linux, or Git Bash on Windows
@@ -62,4 +62,4 @@ The guard hook is part of the Claude Code plugin, and it does not run in Codex. 
 
 Codex has hooks of its own, but they cannot yet ask the user, only block, so the guard is not ported to them.
 
-Even in Claude Code the hook is only a safety net ([configuration](../method/asmeant.md#configuration)). In Codex, branch protection on the base branch is the only thing that stops a push to it, so turn it on. `$asmeant-setup` asks you to.
+Even in Claude Code the hook is only a safety net ([configuration](../method/asmeant.md#configuration)). In Codex, branch protection on the base branch is the only thing that stops a push to it, so turn it on. `$asmeant-setup` asks you to. GitHub Free has no branch protection on private repositories, so on a free private repository nothing stops a push to the base branch except the written rules: check what agents push.

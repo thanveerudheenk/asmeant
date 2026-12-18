@@ -40,5 +40,6 @@ The fresh reviews were done by fresh agents that had not written what they revie
   - Each scenario check's expected result names the tests it runs, and a run that matches no test is a failure.
   - A slice doc's "Last verified" reads "not yet, slice open" until `asmeant-close` stamps it with a date.
 
-  The slice doc and the two task cards were updated by hand for these changes after the run. Apart from a note in `owner-answers.md` that plan has since gained a step, nothing else from the run was changed.
+  The slice doc and the two task cards were updated by hand for these changes after the run. `AGENTS.md` was updated to match its template, which now says that shape also adds rules to the brief. `owner-answers.md` gained a note that plan has since gained a step, and the owner's answer to setup's `CLAUDE.md` question, which the run did not record. Nothing else from the run was changed.
+- **No `CLAUDE.md`.** The owner's answer to setup's `CLAUDE.md` question is yes, so in their repository setup writes a `CLAUDE.md` with the one line `@AGENTS.md`. It is left out here: inside this repository, Claude Code would load it and read the bookshop's rules as if they were this repository's own.
 - **Not copied:** the scratch repository's README and the empty `.gitkeep` files `asmeant-setup` made to keep the folders.

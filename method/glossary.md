@@ -14,6 +14,10 @@ What the agent hands the owner at Accept. It has three parts: a scenario report 
 
 Checkpoint 1, at the start of each slice. The owner approves the slice's behaviour sheet, and its contract as a plain summary of what users can do. The owner approves behaviour, not technical detail. No code is written for the slice until this happens.
 
+## Base branch
+
+The branch the project's finished work lives on, usually `main`, named `baseBranch` in `asmeant.json`. Slice branches are made from it and merge back into it. Only the owner merges into it, and agents never push to it.
+
 ## Behaviour sheet
 
 The part of a slice's plan that says, in plain words, what the slice should do. It lists the expected outcomes, the business decisions only the owner can make, and the things that must never happen. In a bookshop, one such thing might be "a book is never sold when its stock count is zero".
@@ -30,17 +34,53 @@ The parts of a project where a mistake does the most harm, such as money, stock,
 
 The extra safeguards for a task card that touches Core: database constraints, tests for race conditions, property-based tests, mutation proof that the tests catch a planted bug, and a review by a fresh agent that did not write the code. The task card carries every one that applies. Any it skips is named, with the reason, in the slice's remaining risks.
 
+## Decision record
+
+A short file in `docs/decisions/`, numbered 001, 002…, that records one binding decision: its context, the decision and its consequences. Once accepted it is never edited, except to mark it replaced; a new record replaces it and names the one it replaces. In a bookshop, one might be "take payment through the provider's hosted checkout page".
+
+## Executor
+
+A fresh agent that does the work of one task card, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
+
 ## Frame
 
 Checkpoint 0, once per project, before the first slice. The owner reads and approves the project brief.
+
+## Fresh reviewer
+
+An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, and reviews each task-card pull request against its task card.
+
+## Gated commands
+
+Commands agents may run only with the owner's say-so, such as pushing to the base branch or publishing. They are listed under `gatedCommands` in `asmeant.json`. In Claude Code the guard hook asks the owner before one runs; with other tools agents follow the list as a written rule.
+
+## Hand back
+
+To stop and pass the work back, instead of guessing. An executor hands back to the lead agent; the lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer.
 
 ## Launch gate
 
 The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, and slices add to it as they close.
 
+## Lead agent
+
+The agent session the owner talks to. It runs the skills, writes the docs and task cards, starts executors and fresh reviewers, merges task-card pull requests into the slice branch, and keeps the slice issue current.
+
 ## Project brief
 
-The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `asmeant-frame` skill writes it once, and the `asmeant-close` skill keeps it current.
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `asmeant-frame` skill writes it once, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
+
+## Protected paths
+
+Files agents may not edit without the owner's say-so, such as `asmeant.json` or the CI workflows. They are listed as glob patterns under `protectedPaths` in `asmeant.json`. In Claude Code the guard hook asks the owner before an edit to one; with other tools agents follow the list as a written rule.
+
+## Remaining risks
+
+The list, in each slice doc, of what is still unproven about the slice, in plain words, including every Core protection a task card skipped and why. The acceptance pack links to it. A risk that must be dealt with before going public also goes on the launch gate.
+
+## Scenario check
+
+One row of the behaviour sheet turned into a check in a task card: the scenario, the command that runs it, and the expected result, which names the tests that must pass. A run that matches no test is a failure. In a bookshop, one might check that a book with no stock shows "Out of stock".
 
 ## Slice
 
@@ -58,6 +98,14 @@ The file `docs/slices/NN-topic.md` for one slice. It lists what the slice owns, 
 
 The one GitHub issue for each slice. It holds a checklist of the slice's task cards, the results of both checkpoints, and links to the slice doc and the acceptance pack. The slice's decisions and remaining risks are in the slice doc, not here.
 
+## Slice map
+
+The list of slices in the project brief, in build order, each with what the owner can try once it is done and its status: Planned, In progress or Done.
+
 ## Task card
 
 One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch.
+
+## Verify command
+
+The one command that builds the project and runs all its checks and tests, such as `npm run verify`, named `verifyCommand` in `asmeant.json`. It must exit 0 before any task-card pull request merges.

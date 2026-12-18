@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/thanveerudheenk/asmeant/main/schema/asmeant.schema.json",
   "title": "Asmeant project config",
   "description": "The asmeant.json file at a project's root. It holds what differs between projects that use the Asmeant method: the base branch, the verify command, the Core paths, where Asmeant's docs live, and what agents may not touch without the owner's say-so.",
   "type": "object",

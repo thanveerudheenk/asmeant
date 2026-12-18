@@ -2,8 +2,6 @@
 
 Asmeant is a workflow for building software with AI agents, where the owner signs off on what each feature should do before any code is written and tries it before it is accepted. It is plain Markdown and Agent Skills that any coding agent can follow, with a Claude Code plugin as one way to install it.
 
-**Status: under construction.**
-
 ```text
 setup → frame → ★ FRAME: owner approves the project brief
           │
@@ -17,25 +15,30 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 - **A git repository.** `asmeant-setup`, `asmeant-frame` and `asmeant-shape` need nothing more.
 - **GitHub, from `asmeant-plan` on.** `asmeant-plan`, `asmeant-build`, `asmeant-prove` and `asmeant-close` keep each slice on a GitHub issue and move work through GitHub pull requests. The project must be a GitHub repository, and the agent must be able to create issues and pull requests in it, for example with the GitHub CLI (`gh`), signed in. There is no way to run these four skills without GitHub: each one stops if it cannot reach it.
-- **An agent tool that reads Agent Skills**, such as Claude Code or Codex. Asmeant's own scripts and the guard hook need Node.js, with nothing to install.
+- **Branch protection on the base branch, if your GitHub plan has it.** `asmeant-setup` asks you to turn it on, so nothing reaches the base branch without a pull request. GitHub Free has no branch protection on private repositories. On a free private repository, the guard hook (in Claude Code) and the written rules in `AGENTS.md` are all that keep agents off the base branch, and both are a safety net against mistakes, not a security boundary. Watch what agents push, or make the repository public or move to a paid plan to get branch protection.
+- **An agent tool that reads Agent Skills**, such as Claude Code or Codex.
+- **Node.js 22 or later**, for the guard hook and Asmeant's own checks, with nothing to install. Nothing they use is newer than Node.js 18.8, but 18 and 20 are past their end of life, and 22 is the oldest version they are tested on.
 
 ## Install
 
 ### Claude Code
 
-Asmeant is not published yet, so install the plugin from a local copy of this repository. In Claude Code, run:
+In Claude Code, install the plugin from this repository in one line:
 
 ```text
-/plugin install asmeant --marketplace <path-to-asmeant>
+/plugin install asmeant --marketplace thanveerudheenk/asmeant
 ```
 
-Once the repository is published on GitHub, the same command takes the repository instead of a path:
+Or add this repository as a plugin marketplace first, then install from it:
 
 ```text
-/plugin install asmeant --marketplace <owner>/asmeant
+/plugin marketplace add thanveerudheenk/asmeant
+/plugin install asmeant@asmeant
 ```
 
-`<owner>` is a placeholder until then. The skills appear as `/asmeant:asmeant-setup`, `/asmeant:asmeant-frame` and so on, and the guard hook turns on for any project that has an `asmeant.json`. Start in your project with `/asmeant:asmeant-setup`.
+Both do the same. The second works on versions of Claude Code that do not have the `--marketplace` option. To install from a local copy instead, give its path in place of `thanveerudheenk/asmeant`.
+
+The skills appear as `/asmeant:asmeant-setup`, `/asmeant:asmeant-frame` and so on, and the guard hook turns on for any project that has an `asmeant.json`. Start in your project with `/asmeant:asmeant-setup`.
 
 ### Codex
 

@@ -1,9 +1,9 @@
 # {Project name}: project brief
 
-Approved at Frame: {YYYY-MM-DD}
-Last verified: {YYYY-MM-DD}
+Approved at Frame: not yet
+Last verified: not yet
 
-> How to fill this in: `frame` writes this file once, and `close` keeps it current after every slice. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+> How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule and marks its slice "In progress" on the slice map, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
 
 ## Problem and outcome
 
@@ -34,10 +34,11 @@ Last verified: {YYYY-MM-DD}
 > What goes here: the rules that must hold everywhere, numbered R1, R2… across the whole project. Tests cite them by number, so a number is never reused: a rule that stops applying is marked "Retired", with the reason. A slice that needs a new rule adds it here with the next number.
 >
 > Example:
-> - **R1** The price a customer pays is the price shown at checkout.
-> - **R2** An order is paid for at most once.
-> - **R3** A book's stock count is never below zero.
-> - **R4** Only a manager can issue a refund.
+> - **R1** A book is never sold when its stock count is zero.
+> - **R2** A book's stock count is never below zero.
+> - **R3** An order is paid for at most once.
+> - **R4** The price a customer pays is the price shown at checkout.
+> - **R5** Only a manager can issue a refund.
 
 ## Constraints
 

@@ -16,9 +16,9 @@
 >
 > | Row | Scenario | Expected | Tests that ran | Actual | Result |
 > |---|---|---|---|---|---|
-> | B1 | Pay for the last copy | Order confirmed, stock 0 | 1: `B1, R3: paying for the last copy confirms the order` | Order confirmed, stock 0 | Pass |
-> | B3 | Payment fails | No order, stock unchanged | 1: `B3, R2: a failed payment makes no order` | No order, stock unchanged | Pass |
-> | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | 2, both named "N1, R3:" | One succeeds, stock 0 | Pass |
+> | B1 | Pay for the last copy | Order confirmed, stock 0 | 1: `B1, R2: paying for the last copy confirms the order` | Order confirmed, stock 0 | Pass |
+> | B3 | Payment fails | No order, stock unchanged | 1: `B3, R3: a failed payment makes no order` | No order, stock unchanged | Pass |
+> | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | 2, both named "N1, R1:" | One succeeds, stock 0 | Pass |
 
 ## Try it yourself
 

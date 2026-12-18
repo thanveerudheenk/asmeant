@@ -17,6 +17,7 @@ Where a skill asked something this script did not answer, the answer was added d
 - **Protected paths and gated commands:** accept the recommendations.
 - **The whole `asmeant.json`:** yes.
 - **Branch protection:** "No code host yet. I'll turn it on when the repository goes to GitHub."
+- **`CLAUDE.md`.** **Added after the run:** setup asks whether to add the line `@AGENTS.md` to a new `CLAUDE.md`, so that Claude Code reads `AGENTS.md` too, but the run did not record an answer. The owner's answer: "Yes, add it."
 
 ## asmeant-frame
 

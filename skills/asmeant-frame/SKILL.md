@@ -11,7 +11,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 - Switch to the branch `asmeant/setup`, or make it from the base branch if it does not exist. Commit everything below on it.
 - Read `asmeant.json`. If it is missing, stop and offer `asmeant-setup`.
-- Read the brief at `paths.brief`. If "Approved at Frame" has a date, the project is framed: if `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, do only step 6, then step 9, on `asmeant/setup` brought up to date with the latest base branch; otherwise stop and offer `asmeant-shape`. If a draft exists, carry on from it.
+- Read the brief at `paths.brief`. If "Approved at Frame" has a date (it reads "not yet" until Frame), the project is framed: if `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, do only step 6, then step 9, on `asmeant/setup` brought up to date with the latest base branch; otherwise stop and offer `asmeant-shape`. If a draft exists, carry on from it.
 
 ## Steps
 

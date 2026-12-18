@@ -29,10 +29,11 @@ Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 ## Rules kept
 
-> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check: a test's name contains the rule number and a colon, such as "R3:" or "B2, R3:".
+> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check: a test's name contains the rule number and a colon, such as "R2:" or "B2, R2:".
 >
 > Example:
-> - **R3** A book's stock count is never below zero. Test names contain "R3:".
+> - **R1** A book is never sold when its stock count is zero. Test names contain "R1:".
+> - **R2** A book's stock count is never below zero. Test names contain "R2:".
 
 ## Files
 
@@ -88,8 +89,8 @@ Check: `{command}` → {expected result}
 >
 > | Sheet row | Scenario | Runs as | Expected |
 > |---|---|---|---|
-> | B2 | The last copy is held by one basket; another customer opens the book | `npm test -- hold.scenario` | 1 test passes, `B2, R3: a held last copy shows "Out of stock"`: "Out of stock", and it cannot be added |
-> | N1 | Two checkouts for the last copy start at the same moment | `npm test -- hold.race` | 2 tests pass, both named "N1, R3:": exactly one checkout succeeds; stock is 0, not -1 |
+> | B2 | The last copy is held by one basket; another customer opens the book | `npm test -- hold.scenario` | 1 test passes, `B2, R1: a held last copy shows "Out of stock"`: "Out of stock", and it cannot be added |
+> | N1 | Two checkouts for the last copy start at the same moment | `npm test -- hold.race` | 2 tests pass, both named "N1, R1:": exactly one checkout succeeds; stock is 0, not -1 |
 
 A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass.
 

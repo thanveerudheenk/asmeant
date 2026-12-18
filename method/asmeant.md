@@ -61,7 +61,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
 - Before a question about policy, such as refunds or data retention, it researches first and marks which answers came from research and which are its own guesses.
 - On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
-- It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R3: a book's stock count is never below zero."
+- It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R2: a book's stock count is never below zero."
 - It turns each binding decision into a decision record.
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early.
@@ -108,7 +108,7 @@ The verify command and the Core paths are required. On a new project, `setup` wr
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
-The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. What keeps the base branch safe is branch protection on the code host, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on.
+The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. What keeps the base branch safe is branch protection on GitHub, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on. GitHub Free has no branch protection on private repositories: there, only the guard hook and the written rules keep agents off the base branch, so the owner checks what agents push.
 
 ## Checkpoints
 
