@@ -32,10 +32,10 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 
 | Role | Who | Does |
 |---|---|---|
-| **Owner** | The one person who decides what is built | Approves the project brief and each behaviour sheet, makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
-| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
+| **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
+| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
 | **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree and opens one pull request into the slice branch. |
-| **Fresh reviewer** | A fresh agent that did not write the code | Reviews each task-card pull request against its task card, and checks that a Core task card carries its protections. |
+| **Fresh reviewer** | A fresh agent that did not write the code | Before Approve, checks each slice's contract against its behaviour sheet. After that, reviews each task-card pull request against its task card, and checks that a Core task card carries every protection that applies. |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
 
 The owner's time goes to the three checkpoints and to the decisions only they can make. Everything else is agent work.
@@ -67,9 +67,10 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It reads the project brief, so the slice inherits its rules.
 - It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
+- Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do.
+- It has a fresh reviewer check the contract against the behaviour sheet before the owner sees either.
 
-**plan** turns the approved behaviour sheet into work.
-- It writes the slice doc's contract: the screens, routes and data shapes other code will rely on.
+**plan** turns the approved behaviour sheet and contract into work.
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
 - It opens the **slice issue**.
 
@@ -115,7 +116,9 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
    - **Expected outcomes**, in plain words. "A customer who orders the last copy gets it; the next customer sees 'out of stock'."
    - **Decisions only the owner can make**, usually three to seven, each with a recommended answer. "Can a customer reserve a book that is out of stock?"
    - **Must never happen.** "Two customers both pay for the last copy."
-3. The owner approves the behaviour sheet and the contract, or changes them. The result goes on the slice issue.
+3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, and nothing in the contract allows what the sheet forbids. Any mismatch is fixed before the owner sees them.
+4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
+5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The result goes on the slice issue.
 
 Every row of the approved behaviour sheet becomes a scenario check in some task card, so it is tested before the slice is offered for Accept.
 
@@ -134,8 +137,9 @@ The owner then accepts or rejects. A rejection records its reasons on the slice 
 
 A task card is one unit of agent work.
 
-- **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the files to touch, the rules it must keep (by number), its accept checks, and any Core protections.
+- **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the part of the contract it builds, the files to touch, the rules it must keep (by number), its accept checks, and the Core protections that apply.
 - **Small.** About 400 changed lines, tests included and generated files left out. Past about 600, split it into two task cards.
+- **Bug fixes start with a failing test.** A bug fix starts with a failing test that shows the bug; the fix doesn't edit that test.
 - **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged.
 - **One pull request.** Each task card becomes one pull request into the slice branch. It is done when that pull request merges.
 - **Tracked on the slice issue.** The issue's checklist shows which task cards are merged. Agents may tick and edit it without asking.
@@ -146,7 +150,7 @@ A task card is one unit of agent work.
 
 **Core** is the part of a project where a mistake does the most harm. In the bookshop it is taking payment, counting stock and deciding which staff can issue refunds. Each project names its Core as path patterns in `asmeant.json`. A task card that touches those paths is a Core task card.
 
-A Core task card carries all of these **Core protections**:
+A Core task card carries every one of these **Core protections** that applies. Any it skips is named, with the reason, in the remaining risks.
 
 1. **Constraints** in the database or type system that make the invalid state impossible. For example, a stock count column that cannot go below zero.
 2. **Race tests** that run competing actions at once, with data chosen so that a broken rule gives a different result. For example, two orders for the last copy.
@@ -188,16 +192,20 @@ The project goes public only when every line is done.
 An agent that keeps going on a guess does more harm than one that stops. An agent stops and hands back when:
 
 - a business decision is needed that the project brief and the behaviour sheet do not answer;
+- the task card or contract is silent or wrong on something the work depends on;
+- the work would change the approved contract;
 - the work would break a numbered rule or a "must never happen" item;
 - a task card turns out larger than about 600 lines, or needs files it does not name;
 - a check fails, and fixing it would change the approved behaviour;
 - the same check still fails after two honest attempts;
-- a Core change cannot carry all its Core protections;
+- a Core task card cannot carry a protection that applies;
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
 
 Who hands back to whom:
 - An executor hands back to the lead agent.
 - The lead agent hands back to the owner, on the slice issue, when the question is one only the owner can answer.
+
+A task card that stays stuck goes back to `plan`, to be rewritten or split. It is not handed to a bigger model to push through.
 
 A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. The agent leaves the branch clean, with all work committed or none, so the next agent can pick it up.
 

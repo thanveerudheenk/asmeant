@@ -12,11 +12,15 @@ What the agent hands the owner at Accept. It has three parts: a scenario report 
 
 ## Approve
 
-Checkpoint 1, at the start of each slice. The owner approves the slice's behaviour sheet and its contract. No code is written for the slice until this happens.
+Checkpoint 1, at the start of each slice. The owner approves the slice's behaviour sheet, and its contract as a plain summary of what users can do. The owner approves behaviour, not technical detail. No code is written for the slice until this happens.
 
 ## Behaviour sheet
 
 The part of a slice's plan that says, in plain words, what the slice should do. It lists the expected outcomes, the business decisions only the owner can make, and the things that must never happen. In a bookshop, one such thing might be "a book is never sold when its stock count is zero".
+
+## Contract
+
+The part of a slice doc that fixes what other code will rely on: the screens, routes and data shapes. The `shape` skill drafts it alongside the behaviour sheet, and a fresh reviewer checks one against the other. At Approve, the owner sees it as a plain summary of what users can do.
 
 ## Core
 
@@ -24,7 +28,7 @@ The parts of a project where a mistake does the most harm, such as money, stock,
 
 ## Core protections
 
-The extra safeguards a task card must carry when it touches Core: database constraints, tests for race conditions, property-based tests, mutation proof that the tests catch a planted bug, and a review by a fresh agent that did not write the code.
+The extra safeguards for a task card that touches Core: database constraints, tests for race conditions, property-based tests, mutation proof that the tests catch a planted bug, and a review by a fresh agent that did not write the code. The task card carries every one that applies. Any it skips is named, with the reason, in the slice's remaining risks.
 
 ## Frame
 
