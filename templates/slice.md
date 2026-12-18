@@ -8,7 +8,7 @@ Rules this slice relies on: {R numbers from the project brief, for example R1, R
 
 > How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes "Owns", the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Replace each `>` guidance block with the real content, and delete the guidance.
 >
-> Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc.
+> Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc, except to fix the path of a file it moves.
 
 ## Owns
 
@@ -66,6 +66,7 @@ The owner approves this section at Approve.
 > How to fill this in: `shape` drafts the contract alongside the behaviour sheet. A fresh reviewer checks it against the sheet before the owner sees either: every expected outcome has a way to happen, and nothing here allows what the sheet forbids.
 
 Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
+Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shape` at Approve}
 
 ### What users can do
 
@@ -75,12 +76,12 @@ Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 
 ### Technical part
 
-> What goes here: what other code will rely on: screens, routes, data shapes, events. Point to the source of detail, such as types, a schema or an API snapshot, rather than repeating it.
+> What goes here: what other code will rely on: screens, routes, data shapes, events. Point to the source of detail rather than repeating it. Name it the way a search finds it, as a route, a type, a schema or the tests named after a rule, rather than as a file path, which a refactor can move.
 >
 > Example:
 > - Screens: basket, checkout, order confirmation.
 > - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`.
-> - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The types in `src/orders/types.ts` are the source of detail.
+> - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The `Order` type is the source of detail, and the tests named "R2:" check it.
 
 ## Decisions
 
@@ -107,6 +108,6 @@ Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 
 ## Remaining risks
 
-> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue links here, and the acceptance pack shows it to the owner. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
+> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue and the acceptance pack link here. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
 >
 > Example: The payment callback is tested against the provider's test mode only. Before launch: test one real payment end to end (added to the launch gate).

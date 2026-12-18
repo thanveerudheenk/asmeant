@@ -9,7 +9,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 ## Before you start
 
-- Read `asmeant.json` and the brief at `paths.brief`. If the brief has no "Approved at Frame" date, stop and offer `frame`.
+- Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `frame`.
 - Pick the slice: the first "Planned" row of the slice map, or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
 
@@ -33,13 +33,13 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 6. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do". Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer. Then ask them to approve the behaviour sheet and the summary, or say what to change.
    - On a change: update the sheet and the contract, run the fresh review again if the contract changed, then ask again.
-   - On approval, and only then: fill in "Owner's answer", copy each answer to "Decisions" with today's date, and write a decision record for each binding one.
+   - On approval, and only then: fill in the "Approved" line with today's date and the result, fill in "Owner's answer", copy each answer to "Decisions" with today's date, and write a decision record for each binding one.
 
    Never mark the checkpoint passed for the owner.
 
 7. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
 
-8. **Commit and hand over.** Commit on the slice branch, with the Approve result in the commit message, such as "Approve: approved, D2 changed to 10 minutes, {date}", so that `plan` can copy it to the slice issue. Then offer `plan`. Do not write task cards.
+8. **Commit and hand over.** Commit on the slice branch. Then offer `plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
 
 ## Stop and ask
 

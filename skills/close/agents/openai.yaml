@@ -1,0 +1,7 @@
+interface:
+  display_name: "Asmeant: close"
+  short_description: "Close an accepted slice and open its pull request"
+  default_prompt: "Use $close to close the accepted slice."
+
+policy:
+  allow_implicit_invocation: false

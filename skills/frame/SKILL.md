@@ -9,6 +9,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 ## Before you start
 
+- Switch to the branch `asmeant/setup`, or make it from the base branch if it does not exist. Commit everything below on it.
 - Read `asmeant.json`. If it is missing, stop and offer `setup`.
 - Read the brief at `paths.brief`. If "Approved at Frame" has a date, stop: the project is framed, so offer `shape`. If a draft exists, carry on from it.
 
@@ -40,7 +41,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
    Never mark the checkpoint passed for the owner.
 
-8. **Hand over.** List the files written. Ask how the owner wants them to reach the base branch; recommend a pull request that they merge. Never push to the base branch. Then offer `shape` for the first slice on the slice map.
+8. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; without a code host, ask the owner to merge it. Never merge it yourself. Once it is merged, offer `shape` for the first slice on the slice map.
 
 ## Stop and ask
 

@@ -8,7 +8,7 @@ Checkpoint 2, at the end of each slice. The owner tries the built slice by hand,
 
 ## Acceptance pack
 
-What the agent hands the owner at Accept. It has three parts: a scenario report that sets each expected outcome beside what really happened, a demo the owner can try for themselves, and a list of the risks that are still open.
+What the agent hands the owner at Accept. It has three parts: a scenario report that sets each expected outcome beside what really happened, a demo the owner can try for themselves, and a link to the slice doc's list of the risks that are still open.
 
 ## Approve
 

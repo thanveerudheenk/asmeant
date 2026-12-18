@@ -34,7 +34,7 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 |---|---|---|
 | **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
 | **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
-| **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree and opens one pull request into the slice branch. |
+| **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
 | **Fresh reviewer** | A fresh agent that did not write the code | Before Approve, checks each slice's contract against its behaviour sheet. After that, reviews each task-card pull request against its task card, and checks that a Core task card carries every protection that applies. |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
 
@@ -75,7 +75,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
 - It opens the **slice issue** on GitHub.
 
-**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result, merges the pull request into the slice branch, and ticks the task card on the slice issue.
+**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result against the task card, opens the pull request into the slice branch, merges it, and ticks the task card on the slice issue.
 
 **prove** runs every scenario, prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
 
@@ -88,7 +88,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 - Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
 - Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
-- Only the owner merges into the base branch, and only after Accept.
+- `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then.
+- Only the owner merges into the base branch: a slice branch only after Accept, and `asmeant/setup` only after Frame.
 
 ### Configuration
 
@@ -121,7 +122,7 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
    - **Must never happen.** "Two customers both pay for the last copy."
 3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, and nothing in the contract allows what the sheet forbids. Any mismatch is fixed before the owner sees them.
 4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
-5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers go in the slice doc, and the result goes on the slice issue when `plan` opens it.
+5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers and the result go in the slice doc, and `plan` copies the result to the slice issue when it opens it.
 
 Every row of the approved behaviour sheet becomes a scenario check in some task card, so it is tested before the slice is offered for Accept.
 
@@ -132,7 +133,7 @@ At the end of each slice. It takes the owner about 30 to 60 minutes.
 The agent posts the acceptance pack on the slice issue:
 - **Scenario report:** every scenario, with the expected outcome beside what actually happened.
 - **Hands-on demo:** the slice running locally with realistic sample data, and steps the owner can follow. The owner goes beyond them: they change quantities, empty the stock and try to break it.
-- **Remaining risks:** what is still unproven, in plain words, from the slice doc.
+- **Remaining risks:** a link to the slice doc's list of what is still unproven, at the commit `prove` ran on.
 
 The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. On Accept, `close` runs.
 
@@ -161,7 +162,7 @@ A Core task card carries every one of these **Core protections** that applies. A
 4. **Mutation proof:** break the rule on purpose, and show that the key tests fail.
 5. **A fresh technical review** by an agent that did not write the code.
 
-Each slice also keeps a **remaining-risks list** in its slice doc, which the acceptance pack shows the owner.
+Each slice also keeps a **remaining-risks list** in its slice doc, which the acceptance pack links to.
 
 Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. This is an item on the launch gate, so it cannot be forgotten.
 
@@ -186,7 +187,7 @@ A slice doc stays true after its slice closes, because later slices mark what th
 - `shape` reads every slice doc whose "Owns" list overlaps the new slice's contract or rules.
 - When the new slice changes one of their decisions or contract lines, the new slice's pull request marks the old line "Changed by slice NN, D#", naming the new slice and the decision that changed it. It does not rewrite the old line. A decision that has a decision record also gets a new record that replaces it.
 - `close` updates "Last verified" on every slice doc the slice touched.
-- A refactor that keeps behaviour the same does not edit slice docs. They describe behaviour and the contract, not how the code is laid out.
+- A refactor that keeps behaviour the same does not edit slice docs: they describe behaviour and the contract, not how the code is laid out. The one exception is a file path a slice doc names. A refactor that moves that file fixes the path, and changes nothing else in the doc. To keep this rare, slice docs name routes, types and tests named after their rule, rather than file paths.
 
 ### The slice issue
 

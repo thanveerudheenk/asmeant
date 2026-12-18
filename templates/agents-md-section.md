@@ -17,7 +17,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - Only the owner passes a checkpoint (★). Agents never mark one passed for them.
 - **shape** drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
 - **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
-- **build** gives each task card to a fresh executor in its own worktree. Each task card is one pull request into the slice branch. The lead agent merges it once the checks pass and a fresh reviewer approves.
+- **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves.
 - **prove** runs every scenario and posts the acceptance pack on the slice issue.
 - **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
 
@@ -27,7 +27,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
-- When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs.
+- When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.
 - Agents may create, comment on and edit a slice issue without asking.
 - Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
 
@@ -56,6 +56,7 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
 | Launch gate | `docs/launch-gate.md` | Durable, until launch |
+| Setup branch | `asmeant/setup`, made from `{base branch}` | Merged by the owner after Frame |
 | Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
 | Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch |
 | Slice issue | GitHub Issues, one per slice: task-card checklist, checkpoint results, links | Closed by the slice pull request |

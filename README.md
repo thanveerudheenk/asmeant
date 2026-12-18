@@ -30,8 +30,10 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [setup](skills/setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
 - [frame](skills/frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
 - [shape](skills/shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
-
-`plan`, `build`, `prove` and `close` are still to come.
+- [plan](skills/plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
+- [build](skills/build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review, then one pull request into the slice branch.
+- [prove](skills/prove/SKILL.md): runs every scenario, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
+- [close](skills/close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
 
 ## Templates
 

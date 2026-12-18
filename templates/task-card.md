@@ -111,6 +111,8 @@ All must pass before the pull request is opened:
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
 - [ ] {Any check specific to this task card}
 
+When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, and the result of each check. Do not open the pull request or merge; the lead agent does that after a fresh review.
+
 ## Stop conditions
 
 Stop and hand back to the lead agent if:

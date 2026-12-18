@@ -11,7 +11,7 @@ Remaining risks: {link to the slice doc's "Remaining risks" section}
 
 ## Checkpoints
 
-- **Approve:** {YYYY-MM-DD}: {approved, or what the owner changed}
+- **Approve:** {copied by `plan` from the slice doc's "Approved" line}
 - **Accept:** {YYYY-MM-DD}: {accepted, or rejected with the reasons; one line per round}
 
 ## Task cards

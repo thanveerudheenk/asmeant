@@ -33,9 +33,9 @@
 
 ## Remaining risks
 
-> What goes here: what is still unproven, in plain words, and every Core protection that was skipped, with the reason. Say which items went on the launch gate.
+> What goes here: a link to the "Remaining risks" section of the slice doc, at the commit `prove` ran on, so the owner reads the list as it stood when the slice was proven. Do not copy the list here: the slice doc keeps the only copy.
 >
-> Example: Payments are tested against the provider's test mode only. Added to the launch gate: one real payment tested end to end before launch.
+> Example: [Slice 02 remaining risks, at commit `3f9c2ab`](https://github.com/{owner}/{repo}/blob/3f9c2ab/docs/slices/02-checkout.md#remaining-risks)
 
 ## Your decision
 

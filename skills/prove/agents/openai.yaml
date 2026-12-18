@@ -1,0 +1,4 @@
+interface:
+  display_name: "Asmeant: prove"
+  short_description: "Prove a slice and post its acceptance pack"
+  default_prompt: "Use $prove to prove this slice and post the acceptance pack."
