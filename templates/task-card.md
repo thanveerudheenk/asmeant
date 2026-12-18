@@ -11,7 +11,9 @@ Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
 
-**First, check for drift.** Run `git diff --stat {planned-at hash}..HEAD -- {files in scope}`. If a file in scope has changed since this task card was written, compare it with "Current state" below. If they no longer match, that is a stop condition.
+**First, check the branch.** Run `git branch --show-current`. It must print `task/{slice NN}-{slice topic}/{NN}-{topic}`. If it prints anything else, stop and hand back: do not switch branches or make one.
+
+**Then, check for drift.** Run `git diff --stat {planned-at hash}..HEAD -- {files in scope}`. If a file in scope has changed since this task card was written, compare it with "Current state" below. If they no longer match, that is a stop condition.
 
 ## Goal
 
@@ -80,14 +82,16 @@ Check: `{command}` → {expected result}
 
 ## Scenario checks
 
-> What goes here: the rows of the behaviour sheet this task card proves, each as a scenario that runs before the pull request is opened.
+> What goes here: the rows of the behaviour sheet this task card proves, each as a scenario that runs before the pull request is opened. Each expected result names the tests the run must show passing, or how many, and then what they check. Say what the output shows when the filter matches no test, if the test runner reports that as a pass.
 >
 > Example:
 >
 > | Sheet row | Scenario | Runs as | Expected |
 > |---|---|---|---|
-> | B2 | The last copy is held by one basket; another customer opens the book | `npm test -- hold.scenario` | "Out of stock", and it cannot be added |
-> | N1 | Two checkouts for the last copy start at the same moment | `npm test -- hold.race` | Exactly one succeeds; stock is 0, not -1 |
+> | B2 | The last copy is held by one basket; another customer opens the book | `npm test -- hold.scenario` | 1 test passes, `B2, R3: a held last copy shows "Out of stock"`: "Out of stock", and it cannot be added |
+> | N1 | Two checkouts for the last copy start at the same moment | `npm test -- hold.race` | 2 tests pass, both named "N1, R3:": exactly one checkout succeeds; stock is 0, not -1 |
+
+A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass.
 
 ## Core protections
 
@@ -105,7 +109,7 @@ Check: `{command}` → {expected result}
 All must pass before the pull request is opened:
 
 - [ ] `{verify command}` exits 0
-- [ ] Every scenario check above passes
+- [ ] Every scenario check above passes, and each run shows the tests its expected result names
 - [ ] No file outside "In scope" has changed, committed or not: `git diff --name-only {slice branch}` and `git status --short -uall` list only files in scope
 - [ ] Every new test that checks a rule names it by R number
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
@@ -117,6 +121,7 @@ When every accept check passes, commit your work on the task-card branch and rep
 
 Stop and hand back to the lead agent if:
 
+- you are not on the branch `task/{slice NN}-{slice topic}/{NN}-{topic}`;
 - the code in "Current state" does not match what you find;
 - this task card or the contract is silent or wrong on something the work depends on;
 - the work would change the contract, break a rule listed above, or make a "must never happen" row possible;
@@ -141,4 +146,6 @@ A hand-back says what was done, what is blocked and why, and the question, with 
 > - Does every step name exact files and functions?
 > - Are the stop conditions about this task card's real risks?
 > - Is the planned-at commit filled in, and does the drift check list the same files as "In scope"?
+> - Does the branch check name this task card's branch?
+> - Does every scenario check's expected result name its tests, or how many?
 > - Is the file free of secrets? Name where a credential lives, never its value.

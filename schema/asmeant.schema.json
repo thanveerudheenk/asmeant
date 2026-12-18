@@ -17,21 +17,33 @@
       "default": "main"
     },
     "verifyCommand": {
-      "description": "The one command that builds the project and runs its checks and tests. A task card's accept checks require it to exit 0.",
-      "type": "string",
-      "minLength": 1,
-      "examples": ["npm run verify"]
+      "description": "The one command that builds the project and runs its checks and tests. A task card's accept checks require it to exit 0. On a new project with no code yet, setup writes \"set later by asmeant-frame\", and frame replaces it once the tools to build with are decided; plan stops while it is unset.",
+      "anyOf": [
+        { "$ref": "#/$defs/setLater" },
+        {
+          "description": "The command itself.",
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "examples": ["npm run verify", "set later by asmeant-frame"]
     },
     "corePaths": {
-      "description": "Glob patterns, relative to the project root, for the code where a mistake does the most harm, such as payments, stock, permissions and migrations. A task card that touches a matching file is a Core task card and carries the Core protections. Required so that each project decides its Core on purpose; an empty list means the project has no Core yet.",
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "description": "One glob pattern, such as src/payments/**.",
-        "type": "string",
-        "minLength": 1
-      },
-      "examples": [["src/payments/**", "src/stock/**", "db/migrations/**"]]
+      "description": "Glob patterns, relative to the project root, for the code where a mistake does the most harm, such as payments, stock, permissions and migrations. A task card that touches a matching file is a Core task card and carries the Core protections. Required so that each project decides its Core on purpose; an empty list means the project has no Core. On a new project with no code yet, setup writes \"set later by asmeant-frame\", and frame replaces it once the rules are written; plan stops while it is unset.",
+      "anyOf": [
+        { "$ref": "#/$defs/setLater" },
+        {
+          "description": "The list of patterns.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "description": "One glob pattern, such as src/payments/**.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "examples": [["src/payments/**", "src/stock/**", "db/migrations/**"], "set later by asmeant-frame"]
     },
     "paths": {
       "description": "Where Asmeant's docs live, relative to the project root. Leave out any entry to use its default.",
@@ -100,6 +112,12 @@
         "minLength": 1
       },
       "examples": [["git push origin main", "npm publish", "gh release create"]]
+    }
+  },
+  "$defs": {
+    "setLater": {
+      "description": "The value setup writes for verifyCommand and corePaths on a new project with no code yet. Frame replaces it with the real value; plan stops while either still has it.",
+      "const": "set later by asmeant-frame"
     }
   }
 }

@@ -11,13 +11,14 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 - Read `asmeant.json`, the slice doc, the slice issue and the task cards in `paths.taskCards/NN-topic/`.
 - If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
+- Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Pull the latest slice branch `slice/NN-topic`, and work on it.
 
 ## Steps
 
 1. **Run the verify command.** It must exit 0. If it fails, stop: that is work for `asmeant-build`.
 
-2. **Run every scenario check**, from every task card's "Scenario checks" table. Every B and N row of the behaviour sheet must have run. Write down, for each row, the scenario, what was expected and what actually happened. A failed row goes back to `asmeant-build` as a new or changed task card; the slice is not offered for Accept until every row passes.
+2. **Run every scenario check**, from every task card's "Scenario checks" table. Every B and N row of the behaviour sheet must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row goes back to `asmeant-build` as a new or changed task card; the slice is not offered for Accept until every row passes.
 
 3. **Update the slice doc's "Remaining risks".** List what is still unproven, in plain words, and every Core protection a task card skipped, with the reason. Mark each item that must be done before launch. Commit and push, and note the commit hash.
 

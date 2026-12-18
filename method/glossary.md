@@ -56,7 +56,7 @@ The file `docs/slices/NN-topic.md` for one slice. It lists what the slice owns, 
 
 ## Slice issue
 
-The one tracker issue for each slice. It holds a checklist of the slice's task cards, the results of both checkpoints, and links to the slice doc and the acceptance pack. The slice's decisions and remaining risks are in the slice doc, not here.
+The one GitHub issue for each slice. It holds a checklist of the slice's task cards, the results of both checkpoints, and links to the slice doc and the acceptance pack. The slice's decisions and remaining risks are in the slice doc, not here.
 
 ## Task card
 

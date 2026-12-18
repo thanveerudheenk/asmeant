@@ -11,6 +11,8 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 - Read `asmeant.json`, the brief at `paths.brief`, and the slice doc at `paths.slices/NN-topic.md` on the slice branch `slice/NN-topic`.
 - If the slice doc's "Approved" line has no date, stop and offer `asmeant-shape`.
+- If `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, stop: task cards cannot be written without them. Offer `asmeant-frame`, which sets them.
+- Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Work on the slice branch, and commit everything below on it.
 
 ## Steps
@@ -25,6 +27,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
    - **Core:** "yes" when any file in scope matches a pattern in `corePaths`. A Core task card names how it provides each Core protection that applies, and why it skips any other. If a task card creates code where a mistake does the most harm, such as money, stock, permissions or migrations, and no pattern matches it, ask the owner to add one to `corePaths` before you write the task cards.
    - **Built by an earlier task card:** when a task card relies on code that an earlier task card in this slice creates, its "Current state" lists exactly what that task card promises (files, names, signatures and sample data), marked "built by task card NN", with a command the executor runs to check it before the first step.
    - **Slice issue:** the issue does not exist yet; step 7 fills in its number.
+   - **Scenario checks:** each expected result names the tests the run must show passing, or how many, such as "1 test passes: `R6: B2 a count of 0 gives "Out of stock"`". Check how your test runner reports a filter that matches no test; if it reports a pass, say in the task card what the output shows instead, so the executor can tell.
    - Copy in the contract part, the rule texts and the current state. Never write "see the slice doc".
 
 4. **Cover every row.** Every expected outcome (B rows) and must-never-happen item (N rows) in the behaviour sheet becomes a scenario check in some task card. Make a list of row → task card, and fix any row without one.

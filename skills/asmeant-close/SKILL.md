@@ -13,13 +13,14 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
 - Read `asmeant.json`, the brief, the slice doc and the slice issue.
 - If the issue's Accept line does not record the owner's acceptance, stop: close runs only after Accept.
+- Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Pull the latest slice branch `slice/NN-topic`, and work on it.
 
 ## Steps
 
 1. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit, where git history keeps it.
 
-2. **Update "Last verified"** to today on every slice doc the slice touched: its own, and each earlier one with a line marked "Changed by slice NN".
+2. **Update "Last verified"** to today on every slice doc the slice touched: its own, where it still reads "not yet, slice open", and each earlier one with a line marked "Changed by slice NN".
 
 3. **Add to the launch gate.** For each "before launch" item in the slice doc, add an unticked line to the launch gate at `paths.launchGate`, ending "Set by: slice NN, {remaining risks or D#}".
 

@@ -13,6 +13,12 @@ setup → frame → ★ FRAME: owner approves the project brief
           └───────────────────────── next slice from the slice map ────────────────────────┘
 ```
 
+## Requirements
+
+- **A git repository.** `asmeant-setup`, `asmeant-frame` and `asmeant-shape` need nothing more.
+- **GitHub, from `asmeant-plan` on.** `asmeant-plan`, `asmeant-build`, `asmeant-prove` and `asmeant-close` keep each slice on a GitHub issue and move work through GitHub pull requests. The project must be a GitHub repository, and the agent must be able to create issues and pull requests in it, for example with the GitHub CLI (`gh`), signed in. There is no way to run these four skills without GitHub: each one stops if it cannot reach it.
+- **An agent tool that reads Agent Skills**, such as Claude Code or Codex. Asmeant's own scripts and the guard hook need Node.js, with nothing to install.
+
 ## Install
 
 ### Claude Code

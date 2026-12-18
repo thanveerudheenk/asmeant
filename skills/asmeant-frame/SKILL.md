@@ -11,12 +11,12 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 - Switch to the branch `asmeant/setup`, or make it from the base branch if it does not exist. Commit everything below on it.
 - Read `asmeant.json`. If it is missing, stop and offer `asmeant-setup`.
-- Read the brief at `paths.brief`. If "Approved at Frame" has a date, stop: the project is framed, so offer `asmeant-shape`. If a draft exists, carry on from it.
+- Read the brief at `paths.brief`. If "Approved at Frame" has a date, the project is framed: if `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, do only step 6, then step 9, on `asmeant/setup` brought up to date with the latest base branch; otherwise stop and offer `asmeant-shape`. If a draft exists, carry on from it.
 
 ## Steps
 
 1. **Pick the mode**, and tell the owner which one and why.
-   - **Greenfield:** there is no application code yet. Ask about every section of the brief, and about the tools to build with, which become a decision record. Keep them in step with the verify command in `asmeant.json`.
+   - **Greenfield:** there is no application code yet. Ask about every section of the brief, and about the tools to build with, which become a decision record. `setup` has left the verify command and the Core paths as `set later by asmeant-frame`; step 6 sets them.
    - **Existing codebase:** first read the code, README, docs, tests, schemas and CI. Draft every section you can from them, and mark each drafted answer "(researched: {file})". Ask only about the gaps and the answers you are unsure of.
 
 2. **Interview the owner, one question at a time**, working through the sections of [the brief template](../../templates/project.md) in order. Each question:
@@ -33,15 +33,21 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 5. **Write a decision record** for each binding decision, from [the template](../../templates/decision-record.md), numbered 001, 002… in `paths.decisions`, with status "proposed". List each one under the brief's "Decisions".
 
-6. **Add the launch gate items.** Copy each item of the brief's launch gate seed to the launch gate at `paths.launchGate`, as an unticked line ending "Set by: project brief, launch gate seed." If the launch gate does not exist, create it first, as `setup` does.
+6. **Set what setup left for later.** If `verifyCommand` or `corePaths` in `asmeant.json` reads `set later by asmeant-frame`, set it now, once the tools to build with are decided and the rules are written. Ask one question for each, with a recommended answer and a reason:
+   - **Verify command:** the one command, for the tools you decided, that will build the project and run every check and test, such as `npm run verify`. The first task card creates it.
+   - **Core paths:** glob patterns for the folders that will hold the code where a mistake does the most harm, such as the code that keeps a money, stock or permission rule. Base them on the tools you decided, and give the rule numbers each pattern protects. An empty list is allowed only if no rule needs Core protection.
 
-7. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the slice map, the decisions, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
+   Show the changed `asmeant.json`, and write it only after the owner says yes. It is usually a protected path, so the owner is asked again before the edit.
+
+7. **Add the launch gate items.** Copy each item of the brief's launch gate seed to the launch gate at `paths.launchGate`, as an unticked line ending "Set by: project brief, launch gate seed." If the launch gate does not exist, create it first, as `setup` does.
+
+8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the slice map, the decisions, the verify command and Core paths, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
    - On a change: make it, then ask again.
    - On approval, and only then: drop the marks on the answers the owner confirmed, and move any they would not confirm to "Open questions". Set "Approved at Frame" and "Last verified" to today, and set each decision record to "accepted {today}".
 
    Never mark the checkpoint passed for the owner.
 
-8. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; without a code host, ask the owner to merge it. Never merge it yourself. Once it is merged, offer `asmeant-shape` for the first slice on the slice map.
+9. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; if the repo is not on GitHub yet, ask the owner to merge it locally. Never merge it yourself. Once it is merged, offer `asmeant-shape` for the first slice on the slice map.
 
 ## Stop and ask
 

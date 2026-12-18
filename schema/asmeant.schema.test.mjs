@@ -1,5 +1,7 @@
 // Tests for schema/asmeant.schema.json: every property and items entry has a
-// description, and the default paths are the ones method/asmeant.md names.
+// description, the default paths are the ones method/asmeant.md names, and the
+// "set later by asmeant-frame" state that setup writes on a new project is
+// accepted, with the same words wherever the skills and the method use them.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,6 +10,7 @@ import { describe, it } from 'node:test';
 const read = (relative) => readFileSync(new URL(relative, import.meta.url), 'utf8');
 const schema = JSON.parse(read('./asmeant.schema.json'));
 const method = read('../method/asmeant.md');
+const SET_LATER = 'set later by asmeant-frame';
 
 // The keys under "paths", in the order the method names their defaults.
 const PATH_KEYS = ['brief', 'decisions', 'slices', 'taskCards', 'launchGate'];
@@ -47,7 +50,7 @@ describe('schema descriptions', () => {
 
   it('finds properties and items entries at every depth', () => {
     const where = describedParts(schema).map((p) => p.at);
-    assert.ok(where.includes('#/properties/corePaths/items'));
+    assert.ok(where.includes('#/properties/corePaths/anyOf/1/items'));
     assert.ok(where.includes('#/properties/paths/properties/launchGate'));
   });
 
@@ -80,5 +83,77 @@ describe('default paths', () => {
   it('repeats the same defaults in the default for the whole paths object', () => {
     const each = Object.fromEntries(PATH_KEYS.map((key) => [key, paths.properties[key].default]));
     assert.deepEqual(paths.default, each);
+  });
+});
+
+/**
+ * Checks a value against the parts of JSON Schema this schema uses: type,
+ * required, properties, additionalProperties: false, minLength, uniqueItems,
+ * items, anyOf, const and local $ref. Returns a list of problems, empty if none.
+ */
+function problems(value, node, where = '$') {
+  if (node.$ref) {
+    const target = node.$ref.replace(/^#\//, '').split('/').reduce((n, key) => n[key], schema);
+    return problems(value, target, where);
+  }
+  if (node.anyOf) {
+    return node.anyOf.some((option) => problems(value, option, where).length === 0) ? [] : [`${where}: matches no option`];
+  }
+  if ('const' in node) return value === node.const ? [] : [`${where}: is not ${JSON.stringify(node.const)}`];
+  const found = [];
+  const type = Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
+  if (node.type && node.type !== type) return [`${where}: is ${type}, not ${node.type}`];
+  if (type === 'string' && node.minLength !== undefined && value.length < node.minLength) found.push(`${where}: too short`);
+  if (type === 'array') {
+    if (node.uniqueItems && new Set(value.map((v) => JSON.stringify(v))).size !== value.length) found.push(`${where}: repeats an item`);
+    if (node.items) value.forEach((v, i) => found.push(...problems(v, node.items, `${where}[${i}]`)));
+  }
+  if (type === 'object') {
+    for (const key of node.required ?? []) if (!(key in value)) found.push(`${where}: ${key} is missing`);
+    for (const [key, v] of Object.entries(value)) {
+      if (node.properties?.[key]) found.push(...problems(v, node.properties[key], `${where}.${key}`));
+      else if (node.additionalProperties === false) found.push(`${where}: ${key} is not allowed`);
+    }
+  }
+  return found;
+}
+
+describe('the "set later" state on a new project', () => {
+  it('names one value for setup to write and frame to replace', () => {
+    assert.equal(schema.$defs.setLater.const, SET_LATER);
+  });
+
+  it('accepts a finished config, such as the bookshop example', () => {
+    const example = JSON.parse(read('../examples/bookshop/asmeant.json'));
+    assert.deepEqual(problems(example, schema), []);
+  });
+
+  it('accepts verifyCommand and corePaths both set later, as setup writes them', () => {
+    const config = { baseBranch: 'main', verifyCommand: SET_LATER, corePaths: SET_LATER, protectedPaths: ['asmeant.json'] };
+    assert.deepEqual(problems(config, schema), []);
+  });
+
+  it('accepts either one set later while the other is set', () => {
+    assert.deepEqual(problems({ verifyCommand: 'npm run verify', corePaths: SET_LATER }, schema), []);
+    assert.deepEqual(problems({ verifyCommand: SET_LATER, corePaths: [] }, schema), []);
+  });
+
+  it('still refuses a config that leaves either one out, or gets the words wrong', () => {
+    assert.notDeepEqual(problems({ corePaths: [] }, schema), []);
+    assert.notDeepEqual(problems({ verifyCommand: 'npm run verify' }, schema), []);
+    assert.notDeepEqual(problems({ verifyCommand: 'npm run verify', corePaths: 'set later' }, schema), []);
+    assert.notDeepEqual(problems({ verifyCommand: '', corePaths: [] }, schema), []);
+    assert.notDeepEqual(problems({ verifyCommand: 'npm run verify', corePaths: ['src/**', 'src/**'] }, schema), []);
+  });
+
+  it('uses the same words in the method and in the skills that write, replace and check them', () => {
+    for (const file of [
+      '../method/asmeant.md',
+      '../skills/asmeant-setup/SKILL.md',
+      '../skills/asmeant-frame/SKILL.md',
+      '../skills/asmeant-plan/SKILL.md',
+    ]) {
+      assert.ok(read(file).includes(SET_LATER), `${file} should say "${SET_LATER}"`);
+    }
   });
 });

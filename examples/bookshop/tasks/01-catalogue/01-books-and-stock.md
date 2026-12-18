@@ -9,7 +9,9 @@ Planned at: commit `7dd5363`, 2026-12-18
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
 
-**First, check for drift.** Run `git diff --stat 7dd5363..HEAD -- package.json .gitignore src/db src/stock`. If a file in scope has changed since this task card was written, compare it with "Current state" below. If they no longer match, that is a stop condition.
+**First, check the branch.** Run `git branch --show-current`. It must print `task/01-catalogue/01-books-and-stock`. If it prints anything else, stop and hand back: do not switch branches or make one.
+
+**Then, check for drift.** Run `git diff --stat 7dd5363..HEAD -- package.json .gitignore src/db src/stock`. If a file in scope has changed since this task card was written, compare it with "Current state" below. If they no longer match, that is a stop condition.
 
 ## Goal
 
@@ -174,13 +176,13 @@ Check: `git diff --stat` prints nothing (the files match what you staged in step
 
 | Sheet row | Scenario | Runs as | Expected |
 |---|---|---|---|
-| B2 | A book with stock count 0 gets its label | `node --test --test-name-pattern="R6: B2"` | The test passes: "Out of stock" |
-| B3 | Books with one and two copies get their labels | `node --test --test-name-pattern="R6: B3"` | The test passes: "Only 1 left", "Only 2 left" |
-| B4 | Books with three and more copies get their label | `node --test --test-name-pattern="R6: B4"` | The test passes: "In stock" |
-| N1 | Any stock count of zero, among 2,000 random counts | `node --test --test-name-pattern="R6: N1"` | The test passes: never "In stock" or "Only N left" at zero |
-| N2 | Storing or updating a stock count to below zero | `node --test --test-name-pattern="R2: N2"` | Every test passes: refused by the database, and no negative count is stored |
+| B2 | A book with stock count 0 gets its label | `node --test --test-name-pattern="R6: B2"` | 1 test passes, `R6: B2 a count of 0 gives "Out of stock"`: "Out of stock" |
+| B3 | Books with one and two copies get their labels | `node --test --test-name-pattern="R6: B3"` | 1 test passes, `R6: B3 counts of 1 and 2 give "Only 1 left" and "Only 2 left"` |
+| B4 | Books with three and more copies get their label | `node --test --test-name-pattern="R6: B4"` | 1 test passes, `R6: B4 counts of 3 and more give "In stock"` |
+| N1 | Any stock count of zero, among 2,000 random counts | `node --test --test-name-pattern="R6: N1"` | 1 test passes, `R6: N1 property: no count of 0 is ever shown as available`: never "In stock" or "Only N left" at zero |
+| N2 | Storing or updating a stock count to below zero | `node --test --test-name-pattern="R2: N2"` | The 5 tests from step 3 pass, each named "R2: N2…": refused by the database, and no negative count is stored |
 
-Each run's output must show a ✔ line for a test whose name contains the pattern. A pattern that matches no test still passes: it lists only the file name, and counts the file as one test.
+A run passes only when its output shows a ✔ line for each test its expected result names, or that many ✔ lines. A run that matches no test is a failure, even though `node --test` reports a pass: its output then lists only the file name, and counts the file as one test.
 
 ## Core protections
 
@@ -195,7 +197,7 @@ Each run's output must show a ✔ line for a test whose name contains the patter
 All must pass before the pull request is opened:
 
 - [ ] `npm run verify` exits 0
-- [ ] Every scenario check above passes
+- [ ] Every scenario check above passes, and each run shows the tests its expected result names
 - [ ] No file outside "In scope" has changed, committed or not: `git diff --name-only slice/01-catalogue` and `git status --short -uall` list only files in scope
 - [ ] Every new test that checks a rule names it by R number
 - [ ] Step 5's two mutations each made a test fail, and both are undone
@@ -207,6 +209,7 @@ When every accept check passes, commit your work on the task-card branch and rep
 
 Stop and hand back to the lead agent if:
 
+- you are not on the branch `task/01-catalogue/01-books-and-stock`;
 - the code in "Current state" does not match what you find;
 - this task card or the contract is silent or wrong on something the work depends on;
 - the work would change the contract, break a rule listed above, or make N1 or N2 possible (a book with no stock shown as available; a stock count below zero stored);

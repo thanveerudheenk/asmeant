@@ -178,13 +178,15 @@ describe('decide and the hook process', () => {
   let project;
   let bare;
   let broken;
+  let fresh;
 
   before(() => {
     const root = mkdtempSync(path.join(os.tmpdir(), 'asmeant-guard-'));
     project = path.join(root, 'shop');
     bare = path.join(root, 'bare');
     broken = path.join(root, 'broken');
-    for (const dir of [project, bare, broken]) mkdirSync(dir);
+    fresh = path.join(root, 'fresh');
+    for (const dir of [project, bare, broken, fresh]) mkdirSync(dir);
     writeFileSync(
       path.join(project, 'asmeant.json'),
       JSON.stringify({
@@ -195,6 +197,17 @@ describe('decide and the hook process', () => {
       }),
     );
     writeFileSync(path.join(broken, 'asmeant.json'), '{ "verifyCommand": "npm run verify", ');
+    // What asmeant-setup writes on a new project, before asmeant-frame sets these two.
+    writeFileSync(
+      path.join(fresh, 'asmeant.json'),
+      JSON.stringify({
+        baseBranch: 'main',
+        verifyCommand: 'set later by asmeant-frame',
+        corePaths: 'set later by asmeant-frame',
+        protectedPaths: ['asmeant.json'],
+        gatedCommands: ['git push origin main'],
+      }),
+    );
   });
 
   after(() => rmSync(path.dirname(project), { recursive: true, force: true }));
@@ -237,6 +250,13 @@ describe('decide and the hook process', () => {
     const reason = decide(bash('ls'), broken);
     assert.match(reason, /asmeant\.json does not parse as JSON/);
     assert.match(decide({ tool_name: 'Read', tool_input: {} }, broken) ?? 'silent', /silent/, 'tools it does not guard stay silent');
+  });
+
+  it('works as usual while verifyCommand and corePaths are set later, as on a new project', () => {
+    assert.match(decide(edit(fresh, 'asmeant.json'), fresh), /protectedPaths/);
+    assert.match(decide(bash('git push origin main'), fresh), /gatedCommands/);
+    assert.equal(decide(edit(fresh, 'docs/project.md'), fresh), null);
+    assert.equal(decide(bash('git push origin asmeant/setup'), fresh), null);
   });
 
   it('asks when protectedPaths or gatedCommands is not a list of strings', () => {

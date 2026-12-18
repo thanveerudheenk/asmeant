@@ -1,6 +1,6 @@
 # Slice 01: Catalogue
 
-Last verified: {YYYY-MM-DD, stamped by `close` of this slice, and of any later slice that marks a line here}
+Last verified: not yet, slice open
 Slice issue: not opened (this example has no code host; the issue's body is in `slice-issue.md`)
 Slice branch: `slice/01-catalogue`
 Task cards: `tasks/01-catalogue/` while the slice is open; after close, a link to that folder at its last commit

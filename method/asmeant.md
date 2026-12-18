@@ -53,7 +53,9 @@ setup → frame → ★ FRAME: owner approves the project brief
           └───────────────────────── next slice from the slice map ────────────────────────┘
 ```
 
-**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. Then it offers to run `asmeant-frame`.
+**GitHub is required from plan on.** `setup`, `frame` and `shape` work in any git repository. `plan`, `build`, `prove` and `close` keep the slice on a GitHub issue and move work through GitHub pull requests, so they need the project on GitHub and an agent that can create issues and pull requests there. There is no fallback: each of the four stops if it cannot reach GitHub.
+
+**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. On a new project with no code yet, it writes the verify command and the Core paths as `set later by asmeant-frame`, because neither can be known before the tools and the rules are chosen. Then it offers to run `asmeant-frame`.
 
 **frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`).
 - It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
@@ -61,6 +63,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
 - It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R3: a book's stock count is never below zero."
 - It turns each binding decision into a decision record.
+- On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early.
 
 **shape** starts each **slice**.
@@ -72,6 +75,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It has a fresh reviewer check the contract against the behaviour sheet before the owner sees either.
 
 **plan** turns the approved behaviour sheet and contract into work.
+- It stops if the verify command or the Core paths still read `set later by asmeant-frame`.
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
 - It opens the **slice issue** on GitHub.
 
@@ -99,6 +103,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 - the path patterns that count as Core;
 - where the project brief, decision records, slice docs, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
 - which paths agents may not edit, and which commands need the owner's say-so.
+
+The verify command and the Core paths are required. On a new project, `setup` writes each as the words `set later by asmeant-frame`, and `frame` replaces them with real values. The schema accepts those words; `plan` does not, and stops until they are replaced.
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
@@ -145,7 +151,8 @@ A task card is one unit of agent work.
 - **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the part of the contract it builds, the files to touch, the rules it must keep (by number), its accept checks, and the Core protections that apply.
 - **Small.** About 400 changed lines, tests included and generated files left out. Past about 600, split it into two task cards.
 - **Bug fixes start with a failing test.** A bug fix starts with a failing test that shows the bug; the fix doesn't edit that test.
-- **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged.
+- **On its own branch.** The executor first checks that it is on the task card's branch, and stops if it is not.
+- **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged. Each scenario check's expected result names the tests it runs, or how many, so a run that matches no test counts as a failure, not a pass.
 - **One pull request.** Each task card becomes one pull request into the slice branch. It is done when that pull request merges.
 - **Tracked on the slice issue.** The issue's checklist shows which task cards are merged. Agents may tick and edit it without asking.
 - **A file, not an issue.** Task cards live as files in the slice's task-card folder, because executors read them inside their worktrees, and a long task card can outgrow a tracker's size limit for an issue's text.
@@ -175,7 +182,7 @@ Every doc has a lifetime, and the rules follow from it.
 
 | Lifetime | What | Rule |
 |---|---|---|
-| **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited once accepted, except to mark it replaced: a new record replaces it and names the one it replaces. Each slice doc carries a "Last verified" date. |
+| **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited once accepted, except to mark it replaced: a new record replaces it and names the one it replaces. Each slice doc carries a "Last verified" line, which reads "not yet, slice open" until `close` stamps it with a date. |
 | **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
 | **In flight** | Task cards | Exist only while their slice is open. |
 | **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |

@@ -22,6 +22,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 3. **Check for overlap.** List the screens, routes, data and rules the slice is likely to touch. Search the slice docs in `paths.slices` for each one, and read every slice doc whose "Owns" list overlaps. Note each of their decisions or contract lines the new slice would change.
 
 4. **Write the slice doc** at `paths.slices/NN-topic.md` from [the template](../../templates/slice.md):
+   - **Last verified:** "not yet, slice open". `close` stamps the date.
    - **Owns:** the screens, routes, data and rules this slice will make or define.
    - **Behaviour sheet:** expected outcomes B1, B2…, each with its rule, and every owner's case in at least one row; decisions for the owner D1, D2…, usually three to seven, each with a recommended answer; must never happen N1, N2…, each with the rule it protects.
    - Make each change to an earlier slice's decision or contract line a decision for the owner, naming the old line, such as "Slice 02, D1 says no reservations. Allow them now?"

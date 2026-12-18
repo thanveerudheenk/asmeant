@@ -9,7 +9,9 @@ Planned at: commit `7dd5363`, 2026-12-18
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
 
-**First, check for drift.** Run `git diff --stat 7dd5363..HEAD -- package.json src/catalogue src/web`. Task card 01 creates `package.json` after this task card was written, so that file is expected to show; compare it with "Current state" below. If any file in scope differs from "Current state", or task card 01's code does not match it, that is a stop condition.
+**First, check the branch.** Run `git branch --show-current`. It must print `task/01-catalogue/02-catalogue-pages`. If it prints anything else, stop and hand back: do not switch branches or make one.
+
+**Then, check for drift.** Run `git diff --stat 7dd5363..HEAD -- package.json src/catalogue src/web`. Task card 01 creates `package.json` after this task card was written, so that file is expected to show; compare it with "Current state" below. If any file in scope differs from "Current state", or task card 01's code does not match it, that is a stop condition.
 
 ## Goal
 
@@ -84,7 +86,7 @@ Check before step 1, from the repository root: `node -e "Promise.all(['./src/db/
 |---|---|---|
 | Verify everything | `npm run verify` | exit 0 |
 | This task card's tests | `node --test src/catalogue/books.test.js src/web/app.test.js` | all pass |
-| One scenario | `node --test --test-name-pattern="B5" src/web/app.test.js` | all pass, with a ✔ line naming a "B5" test |
+| One scenario | `node --test --test-name-pattern="B5" src/web/app.test.js` | 1 test passes, with a ✔ line naming the "B5" test |
 | Run the site | `npm start` | prints the address; the site answers on port 3000 |
 
 ## Steps
@@ -142,7 +144,7 @@ Check: `npm start` (set `PORT` if 3000 is busy, and use that port in the URL bel
 
 ### Step 4: Scenario tests
 
-In `src/web/app.test.js`, start `http.createServer(createApp(db))` on port `0` in a `before` hook, with `db = openDatabase()` and `addSampleBooks(db)`, close it in `after`, and use `fetch`. Name each test after its row, as in "Scenario checks" below, such as `B2, R6: a book with no stock stays in the list, labelled "Out of stock"`. Each test checks what its "Expected" cell says. Compare titles, authors and descriptions with `escapeHtml(value)`, and take stock counts and descriptions from `listBooks(db)` and `getBook(db, id)`, not from fixed text.
+In `src/web/app.test.js`, start `http.createServer(createApp(db))` on port `0` in a `before` hook, with `db = openDatabase()` and `addSampleBooks(db)`, close it in `after`, and use `fetch`. Write one test per row of "Scenario checks" below, and name it after its row, such as `B2, R6: a book with no stock stays in the list, labelled "Out of stock"`. Each test checks what its "Expected" cell says. Compare titles, authors and descriptions with `escapeHtml(value)`, and take stock counts and descriptions from `listBooks(db)` and `getBook(db, id)`, not from fixed text.
 
 Also add, in `src/web/app.test.js`: `GET /` answers `302` with `Location: /books`; each row on `/books` links to `/books/{id}` for its book; `/books?q=%20%20` lists all twelve books. And in `src/catalogue/books.test.js`: with `addBook`, two books with the same title by different authors come out ordered by author.
 
@@ -152,19 +154,19 @@ Check: `node --test src/web/app.test.js` → all pass, and `npm run verify` → 
 
 | Sheet row | Scenario | Runs as | Expected |
 |---|---|---|---|
-| B1, R6 | Open `/books` | `node --test --test-name-pattern="B1" src/web/app.test.js` | `200`; the twelve titles appear in the order under "Current state"; each has its author, price and stock label |
-| B2, R6 | Open `/books`, look at A Field Guide to Puddles | `--test-name-pattern="B2"` | Listed, in its place by title, with "Out of stock" |
-| B3, R6 | Open `/books`, look at Moths of the Northern Fells and The Lighthouse Keeper | `--test-name-pattern="B3"` | "Only 1 left" and "Only 2 left" |
-| B4, R6 | Open `/books`, look at the quiet harbour and Under the Hollow Hill | `--test-name-pattern="B4"` | "In stock" for both |
-| B5, R6 | Search `/books?q=LIGHTHOUSE` | `--test-name-pattern="B5"` | Only The Lighthouse at Dusk and The Lighthouse Keeper, with "£10.99", "£8.99" and their stock labels |
-| B6 | Search `/books?q=marlow`, and `/books?q=%C3%A9LODIE` ("éLODIE") | `--test-name-pattern="B6"` | Ada Marlow's two books; Élodie Fairweather's two books |
-| B7 | Search `/books?q=zebra`, and `/books?q=%25` ("%") | `--test-name-pattern="B7"` | `200`, "No books match" with the search text, a link to `/books`, no book listed |
-| B8, R6 | Open The Lighthouse Keeper's page | `--test-name-pattern="B8"` | Its title, "Ada Marlow", "£8.99", its description, "Only 2 left" |
-| B9 | Open `/books/9999` and `/books/abc` | `--test-name-pattern="B9"` | `404`, "We can't find that book", a link to `/books` |
-| N1, R6 | For every sample book with stock count 0, look at its row on `/books`, its row in a search for its title, and its page | `--test-name-pattern="N1"` | "Out of stock" in all three, and never "In stock" or "Only" for that book |
-| (escaping) | Search `/books?q=<script>`, in a test named `escaping: search text is escaped` | `--test-name-pattern="escaping"` | The page holds `&lt;script&gt;`, never `<script>` from the search text |
+| B1, R6 | Open `/books` | `node --test --test-name-pattern="B1" src/web/app.test.js` | 1 test passes, named "B1, R6: …": `200`; the twelve titles appear in the order under "Current state"; each has its author, price and stock label |
+| B2, R6 | Open `/books`, look at A Field Guide to Puddles | `--test-name-pattern="B2"` | 1 test passes, named "B2, R6: …": listed, in its place by title, with "Out of stock" |
+| B3, R6 | Open `/books`, look at Moths of the Northern Fells and The Lighthouse Keeper | `--test-name-pattern="B3"` | 1 test passes, named "B3, R6: …": "Only 1 left" and "Only 2 left" |
+| B4, R6 | Open `/books`, look at the quiet harbour and Under the Hollow Hill | `--test-name-pattern="B4"` | 1 test passes, named "B4, R6: …": "In stock" for both |
+| B5, R6 | Search `/books?q=LIGHTHOUSE` | `--test-name-pattern="B5"` | 1 test passes, named "B5, R6: …": only The Lighthouse at Dusk and The Lighthouse Keeper, with "£10.99", "£8.99" and their stock labels |
+| B6 | Search `/books?q=marlow`, and `/books?q=%C3%A9LODIE` ("éLODIE") | `--test-name-pattern="B6"` | 1 test passes, named "B6: …": Ada Marlow's two books; Élodie Fairweather's two books |
+| B7 | Search `/books?q=zebra`, and `/books?q=%25` ("%") | `--test-name-pattern="B7"` | 1 test passes, named "B7: …": `200`, "No books match" with the search text, a link to `/books`, no book listed |
+| B8, R6 | Open The Lighthouse Keeper's page | `--test-name-pattern="B8"` | 1 test passes, named "B8, R6: …": its title, "Ada Marlow", "£8.99", its description, "Only 2 left" |
+| B9 | Open `/books/9999` and `/books/abc` | `--test-name-pattern="B9"` | 1 test passes, named "B9: …": `404`, "We can't find that book", a link to `/books` |
+| N1, R6 | For every sample book with stock count 0, look at its row on `/books`, its row in a search for its title, and its page | `--test-name-pattern="N1"` | 1 test passes, named "N1, R6: …": "Out of stock" in all three, and never "In stock" or "Only" for that book |
+| (escaping) | Search `/books?q=<script>`, in a test named `escaping: search text is escaped` | `--test-name-pattern="escaping"` | 1 test passes, `escaping: search text is escaped`: the page holds `&lt;script&gt;`, never `<script>` from the search text |
 
-All scenario commands above run as `node --test --test-name-pattern="{row}" src/web/app.test.js`. Each run's output must show a ✔ line for a test whose name contains the pattern. A pattern that matches no test still passes: it lists only the file name, and counts the file as one test.
+All scenario commands above run as `node --test --test-name-pattern="{row}" src/web/app.test.js`. A run passes only when its output shows a ✔ line for the one test its expected result names. A run that matches no test is a failure, even though `node --test` reports a pass: its output then lists only the file name, and counts the file as one test.
 
 ## Core protections
 
@@ -175,7 +177,7 @@ None: no file in scope matches a Core path (`src/db/**`, `src/stock/**`). This t
 All must pass before the pull request is opened:
 
 - [ ] `npm run verify` exits 0
-- [ ] Every scenario check above passes
+- [ ] Every scenario check above passes, and each run shows the tests its expected result names
 - [ ] No file outside "In scope" has changed, committed or not: `git diff --name-only slice/01-catalogue` and `git status --short -uall` list only files in scope
 - [ ] Every new test that checks a rule names it by R number
 - [ ] `grep -rn --exclude="*.test.js" "Out of stock\|In stock\|left'" src/web src/catalogue`, in a POSIX shell such as Git Bash, finds nothing: labels come only from `stockLabel`
@@ -187,6 +189,7 @@ When every accept check passes, commit your work on the task-card branch and rep
 
 Stop and hand back to the lead agent if:
 
+- you are not on the branch `task/01-catalogue/02-catalogue-pages`;
 - the code in "Current state" does not match what you find, including anything task card 01 built;
 - this task card or the contract is silent or wrong on something the work depends on;
 - the work would change the contract, break a rule listed above, or make a "must never happen" row possible;
