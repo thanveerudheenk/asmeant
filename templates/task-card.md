@@ -1,0 +1,141 @@
+# Task card {NN}: {What will be true when this is done}
+
+Slice: {NN} {topic}, slice issue {#issue number}
+Slice branch: {branch name}
+Depends on: {task card numbers, or "none"}
+Core: {yes or no}
+Planned at: commit `{short hash}`, {YYYY-MM-DD}
+
+> How to fill this in: save as `tasks/{slice NN}-{slice topic}/{NN}-{topic}.md`. Write it for an executor that has seen nothing else: not the planning conversation, the slice doc or the other task cards. A capable agent follows clear instructions well but fills gaps badly, so put everything it needs in this file. Aim for about 400 changed lines, tests included; past about 600, split it. Replace each `>` guidance block, and delete the guidance, the examples and this note.
+
+**To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
+
+**First, check for drift.** Run `git diff --stat {planned-at hash}..HEAD -- {files in scope}`. If a file in scope has changed since this task card was written, compare it with "Current state" below. If they no longer match, that is a stop condition.
+
+## Goal
+
+> What goes here: two to five sentences on what is wrong or missing, what it costs, and what is true once this is merged. The executor needs the intent to make good small judgments.
+>
+> Example: A customer can pay for a book that someone else is already paying for, because nothing holds the stock while a basket waits. Two customers could pay for the last copy (N1). After this task card, stock is held for 15 minutes when checkout starts, and released if payment fails or time runs out.
+
+## Contract part it builds
+
+> What goes here: the part of the slice's contract this task card builds, copied in, since the executor will not read the slice doc.
+>
+> Example: `POST /checkout` holds every basket item's stock for 15 minutes (decision D2) and returns `409` with the titles that are out of stock.
+
+## Rules kept
+
+> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check.
+>
+> Example:
+> - **R3** A book's stock count is never below zero. Test name starts "R3:".
+
+## Files
+
+**In scope** (the only files to change or create):
+
+> Example:
+> - `src/checkout/hold.ts` (create)
+> - `src/checkout/hold.test.ts` (create)
+> - `src/checkout/routes.ts`
+
+**Out of scope** (do not change, even if they look related):
+
+> Example:
+> - `src/payments/`: the payment callback belongs to task card 03.
+> - The order table's columns: changing them would change the contract.
+
+## Current state
+
+> What goes here: the facts the executor needs, copied in, never "see the slice doc". The files involved and what each does; short excerpts of the code as it is now, with `file:line`, so the executor can tell it is in the right place; the project conventions that apply, each with one file to copy the pattern from.
+>
+> Example: `src/checkout/routes.ts:20-48` handles `POST /checkout` and reads stock without locking it. Database access goes through `src/db/tx.ts`; copy the pattern in `src/catalogue/stock.ts:12-30`.
+
+## Commands
+
+> What goes here: the exact commands for this project, checked while planning, not guessed.
+>
+> Example:
+>
+> | Purpose | Command | Expected |
+> |---|---|---|
+> | Verify everything | `npm run verify` | exit 0 |
+> | This task card's tests | `npm test -- src/checkout` | all pass |
+
+## Steps
+
+> What goes here: small steps, each ending in a check with an expected result, so the executor never has to judge whether a step worked. Order them so the code still builds after every step. A bug fix starts with a step that adds a failing test showing the bug; later steps do not edit that test.
+
+### Step 1: {Do one thing}
+
+> Example: Add `holdStock(basketId)` in `src/checkout/hold.ts`. It locks each item's stock row, checks the count, and records a hold that ends in 15 minutes.
+
+Check: `{command}` → {expected result}
+
+### Step 2: {Do the next thing}
+
+Check: `{command}` → {expected result}
+
+## Scenario checks
+
+> What goes here: the rows of the behaviour sheet this task card proves, each as a scenario that runs before the pull request is opened.
+>
+> Example:
+>
+> | Sheet row | Scenario | Runs as | Expected |
+> |---|---|---|---|
+> | B2 | The last copy is held by one basket; another customer opens the book | `npm test -- hold.scenario` | "Out of stock", and it cannot be added |
+> | N1 | Two checkouts for the last copy start at the same moment | `npm test -- hold.race` | Exactly one succeeds; stock is 0, not -1 |
+
+## Core protections
+
+> What goes here: for a Core task card, each protection that applies and how this task card provides it, and each one skipped, with the reason. The reason also goes in the slice's remaining risks. For a task card that is not Core, one line saying why: "None: no file in scope matches a Core path."
+>
+> Example:
+> - **Constraint:** a database check keeps the stock count at zero or above.
+> - **Race test:** the N1 scenario above, with one copy left so a broken lock gives -1.
+> - **Property test:** random sequences of hold, pay and expire never leave stock below zero.
+> - **Mutation proof:** remove the lock and show that the race test fails.
+> - **Fresh review:** by a reviewer that did not write this code.
+
+## Accept checks
+
+All must pass before the pull request is opened:
+
+- [ ] `{verify command}` exits 0
+- [ ] Every scenario check above passes
+- [ ] No file outside "In scope" has changed: `git diff --name-only {slice branch}...HEAD`
+- [ ] Every new test that checks a rule names it by R number
+- [ ] For a bug fix: the failing test came first, and the fix does not edit it
+- [ ] {Any check specific to this task card}
+
+## Stop conditions
+
+Stop and hand back to the lead agent if:
+
+- the code in "Current state" does not match what you find;
+- this task card or the contract is silent or wrong on something the work depends on;
+- the work would change the contract, break a rule listed above, or make a "must never happen" row possible;
+- the work needs a file that is not in scope, or grows past about 600 changed lines;
+- a check fails, and fixing it would change the expected behaviour;
+- the same check still fails after two honest attempts;
+- a Core protection that applies cannot be provided;
+- the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone;
+- {a stop condition specific to this task card, for example: "the provider's test mode cannot send a failed payment"}.
+
+A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. Leave the branch clean, with all work committed or none.
+
+## Notes for maintainers
+
+> What goes here: for whoever changes this code later: what future changes will interact with it, what a reviewer should look at closely, and anything deliberately left for later, with the reason.
+>
+> Example: If reservations are added later (decision D1), they must use the same hold, or stock will be counted twice. Reviewers: check that every path that ends a hold releases its stock.
+
+> Before handing this task card to an executor, check:
+> - Could an agent that has never seen this project do it with only this file and the code?
+> - Does every step end in a check with an expected result, not a judgment such as "make sure it works"?
+> - Does every step name exact files and functions?
+> - Are the stop conditions about this task card's real risks?
+> - Is the planned-at commit filled in, and does the drift check list the same files as "In scope"?
+> - Is the file free of secrets? Name where a credential lives, never its value.

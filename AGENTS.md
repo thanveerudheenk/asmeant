@@ -39,11 +39,13 @@ The repo is public, and git keeps everything ever committed. A word committed an
 
 ## Before every commit
 
-Run both, and commit only when both pass:
+Stage new files first: the checks read tracked files only. Run all four, and commit only when all pass:
 
 ```sh
 node --test
 node scripts/check-private.mjs
+node scripts/check-links.mjs
+node -e "JSON.parse(require('node:fs').readFileSync('schema/asmeant.schema.json', 'utf8'))"
 ```
 
 ## Commit identity

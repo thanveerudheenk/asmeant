@@ -21,9 +21,21 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 ## The method
 
+[The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, task cards, Core protections, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.
+
 ## Skills
 
 ## Templates
+
+- [Project brief](templates/project.md): the whole project on one page: problem, users, scope, always-true rules, constraints, decisions, open questions, slice map and launch gate seed.
+- [Decision record](templates/decision-record.md): one binding decision, with its context and consequences; once accepted, replaced rather than edited.
+- [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks.
+- [Task card](templates/task-card.md): one unit of agent work, written for an executor that has seen nothing else.
+- [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: decisions, checkpoints, task-card checklist and risks.
+- [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, hands-on demo and remaining risks.
+- [Launch gate](templates/launch-gate.md): everything that must be done before going public, starting with an outside review of Core.
+- [AGENTS.md section](templates/agents-md-section.md): the block `setup` adds to a project's `AGENTS.md`.
+- [Config schema](schema/asmeant.schema.json): the JSON Schema for a project's `asmeant.json`.
 
 ## Example
 

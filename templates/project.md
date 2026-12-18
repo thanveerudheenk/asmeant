@@ -1,0 +1,76 @@
+# {Project name}: project brief
+
+Approved at Frame: {YYYY-MM-DD}
+Last verified: {YYYY-MM-DD}
+
+> How to fill this in: `frame` writes this file once, and `close` keeps it current after every slice. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+
+## Problem and outcome
+
+> What goes here: the problem, who has it, and what is true once the project works.
+>
+> Example: Readers in a small town cannot tell whether the local bookshop has a book before they walk in, so they order from large online sellers instead. When this works, a reader can see what is in stock, buy it online and collect it or have it posted.
+
+## Users and roles
+
+> What goes here: each kind of user, what they need, and what they are allowed to do.
+>
+> Example:
+> - **Customer:** browses, buys, and sees their own orders. Needs no account to browse.
+> - **Staff:** marks orders as sent and updates stock counts.
+> - **Manager:** everything staff can do, plus refunds and price changes.
+
+## Scope
+
+> What goes here: what is in the project now, what waits until later, and what it will never do. "Never" stops the same idea coming back every slice.
+>
+> Example:
+> - **Now:** catalogue, basket, checkout, stock counts, staff order list.
+> - **Later:** gift cards, a loyalty scheme.
+> - **Never:** selling second-hand books on behalf of customers.
+
+## Always-true rules
+
+> What goes here: the rules that must hold everywhere, numbered R1, R2… across the whole project. Tests cite them by number, so a number is never reused: a rule that stops applying is marked "Retired", with the reason. A slice that needs a new rule adds it here with the next number.
+>
+> Example:
+> - **R1** The price a customer pays is the price shown at checkout.
+> - **R2** An order is paid for at most once.
+> - **R3** A book's stock count is never below zero.
+> - **R4** Only a manager can issue a refund.
+
+## Constraints
+
+> What goes here: limits the project must work within: budget, hosting, law, deadlines, tools the owner already pays for.
+>
+> Example: Hosting must cost under 30 a month. Card payments go through a payment provider; the shop never stores card details.
+
+## Decisions
+
+> What goes here: one line per binding decision, pointing to its decision record in `docs/decisions/`. The record holds the reasoning.
+>
+> Example: 001, take payment through the provider's hosted checkout page (`docs/decisions/001-hosted-checkout.md`).
+
+## Open questions
+
+> What goes here: questions not yet answered, who answers each one, and which slice needs the answer first.
+>
+> Example: Do customers pay postage on orders over a certain amount? The owner answers before slice 02, checkout.
+
+## Slice map
+
+> What goes here: the slices in build order, each with what the owner can try once it is done. Put something usable and demoable early. `close` marks each slice done.
+>
+> Example:
+>
+> | Slice | What the owner can try | Status |
+> |---|---|---|
+> | 01 Catalogue | Browse and search books, and see what is in stock | Done |
+> | 02 Checkout | Put books in a basket and pay | In progress |
+> | 03 Staff orders | See new orders, mark them as sent, issue a refund | Planned |
+
+## Launch gate seed
+
+> What goes here: the first "before launch" items found while framing. `frame` copies each one to the launch gate (`docs/launch-gate.md`), which is the list that counts from then on.
+>
+> Example: A lawyer has checked the returns policy. The payment provider's live account is approved.

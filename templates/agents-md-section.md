@@ -1,0 +1,60 @@
+<!-- asmeant:start -->
+## Asmeant
+
+This project is built with the Asmeant method. The owner decides what the software does; agents decide the code. Paths below are the defaults; `asmeant.json` at the project root has the real ones.
+
+### The loop
+
+```text
+setup → frame → ★ FRAME: owner approves the project brief
+          │
+          ▼
+        shape → ★ APPROVE → plan → build (one task card at a time) → prove → ★ ACCEPT → close
+          ▲                                                                                │
+          └───────────────────────── next slice from the slice map ────────────────────────┘
+```
+
+- Only the owner passes a checkpoint (★). Agents never mark one passed for them.
+- **shape** drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
+- **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
+- **build** gives each task card to a fresh executor in its own worktree. Each task card is one pull request into the slice branch. The lead agent merges it once the checks pass and a fresh reviewer approves.
+- **prove** runs every scenario and posts the acceptance pack on the slice issue.
+- **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
+
+### Rules
+
+- Always-true rules are numbered R1, R2… in the project brief. Tests that check a rule name it by number. A slice that needs a new rule adds it to the brief with the next number.
+- A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
+- A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
+- Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
+- Agents may create, comment on and edit a slice issue without asking.
+- Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
+
+### Stop and hand back
+
+Stop and hand back when:
+
+- a business decision is needed that the project brief and the behaviour sheet do not answer;
+- the task card or contract is silent or wrong on something the work depends on;
+- the work would change the approved contract;
+- the work would break a numbered rule or a "must never happen" item;
+- a task card turns out larger than about 600 lines, or needs files it does not name;
+- a check fails, and fixing it would change the approved behaviour;
+- the same check still fails after two honest attempts;
+- a Core task card cannot carry a protection that applies;
+- the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
+
+An executor hands back to the lead agent. The lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. Leave the branch clean, with all work committed or none. A task card that stays stuck goes back to `plan`, to be rewritten or split, not to a bigger model.
+
+### Where things live
+
+| What | Where | Lifetime |
+|---|---|---|
+| Project brief | `docs/project.md` | Durable; `close` keeps it current |
+| Decision records | `docs/decisions/NNN-{topic}.md` | Durable; replaced, never edited |
+| Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
+| Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
+| Launch gate | `docs/launch-gate.md` | Durable, until launch |
+| Slice issue | GitHub Issues, one per slice | Closed by the slice pull request |
+| Config | `asmeant.json` | Durable |
+<!-- asmeant:end -->

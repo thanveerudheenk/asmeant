@@ -53,18 +53,18 @@ setup → frame → ★ FRAME: owner approves the project brief
           └───────────────────────── next slice from the slice map ────────────────────────┘
 ```
 
-**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and an empty launch gate. Then it offers to run `frame`.
+**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. Then it offers to run `frame`.
 
 **frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`).
 - It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
 - Before a question about policy, such as refunds or data retention, it researches first and marks which answers came from research and which are its own guesses.
 - On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
-- It numbers the rules that must always be true, so that tests can cite them: "R3: a book's stock count is never below zero."
+- It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R3: a book's stock count is never below zero."
 - It turns each binding decision into a decision record.
 - It orders the **slice map** so that something the owner can use and demo comes early.
 
 **shape** starts each **slice**.
-- It reads the project brief, so the slice inherits its rules.
+- It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number.
 - It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
 - Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do.
@@ -72,7 +72,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 **plan** turns the approved behaviour sheet and contract into work.
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
-- It opens the **slice issue**.
+- It opens the **slice issue** on GitHub.
 
 **build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result, merges the pull request into the slice branch, and ticks the task card on the slice issue.
 
@@ -94,7 +94,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 `asmeant.json` holds what differs between projects:
 - the base branch and the command that verifies the build;
 - the path patterns that count as Core;
-- where slice docs and task cards live;
+- where the project brief, decision records, slice docs, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
 - which paths agents may not edit, and which commands need the owner's say-so.
 
 In Claude Code, a guard hook enforces the protected paths and commands. With other tools, agents follow them as written rules.
@@ -170,12 +170,12 @@ Every doc has a lifetime, and the rules follow from it.
 
 | Lifetime | What | Rule |
 |---|---|---|
-| **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited: a new one replaces it and says so. Each slice doc carries a "Last verified" date. |
+| **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited once accepted, except to mark it replaced: a new record replaces it and names the one it replaces. Each slice doc carries a "Last verified" date. |
 | **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
 | **In flight** | Task cards | Exist only while their slice is open. |
 | **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |
 
-The slice issue is in the tracker, not in the repo. It holds the slice's decisions, both checkpoint results, the remaining risks and the task-card checklist. Task-card pull requests refer to it, and the slice pull request closes it. Agents may create, comment on and edit it without asking each time. One issue per slice is enough: no labels, estimates or extra boards are needed.
+The slice issue is a GitHub issue, not a file in the repo. It holds the slice's decisions, both checkpoint results, the remaining risks and the task-card checklist. Task-card pull requests refer to it, and the slice pull request closes it. Agents may create, comment on and edit it without asking each time. One issue per slice is enough: no labels, estimates or extra boards are needed.
 
 ## Launch gate
 

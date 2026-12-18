@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asmeant project config",
+  "description": "The asmeant.json file at a project's root. It holds what differs between projects that use the Asmeant method: the base branch, the verify command, the Core paths, where Asmeant's docs live, and what agents may not touch without the owner's say-so.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verifyCommand", "corePaths"],
+  "properties": {
+    "$schema": {
+      "description": "Optional path or URL of this schema, so editors can check the file as it is written.",
+      "type": "string"
+    },
+    "baseBranch": {
+      "description": "The branch every slice branch starts from and merges back into. Only the owner merges into it.",
+      "type": "string",
+      "minLength": 1,
+      "default": "main"
+    },
+    "verifyCommand": {
+      "description": "The one command that builds the project and runs its checks and tests. A task card's accept checks require it to exit 0.",
+      "type": "string",
+      "minLength": 1,
+      "examples": ["npm run verify"]
+    },
+    "corePaths": {
+      "description": "Glob patterns, relative to the project root, for the code where a mistake does the most harm, such as payments, stock, permissions and migrations. A task card that touches a matching file is a Core task card and carries the Core protections. Required so that each project decides its Core on purpose; an empty list means the project has no Core yet.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "description": "One glob pattern, such as src/payments/**.",
+        "type": "string",
+        "minLength": 1
+      },
+      "examples": [["src/payments/**", "src/stock/**", "db/migrations/**"]]
+    },
+    "paths": {
+      "description": "Where Asmeant's docs live, relative to the project root. Leave out any entry to use its default.",
+      "type": "object",
+      "additionalProperties": false,
+      "default": {
+        "brief": "docs/project.md",
+        "decisions": "docs/decisions",
+        "slices": "docs/slices",
+        "taskCards": "tasks",
+        "launchGate": "docs/launch-gate.md"
+      },
+      "properties": {
+        "brief": {
+          "description": "The project brief file, written by frame and kept current by close.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs/project.md"
+        },
+        "decisions": {
+          "description": "The folder of decision records, each named NNN-topic.md.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs/decisions"
+        },
+        "slices": {
+          "description": "The folder of slice docs, each named NN-topic.md.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs/slices"
+        },
+        "taskCards": {
+          "description": "The folder that holds one subfolder per open slice, named like its slice doc, with the slice's task cards inside, each named NN-topic.md. A slice's subfolder is deleted at close.",
+          "type": "string",
+          "minLength": 1,
+          "default": "tasks"
+        },
+        "launchGate": {
+          "description": "The launch gate checklist file.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs/launch-gate.md"
+        }
+      }
+    },
+    "protectedPaths": {
+      "description": "Glob patterns, relative to the project root, for files agents may not edit without the owner's say-so, such as CI workflows or this config file.",
+      "type": "array",
+      "uniqueItems": true,
+      "default": [],
+      "items": {
+        "description": "One glob pattern, such as .github/workflows/**.",
+        "type": "string",
+        "minLength": 1
+      },
+      "examples": [[".github/workflows/**", "asmeant.json"]]
+    },
+    "gatedCommands": {
+      "description": "Commands agents may run only with the owner's say-so, such as pushing to the base branch or publishing. Each entry matches any command that starts with it.",
+      "type": "array",
+      "uniqueItems": true,
+      "default": [],
+      "items": {
+        "description": "The start of a gated command, such as npm publish.",
+        "type": "string",
+        "minLength": 1
+      },
+      "examples": [["git push origin main", "npm publish", "gh release create"]]
+    }
+  }
+}

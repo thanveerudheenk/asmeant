@@ -1,0 +1,42 @@
+# Acceptance pack: slice {NN}, {topic}
+
+> How to fill this in: `prove` posts this as a comment on the slice issue when every task card has merged into the slice branch. It is everything the owner needs at Accept. Delete the guidance blocks.
+
+## What changed for users
+
+> What goes here: two or three plain sentences on what users can now do. No technical detail.
+>
+> Example: Customers can put books in a basket and pay. While they pay, the books are held for them for 15 minutes.
+
+## Scenario report
+
+> What goes here: every row of the behaviour sheet, the owner's cases included, with what was expected beside what actually happened when it ran on the slice branch.
+>
+> Example:
+>
+> | Row | Scenario | Expected | Actual | Result |
+> |---|---|---|---|---|
+> | B1 | Pay for the last copy | Order confirmed, stock 0 | Order confirmed, stock 0 | Pass |
+> | B3 | Payment fails | No order, stock unchanged | No order, stock unchanged | Pass |
+> | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | One succeeds, stock 0 | Pass |
+
+## Try it yourself
+
+> What goes here: how to run the slice locally with realistic sample data, then a few things to try, then ways to try to break it. The owner should go beyond the list.
+>
+> Example:
+> 1. Run `npm run demo`, then open the address it prints. The sample shop has 40 books; "The Lighthouse Keeper" has one copy left.
+> 2. Buy "The Lighthouse Keeper" with the test card `4242 4242 4242 4242`.
+> 3. In a second browser window, open the same book. It should say "out of stock".
+>
+> Try to break it: change quantities halfway through checkout, pay with the failing test card, leave a basket for 20 minutes and come back.
+
+## Remaining risks
+
+> What goes here: what is still unproven, in plain words, and every Core protection that was skipped, with the reason. Say which items went on the launch gate.
+>
+> Example: Payments are tested against the provider's test mode only. Added to the launch gate: one real payment tested end to end before launch.
+
+## Your decision
+
+Accept, or reject with your reasons. A rejection becomes new task cards, then a new acceptance pack.

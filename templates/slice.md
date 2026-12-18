@@ -1,0 +1,100 @@
+# Slice {NN}: {Topic}
+
+Last verified: {YYYY-MM-DD, stamped by `close`}
+Slice issue: {#issue number}
+Slice branch: {branch name, for example `slice/02-checkout`}
+Task cards: `tasks/{NN}-{topic}/` while the slice is open; after close, a link to that folder at its last commit
+Rules this slice relies on: {R numbers from the project brief, for example R1, R2, R3}
+
+> How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Replace each `>` guidance block with the real content, and delete the guidance.
+
+## Behaviour sheet
+
+The owner approves this section at Approve.
+
+### Owner's cases
+
+> What goes here: two or three cases the owner writes before reading the agent's draft, in their own words. Each one appears again below as at least one expected outcome.
+>
+> Example: "I order the last copy of a book. My friend tries to order it a minute later and is told it is sold out."
+
+### Expected outcomes
+
+> What goes here: what the slice does, one row each, in plain words. Every row becomes a scenario check in some task card, so give each an ID.
+>
+> Example:
+>
+> | ID | When | Then | Rule |
+> |---|---|---|---|
+> | B1 | A customer pays for the last copy of a book | The order is confirmed and the stock count goes to zero | R3 |
+> | B2 | Another customer then opens that book | They see "out of stock" and cannot add it to the basket | R3 |
+> | B3 | A customer's payment fails | No order is made, and the stock count is unchanged | R2 |
+
+### Decisions for the owner
+
+> What goes here: the business decisions only the owner can make, usually three to seven, each with a recommended answer. The owner's answer is filled in at Approve.
+>
+> Example:
+>
+> | ID | Question | Recommended answer | Owner's answer |
+> |---|---|---|---|
+> | D1 | Can a customer reserve a book that is out of stock? | No, not in this slice: show "out of stock" and offer to email when it is back | |
+> | D2 | How long does a book stay in a basket before someone else can buy it? | 15 minutes | |
+
+### Must never happen
+
+> What goes here: outcomes that would be a serious failure, each with the rule it protects. Each one also becomes a scenario check.
+>
+> Example:
+> - **N1** Two customers both pay for the last copy. (R3)
+> - **N2** A customer is charged twice for one order. (R2)
+
+## Contract
+
+> How to fill this in: `shape` drafts the contract alongside the behaviour sheet. A fresh reviewer checks it against the sheet before the owner sees either: every expected outcome has a way to happen, and nothing here allows what the sheet forbids.
+
+Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
+
+### What users can do
+
+> What goes here: the plain summary the owner approves at Approve. Behaviour only, no technical detail.
+>
+> Example: A customer can add books to a basket, change quantities and pay. Staff can see each new order.
+
+### Technical part
+
+> What goes here: what other code will rely on: screens, routes, data shapes, events. Point to the source of detail, such as types, a schema or an API snapshot, rather than repeating it.
+>
+> Example:
+> - Screens: basket, checkout, order confirmation.
+> - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`.
+> - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The types in `src/orders/types.ts` are the source of detail.
+
+## Decisions
+
+> What goes here: every decision made during the slice: the owner's answers above, and technical choices made since. A binding one also gets a decision record.
+>
+> Example:
+>
+> | ID | Decision | Made by | Date | Decision record |
+> |---|---|---|---|---|
+> | D1 | No reservations for out-of-stock books in this slice | Owner | {YYYY-MM-DD} | none |
+> | D3 | Hold basket stock with a row lock, not a counter in memory | Lead agent | {YYYY-MM-DD} | 004 |
+
+## Task cards
+
+> What goes here: the task cards in build order, written by `plan`. Progress is tracked on the slice issue's checklist, not here.
+>
+> Example:
+>
+> | Order | Task card | Builds | Depends on | Core |
+> |---|---|---|---|---|
+> | 01 | Basket | Adding and changing basket items | none | no |
+> | 02 | Stock hold | Holding stock while a basket waits | 01 | yes |
+> | 03 | Checkout and payment | Paying, and confirming the order | 02 | yes |
+
+## Remaining risks
+
+> What goes here: what is still unproven when the slice is offered for Accept, in plain words. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
+>
+> Example: The payment callback is tested against the provider's test mode only. Before launch: test one real payment end to end (added to the launch gate).
