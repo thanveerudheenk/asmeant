@@ -13,7 +13,7 @@ These rules are for any AI agent, or person, changing this repo. Asmeant is a pu
 - Every example uses the made-up bookshop: a small shop that sells books, counts its stock and takes payment. For instance, "a book is never sold when its stock count is zero".
 - Never use names, data, text, examples or history from a real project, company or person.
 - Images show only the made-up bookshop. Never add a screenshot of a real project.
-- Write every file fresh. Do not paste text from other sources. If something is adapted from an openly licensed source, credit it in `LICENSE` in the same commit.
+- Write every file fresh. Do not paste text from other sources. If something is adapted from an openly licensed source, credit it in `THIRD_PARTY_NOTICES.md`, with its licence text, in the same commit. Keep `LICENSE` as the plain MIT text, so that GitHub recognises it.
 
 ## Keeping private terms out
 

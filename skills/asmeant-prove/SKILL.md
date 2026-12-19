@@ -33,5 +33,5 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 ## Stop and ask
 
 - A scenario fails, and fixing it would change the approved behaviour: the owner decides.
-- A rejection reason changes the behaviour sheet or the contract: show the owner the change, and record their approval as a decision in the slice doc before writing task cards.
+- A rejection reason changes the behaviour sheet or the contract: show the owner the change, and record their approval as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, before writing task cards.
 - The demo cannot run locally: say why, and recommend another way for the owner to try it.

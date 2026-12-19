@@ -10,6 +10,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 ## Before you start
 
 - Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `asmeant-frame`.
+- Number rules and decisions as the "ID scheme" line of the brief says. With no such line, use the defaults: R1, R2… for rules, D1, D2… for this slice's decisions and 001, 002… for decision records. R, D and D# below stand for whichever applies. See [ID schemes](../../method/asmeant.md#id-schemes).
 - Pick the slice: the first "Planned" row of the slice map, or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
 
@@ -27,7 +28,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
    - **Behaviour sheet:** expected outcomes B1, B2…, each with its rule, and every owner's case in at least one row; decisions for the owner D1, D2…, usually three to seven, each with a recommended answer; must never happen N1, N2…, each with the rule it protects.
    - Make each change to an earlier slice's decision or contract line a decision for the owner, naming the old line, such as "Slice 02, D1 says no reservations. Allow them now?"
    - **Contract:** "What users can do" in plain words, and the technical part, pointing to the sources of detail.
-   - A new always-true rule goes in the brief with the next R number.
+   - A new always-true rule goes in the brief with the next rule number.
    - Mark the slice "In progress" on the brief's slice map.
 
 5. **Fresh review.** Give the slice doc and the brief to a fresh agent that did not draft them. It checks that every expected outcome has a way to happen in the contract, and that nothing in the contract allows a must-never-happen row or breaks a rule. Fix what it finds, and review again until it passes. Write the date and result on the "Fresh review" line. If you cannot start a fresh agent, ask the owner to open a new session for the review; never review your own draft.
@@ -38,7 +39,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
    Never mark the checkpoint passed for the owner.
 
-7. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
+7. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision's number. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
 
 8. **Commit and hand over.** Commit on the slice branch. Then offer `asmeant-plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
 

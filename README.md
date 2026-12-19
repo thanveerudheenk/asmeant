@@ -40,6 +40,8 @@ Both do the same. The second works on versions of Claude Code that do not have t
 
 The skills appear as `/asmeant:asmeant-setup`, `/asmeant:asmeant-frame` and so on, and the guard hook turns on for any project that has an `asmeant.json`. Start in your project with `/asmeant:asmeant-setup`.
 
+Claude Code may warn that the plugin's hook can approve or rewrite tool calls. Any hook of this kind could. [Asmeant's guard](hooks/guard.mjs) only ever asks: it stays silent, or it has Claude Code ask you before the call runs. It never approves, blocks or rewrites one.
+
 ### Codex
 
 Copy the skills, with the method, templates and schema beside them, into the project's `.agents/` folder. [Asmeant in Codex](adapters/codex.md) has the steps, and what replaces the guard hook.
@@ -82,4 +84,4 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The task card template is adapted from shadcn/improve, also under MIT: see [third-party notices](THIRD_PARTY_NOTICES.md).

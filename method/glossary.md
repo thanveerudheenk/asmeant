@@ -36,7 +36,7 @@ The extra safeguards for a task card that touches Core: database constraints, te
 
 ## Decision record
 
-A short file in `docs/decisions/`, numbered 001, 002…, that records one binding decision: its context, the decision and its consequences. Once accepted it is never edited, except to mark it replaced; a new record replaces it and names the one it replaces. In a bookshop, one might be "take payment through the provider's hosted checkout page".
+A short file in `docs/decisions/`, numbered 001, 002… unless the project has its own ID scheme, that records one binding decision: its context, the decision and its consequences. Once accepted it is never edited, except to mark it replaced; a new record replaces it and names the one it replaces. In a bookshop, one might be "take payment through the provider's hosted checkout page".
 
 ## Executor
 
@@ -57,6 +57,10 @@ Commands agents may run only with the owner's say-so, such as pushing to the bas
 ## Hand back
 
 To stop and pass the work back, instead of guessing. An executor hands back to the lead agent; the lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer.
+
+## ID scheme
+
+How a project numbers its always-true rules and its decisions, so that tests and docs can cite them. The defaults, for a new project, are R1, R2… for rules, D1, D2… for a slice's decisions and 001, 002… for decision records. An existing project keeps the numbering it already has, such as INV-1, INV-2… for rules and ADR-NNN for decision records. The "ID scheme" line of the project brief is the one place that says so; with no such line, the defaults apply.
 
 ## Launch gate
 
@@ -92,7 +96,7 @@ The branch a slice is built on, named `slice/NN-topic`, such as `slice/02-checko
 
 ## Slice doc
 
-The file `docs/slices/NN-topic.md` for one slice. It lists what the slice owns, then holds its behaviour sheet, contract, decisions, task-card list and remaining risks. It is the only place the slice's decisions and risks are kept. A later slice that changes one of its lines marks the line "Changed by slice NN, D#" rather than rewriting it.
+The file `docs/slices/NN-topic.md` for one slice. It lists what the slice owns, then holds its behaviour sheet, contract, decisions, task-card list and remaining risks. It is the only place the slice's decisions and risks are kept. A later slice that changes one of its lines marks the line "Changed by slice NN, D#", with the later decision's number, rather than rewriting it.
 
 ## Slice issue
 

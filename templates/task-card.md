@@ -29,7 +29,7 @@ Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 ## Rules kept
 
-> What goes here: each rule this task card must keep, by R number, with its text copied in. Name tests after the rule they check: a test's name contains the rule number and a colon, such as "R2:" or "B2, R2:".
+> What goes here: each rule this task card must keep, by its number in the project brief, with its text copied in. Name tests after the rule they check: a test's name contains the rule number and a colon, such as "R2:" or "B2, R2:", or "INV-2:" in a project whose brief has that ID scheme.
 >
 > Example:
 > - **R1** A book is never sold when its stock count is zero. Test names contain "R1:".
@@ -112,7 +112,7 @@ All must pass before the pull request is opened:
 - [ ] `{verify command}` exits 0
 - [ ] Every scenario check above passes, and each run shows the tests its expected result names
 - [ ] No file outside "In scope" has changed, committed or not: `git diff --name-only {slice branch}` and `git status --short -uall` list only files in scope
-- [ ] Every new test that checks a rule names it by R number
+- [ ] Every new test that checks a rule names it by its rule number
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
 - [ ] {Any check specific to this task card}
 

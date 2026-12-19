@@ -17,7 +17,7 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 1. **Pick the mode**, and tell the owner which one and why.
    - **Greenfield:** there is no application code yet. Ask about every section of the brief, and about the tools to build with, which become a decision record. `setup` has left the verify command and the Core paths as `set later by asmeant-frame`; step 6 sets them.
-   - **Existing codebase:** first read the code, README, docs, tests, schemas and CI. Draft every section you can from them, and mark each drafted answer "(researched: {file})". Ask only about the gaps and the answers you are unsure of.
+   - **Existing codebase:** first read the code, README, docs, tests, schemas and CI. Draft every section you can from them, and mark each drafted answer "(researched: {file})". Look for how the project already numbers its always-true rules and its decisions, and the last number it used for each: step 4 keeps that numbering. Ask only about the gaps and the answers you are unsure of.
 
 2. **Interview the owner, one question at a time**, working through the sections of [the brief template](../../templates/project.md) in order. Each question:
    - asks one thing, in plain words;
@@ -28,10 +28,12 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 4. **Write the brief** at `paths.brief` from the template, section by section as the answers come in. As the template says:
    - number the always-true rules R1, R2…, each one something a test could check;
+   - on an existing codebase that already numbers its rules or its decisions, keep its [ID scheme](../../method/asmeant.md#id-schemes) instead. Write it on the brief's "ID scheme" line, for example "rules are INV-1, INV-2…; decision records are ADR-NNN". Never renumber what is there, and give anything new the next free number. What the project does not number keeps the default. If it numbers the same thing in two ways, ask the owner which one to carry on with;
+   - on any other project, delete the "ID scheme" line: the defaults apply;
    - order the slice map so that something the owner can use and demo comes early, every slice "Planned";
    - put anything still unanswered under "Open questions", with who answers it and which slice needs it first.
 
-5. **Write a decision record** for each binding decision, from [the template](../../templates/decision-record.md), numbered 001, 002… in `paths.decisions`, with status "proposed". List each one under the brief's "Decisions".
+5. **Write a decision record** for each binding decision, from [the template](../../templates/decision-record.md), numbered 001, 002… in `paths.decisions`, or in the brief's ID scheme if it has one, with status "proposed". List each one under the brief's "Decisions". A decision that already has a record keeps it: list that record, and do not write a second one. If the project keeps its records in a folder other than `paths.decisions`, ask the owner whether to point `paths.decisions` there, so the numbers stay in one series.
 
 6. **Set what setup left for later.** If `verifyCommand` or `corePaths` in `asmeant.json` reads `set later by asmeant-frame`, set it now, once the tools to build with are decided and the rules are written. Ask one question for each, with a recommended answer and a reason:
    - **Verify command:** the one command, for the tools you decided, that will build the project and run every check and test, such as `npm run verify`. The first task card creates it.
@@ -41,9 +43,9 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 7. **Add the launch gate items.** Copy each item of the brief's launch gate seed to the launch gate at `paths.launchGate`, as an unticked line ending "Set by: project brief, launch gate seed." If the launch gate does not exist, create it first, as `setup` does.
 
-8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the slice map, the decisions, the verify command and Core paths, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
+8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the ID scheme if the project has its own, the slice map, the decisions, the verify command and Core paths, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
    - On a change: make it, then ask again.
-   - On approval, and only then: drop the marks on the answers the owner confirmed, and move any they would not confirm to "Open questions". Set "Approved at Frame" and "Last verified" to today, and set each decision record to "accepted {today}".
+   - On approval, and only then: drop the marks on the answers the owner confirmed, and move any they would not confirm to "Open questions". Set "Approved at Frame" and "Last verified" to today, and set each decision record you wrote to "accepted {today}".
 
    Never mark the checkpoint passed for the owner.
 

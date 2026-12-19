@@ -4,15 +4,17 @@ Last verified: not yet, slice open
 Slice issue: {#issue number}
 Slice branch: `slice/{NN}-{topic}`
 Task cards: `tasks/{NN}-{topic}/` while the slice is open; after close, a link to that folder at its last commit
-Rules this slice relies on: {R numbers from the project brief, for example R1, R2, R3}
+Rules this slice relies on: {rule numbers from the project brief, for example R1, R2, R3}
 
 > How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes "Owns", the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Leave "Last verified" reading "not yet, slice open" until then: `close` of this slice replaces it with the date, and `close` of any later slice that marks a line here updates that date. Replace each `>` guidance block with the real content, and delete the guidance.
 >
 > Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc, except to fix the path of a file it moves.
+>
+> The examples number rules R1, R2… and decisions D1, D2…, the defaults. If the project brief has an "ID scheme" line, use that numbering instead.
 
 ## Owns
 
-> What goes here: the screens, routes, data and rules (by R number) this slice makes or is the main place to define, so a search for any of them finds this doc. A later slice whose contract or rules overlap this list reads this doc first.
+> What goes here: the screens, routes, data and rules (by number) this slice makes or is the main place to define, so a search for any of them finds this doc. A later slice whose contract or rules overlap this list reads this doc first.
 >
 > Example:
 > - Screens: basket, checkout, order confirmation

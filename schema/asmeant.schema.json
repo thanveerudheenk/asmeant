@@ -65,7 +65,7 @@
           "default": "docs/project.md"
         },
         "decisions": {
-          "description": "The folder of decision records, each named NNN-topic.md.",
+          "description": "The folder of decision records, each named NNN-topic.md unless the project brief's ID scheme says otherwise.",
           "type": "string",
           "minLength": 1,
           "default": "docs/decisions"

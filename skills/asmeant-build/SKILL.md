@@ -32,7 +32,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 7. **Hand-backs.** When an executor or reviewer hands back:
    - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.
-   - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, then go on.
+   - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, then go on.
 
 When every task card is ticked, offer `asmeant-prove`.
 

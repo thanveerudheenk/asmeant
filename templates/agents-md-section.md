@@ -24,7 +24,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 ### Rules
 
-- Always-true rules are numbered R1, R2… in the project brief. Tests that check a rule name it by number. A slice that needs a new rule adds it to the brief with the next number.
+- Always-true rules are numbered R1, R2… in the project brief, a slice's decisions D1, D2… in its slice doc, and decision records 001, 002…. If the brief has an "ID scheme" line, use that numbering instead. Tests that check a rule name it by number. A slice that needs a new rule adds it to the brief with the next number.
 - A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.

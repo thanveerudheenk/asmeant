@@ -4,7 +4,7 @@ Status: {proposed | accepted YYYY-MM-DD | replaced YYYY-MM-DD}
 Replaces: {NNN, or "nothing"}
 Replaced by: {NNN, or "nothing yet"}
 
-> How to fill this in: save as `docs/decisions/{NNN}-{topic}.md`, numbered in order. Once accepted, a decision record is never edited, except to fill in "Replaced by" and set its status to "replaced" when a later record takes its place. To change a decision, write a new record that names this one under "Replaces". Delete the guidance blocks.
+> How to fill this in: save as `docs/decisions/{NNN}-{topic}.md`, numbered in order: 001, 002…. If the project brief has an "ID scheme" line for decision records, such as ADR-NNN, use that number wherever this template says {NNN}, and name the file the way the project's other records are named. Once accepted, a decision record is never edited, except to fill in "Replaced by" and set its status to "replaced" when a later record takes its place. To change a decision, write a new record that names this one under "Replaces". Delete the guidance blocks.
 
 ## Context
 

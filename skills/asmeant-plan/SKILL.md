@@ -10,6 +10,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 ## Before you start
 
 - Read `asmeant.json`, the brief at `paths.brief`, and the slice doc at `paths.slices/NN-topic.md` on the slice branch `slice/NN-topic`.
+- Number rules and decisions as the "ID scheme" line of the brief says, in the task cards and in the test names they ask for. With no such line, use the defaults, R1, R2… and D1, D2…, as the examples below do. See [ID schemes](../../method/asmeant.md#id-schemes).
 - If the slice doc's "Approved" line has no date, stop and offer `asmeant-shape`.
 - If `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, stop: task cards cannot be written without them. Offer `asmeant-frame`, which sets them.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.

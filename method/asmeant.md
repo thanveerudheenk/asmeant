@@ -62,6 +62,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - Before a question about policy, such as refunds or data retention, it researches first and marks which answers came from research and which are its own guesses.
 - On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
 - It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R2: a book's stock count is never below zero."
+- On an existing codebase that already numbers its rules or decisions, it keeps that numbering and records it in the brief. See [ID schemes](#id-schemes).
 - It turns each binding decision into a decision record.
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early.
@@ -109,6 +110,16 @@ The verify command and the Core paths are required. On a new project, `setup` wr
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
 The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. What keeps the base branch safe is branch protection on GitHub, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on. GitHub Free has no branch protection on private repositories: there, only the guard hook and the written rules keep agents off the base branch, so the owner checks what agents push.
+
+### ID schemes
+
+Rules and decisions are numbered, so that tests, docs and later slices can cite them. An **ID scheme** is how a project numbers them.
+
+- **A new project uses the defaults:** R1, R2… for always-true rules, across the whole project; D1, D2… for the decisions in a slice doc, starting again at D1 in each slice; and 001, 002… for decision records.
+- **An existing project keeps the numbering it already has**, so that its tests and docs stay right. `frame` records it on the "ID scheme" line of the project brief, for example "rules are INV-1, INV-2…; decision records are ADR-NNN". A bookshop whose tests already say "INV-2: a book's stock count is never below zero" keeps those names, and its next new rule takes the next free INV number.
+- **Anything the project does not number keeps its default.** In that example, a slice's decisions are still D1, D2….
+
+The brief is the one place that says which scheme a project uses; `asmeant.json` has no setting for it. A brief with no "ID scheme" line uses the defaults. Every skill and template follows the brief: where one says R1, D1, D# or 001, as this page does, read the project's own numbering if it has one.
 
 ## Checkpoints
 
@@ -191,7 +202,7 @@ Every doc has a lifetime, and the rules follow from it.
 
 A slice doc stays true after its slice closes, because later slices mark what they change.
 
-- Near its top, each slice doc lists what the slice **owns**: the screens, routes, data and rules (by R number) it made or defines. A search for a route or a rule number finds the doc that owns it.
+- Near its top, each slice doc lists what the slice **owns**: the screens, routes, data and rules (by number) it made or defines. A search for a route or a rule number finds the doc that owns it.
 - `shape` reads every slice doc whose "Owns" list overlaps the new slice's contract or rules.
 - When the new slice changes one of their decisions or contract lines, the new slice's pull request marks the old line "Changed by slice NN, D#", naming the new slice and the decision that changed it. It does not rewrite the old line. A decision that has a decision record also gets a new record that replaces it.
 - `close` updates "Last verified" on every slice doc the slice touched.

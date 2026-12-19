@@ -2,8 +2,11 @@
 
 Approved at Frame: not yet
 Last verified: not yet
+ID scheme: {how this project already numbers its rules and decisions, for example "rules are INV-1, INV-2…; decision records are ADR-NNN"}
 
 > How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule and marks its slice "In progress" on the slice map, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+>
+> "ID scheme" is for an existing project that already numbers its always-true rules or its decisions. It keeps that numbering here and everywhere else, and this line is the one place that says so. On any other project, delete the line: rules are then R1, R2…, a slice's decisions D1, D2… and decision records 001, 002….
 
 ## Problem and outcome
 
@@ -31,7 +34,7 @@ Last verified: not yet
 
 ## Always-true rules
 
-> What goes here: the rules that must hold everywhere, numbered R1, R2… across the whole project. Tests cite them by number, so a number is never reused: a rule that stops applying is marked "Retired", with the reason. A slice that needs a new rule adds it here with the next number.
+> What goes here: the rules that must hold everywhere, numbered R1, R2… across the whole project, or as "ID scheme" above says. Tests cite them by number, so a number is never reused: a rule that stops applying is marked "Retired", with the reason. A slice that needs a new rule adds it here with the next number.
 >
 > Example:
 > - **R1** A book is never sold when its stock count is zero.
