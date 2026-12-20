@@ -29,6 +29,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - A review finding is "blocking" (a security hole, a wrong result or a broken rule) or a "note". Blocking findings are fixed before the work merges. Notes are fixed, or listed in the slice's remaining risks. Nothing is dropped silently.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
+- After Approve, only the owner can change the behaviour sheet or the contract. Ask on the slice issue. If they agree, record the change as a new decision, add an "Amended: {date}, D#, {change}" line under "Approved:" in the slice doc, and have `asmeant-plan` rewrite or add task cards.
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.
 - A slice's number is its ID, not its place in the order, and is never used twice. A slice starts only when every slice in its "Needs" on the slice map is Done, unless the owner chooses another way. Only the owner defers or drops a slice.
 - Agents may create, comment on and edit a slice issue without asking.

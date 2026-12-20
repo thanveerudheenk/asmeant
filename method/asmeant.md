@@ -184,6 +184,19 @@ The agent posts the acceptance pack on the slice issue:
 
 The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. On Accept, `close` runs.
 
+### Amending a slice after Approve
+
+What the owner approved is not changed quietly. When `plan`, `build` or `prove` finds that the approved behaviour sheet or contract has to change, the lead agent hands it back to the owner on the slice issue, with a recommended change. If the owner approves it, that is an **amendment**:
+
+1. The change is recorded as a new decision in the slice doc, with the next number.
+2. The behaviour sheet and the contract are changed to match. A changed row keeps its ID, a new row takes the next one, and a row that no longer applies is marked "Dropped, D#", so its ID is never used again.
+3. The slice doc gets a line under "Approved:", one for each amendment: "Amended: {date}, D#, {the change in one line}".
+4. Any line of an earlier slice doc that it alters is marked "Changed by slice NN, D#".
+5. A fresh reviewer checks only the changed rows against the contract.
+6. `plan` rewrites or adds task cards.
+
+The acceptance pack lists every amendment, so at Accept the owner judges the slice against the amended sheet, not the first one.
+
 ## Task cards
 
 A task card is one unit of agent work.

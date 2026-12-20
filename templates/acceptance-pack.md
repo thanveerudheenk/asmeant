@@ -8,9 +8,15 @@
 >
 > Example: Customers can put books in a basket and pay. While they pay, the books are held for them for 15 minutes.
 
+## Amendments since Approve
+
+> What goes here: every "Amended:" line from the slice doc, so the owner judges the slice against the sheet as it is now. If there are none, write "None: this is the sheet you approved."
+>
+> Example: D5, {YYYY-MM-DD}: a customer is told why their payment failed, not only that it did. Changed row B3.
+
 ## Scenario report
 
-> What goes here: every row of the behaviour sheet, the owner's cases included, with what was expected beside what actually happened when it ran on the slice branch, and the tests that ran. A row whose run matched no test is a failure.
+> What goes here: every row of the behaviour sheet as amended, the owner's cases included, with what was expected beside what actually happened when it ran on the slice branch, and the tests that ran. A row whose run matched no test is a failure.
 >
 > Example:
 >

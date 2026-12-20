@@ -71,6 +71,11 @@ The owner approves this section at Approve.
 
 Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shape` at Approve}
+Amended: {YYYY-MM-DD}, D{n}, {the change in one line}
+
+> "Amended" lines: one for each change to the behaviour sheet or contract that the owner approved after Approve, oldest first. Delete the line above until there is one. The sheet and the contract are changed to match: a changed row keeps its ID, and a row that no longer applies is marked "Dropped, D{n}".
+>
+> Example: Amended: {YYYY-MM-DD}, D5, a customer is told why their payment failed, not only that it did.
 
 ### What users can do
 

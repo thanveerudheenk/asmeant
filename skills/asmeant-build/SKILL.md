@@ -43,5 +43,5 @@ When every task card is ticked, offer `asmeant-prove`.
 ## Stop and ask
 
 - The same check still fails after two rounds of fixes: hand back to the owner, as in step 7.
-- A fix would change the approved behaviour or contract: the owner decides.
+- The work would change the approved behaviour sheet or contract: ask the owner on the slice issue, with a recommended change. If they agree, run [the amendment steps](../asmeant-plan/SKILL.md#amending-an-approved-slice) in `asmeant-plan` before any more task cards are built.
 - The next step needs a protected path, a gated command or anything that cannot be undone: ask the owner first.

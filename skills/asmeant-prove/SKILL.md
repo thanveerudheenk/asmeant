@@ -18,7 +18,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 1. **Run the verify command.** It must exit 0. If it fails, stop: that is work for `asmeant-build`.
 
-2. **Run every scenario check**, from every task card's "Scenario checks" table. Every B and N row of the behaviour sheet must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
+2. **Run every scenario check**, from every task card's "Scenario checks" table. Every B and N row of the behaviour sheet, as amended, must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
 
 3. **Review the security of the whole slice.** Some holes appear only when task cards are put together. Give a fresh agent that wrote none of the code the slice doc's contract, with its Security part, the whole slice diff (`git diff {base branch}...slice/NN-topic`), and the review rules: the files under `reviewRules` in `asmeant.json`, or the security half of [the default checklist](../../templates/review-checklist.md) if there are none or they say nothing about security. If your tool has a security review command of its own (in Claude Code, `/security-review`), run it as part of this. Each finding is "blocking" or "note", as in `asmeant-build`.
    - **Blocking:** write a task card for it, as for a failed row in step 2, and start again at step 1 once it is built. If you recommend leaving it instead, ask the owner.
@@ -29,7 +29,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 5. **Prepare the demo.** Get the slice running locally with realistic sample data. Write a few steps for the owner to follow, then ways to try to break it: edge values, failed payments or inputs, two people at once, and each "must never happen" row. Follow the steps yourself before posting them. If the demo needs code the task cards did not build, such as sample data, write a task card for it first, as for a failed row in step 2.
 
-6. **Post the acceptance pack** on the slice issue as a comment, from [the template](../../templates/acceptance-pack.md). Its remaining-risks part is a link to the slice doc's "Remaining risks" at the commit from step 4. Link the comment on the issue's "Acceptance pack" line.
+6. **Post the acceptance pack** on the slice issue as a comment, from [the template](../../templates/acceptance-pack.md). List every "Amended:" line of the slice doc under "Amendments since Approve", so the owner judges the slice against the amended sheet. Its remaining-risks part is a link to the slice doc's "Remaining risks" at the commit from step 4. Link the comment on the issue's "Acceptance pack" line.
 
 7. **Accept checkpoint.** Tell the owner the pack is ready, and wait. Never mark the checkpoint passed for the owner.
    - On Accept: write "{date}: accepted" on the issue's Accept line, then offer `asmeant-close`.
@@ -37,6 +37,5 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 ## Stop and ask
 
-- A scenario fails, and fixing it would change the approved behaviour: the owner decides.
-- A rejection reason changes the behaviour sheet or the contract: show the owner the change, and record their approval as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, before writing task cards.
+- A failed scenario, a review finding or a rejection reason cannot be fixed without changing the approved behaviour sheet or contract: ask the owner on the slice issue, with a recommended change. If they agree, run [the amendment steps](../asmeant-plan/SKILL.md#amending-an-approved-slice) in `asmeant-plan` before writing task cards.
 - The demo cannot run locally: say why, and recommend another way for the owner to try it.
