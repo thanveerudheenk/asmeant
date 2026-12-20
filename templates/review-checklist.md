@@ -6,7 +6,7 @@ The default checklist for reviewing code in an Asmeant project. Pass 2 of every 
 
 Go through every line below against the diff, and read the code around the diff where a line needs it. Skip a line that does not apply. For each problem, write one finding: where it is, what is wrong, what could happen because of it, and its kind:
 
-- **Blocking:** a security hole, a wrong result, or a broken rule. It is fixed before the work merges.
+- **Blocking:** a security hole, a wrong result, or a broken rule. It is fixed before the work merges. In the security review of a whole slice, only the owner can choose to leave one.
 - **Note:** anything else worth changing. It is fixed, or listed in the remaining risks.
 
 If you cannot check a line, say so in the report. Do not pass it.

@@ -43,10 +43,10 @@ The fresh reviews were done by fresh agents that had not written what they revie
 
   The slice doc and the two task cards were updated by hand for these changes after the run. `AGENTS.md` was updated to match its template, which now says that shape also adds rules to the brief, and that a project can keep its own ID scheme. The bookshop is a new project, so it uses the default numbering. `owner-answers.md` gained a note that plan has since gained a step, and the owner's answer to setup's `CLAUDE.md` question, which the run did not record.
 
-- **Some parts were added by hand later**, when Asmeant gained research notes, Learning, security in the contract and amendments. No skill ran again, and no agent reviewed them. They show what each part looks like:
+- **Some parts were added by hand later**, when Asmeant gained research notes, Learning, security in the contract and amendments. No skill ran again. The slice doc says row B1 was checked again and passed, as a real one would; that review did not happen. They show what each part looks like:
   - in the project brief: the "Learning" line, the "Needs" column, and slice 06, which is deferred;
   - the research note;
-  - in the slice doc: decisions D5 to D7, row N3, "Options", the contract's "Security" part, the "Amended" line with its change to row B1, and "How it works". `asmeant-prove` writes "How it works" once the code is built; here it describes the planned code, and says so;
+  - in the slice doc: the "Research" and "Learning" lines, decisions D5 to D7, the remaining risk about searches, row N3, "Options", the contract's "Security" part, the "Amended" line with its change to row B1, and "How it works". `asmeant-prove` writes "How it works" once the code is built; here it describes the planned code, and says so;
   - in the task cards: the "Kind" line, the scenario checks for the changed B1 and for N3, what to do about a problem outside the task card, and the two headings of the reviewer's report, in the notes of task card 02;
   - in the slice issue: the amendment;
   - in `owner-answers.md`: the answers behind these, each marked "Added after the run";

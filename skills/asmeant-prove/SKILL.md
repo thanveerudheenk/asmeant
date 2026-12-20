@@ -12,13 +12,13 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 - Read `asmeant.json`, the slice doc, the slice issue and the task cards in `paths.taskCards/NN-topic/`.
 - If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
-- Pull the latest slice branch `slice/NN-topic`, and work on it.
+- Pull the latest slice branch `slice/NN-topic`, if it has been pushed, and work on it.
 
 ## Steps
 
 1. **Run the verify command.** It must exit 0. If it fails, stop: that is work for `asmeant-build`.
 
-2. **Run every scenario check**, from every task card's "Scenario checks" table; a spike has none. Every B and N row of the behaviour sheet, as amended, must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
+2. **Run every scenario check**, from every task card's "Scenario checks" table; a spike or a refactor has none. Every B and N row of the behaviour sheet, as amended, must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
 
 3. **Review the security of the whole slice.** Some holes appear only when task cards are put together. Give a fresh agent that wrote none of the code the slice doc's contract, with its Security part, the whole slice diff (`git diff {base branch}...slice/NN-topic`), and the review rules: the files under `reviewRules` in `asmeant.json`, or the security half of [the default checklist](../../templates/review-checklist.md) if there are none or they say nothing about security. If your tool has a security review command of its own (in Claude Code, `/security-review`), run it as part of this. Each finding is "blocking" or "note", as in `asmeant-build`.
    - **Blocking:** write a task card for it, as for a failed row in step 2, and start again at step 1 once it is built. If you recommend leaving it instead, ask the owner.

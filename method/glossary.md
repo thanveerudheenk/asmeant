@@ -10,6 +10,10 @@ Checkpoint 2, at the end of each slice. The owner tries the built slice by hand,
 
 What the agent hands the owner at Accept. It has any amendments since Approve, a scenario report that sets each expected outcome beside what really happened, the findings of the whole slice's security review, a demo the owner can try for themselves, and a link to the slice doc's list of the risks that are still open.
 
+## Always-true rule
+
+A rule that must hold everywhere in the project, numbered in the project brief so that tests can cite it. In a bookshop, R2 might be "a book's stock count is never below zero".
+
 ## Amendment
 
 A change to a slice's behaviour sheet or contract after Approve, which only the owner can approve. It is recorded as a new decision and as an "Amended:" line in the slice doc, and listed in the acceptance pack.
@@ -25,6 +29,14 @@ The branch the project's finished work lives on, usually `main`, named `baseBran
 ## Behaviour sheet
 
 The part of a slice's plan that says, in plain words, what the slice should do. It lists the expected outcomes, the business decisions only the owner can make, and the things that must never happen. In a bookshop, one such thing might be "a book is never sold when its stock count is zero".
+
+## Bug fix
+
+A change that puts right code that contradicts a slice doc, the project brief or a decision. It starts with a failing test that shows the bug, and does not edit that test. It is a task card when an open slice needs it, and a fix when none does.
+
+## Checkpoint
+
+A point where the work stops until the owner says yes. There are three: Frame, Approve and Accept. Only the owner passes one.
 
 ## Contract
 
@@ -52,7 +64,7 @@ With Learning on, a small change the owner makes and tests for themselves, to se
 
 ## Finding
 
-One problem a reviewer reports. A **blocking** finding is a security hole, a wrong result or a broken rule, and is fixed before the work merges. A **note** is anything else worth changing, and is fixed or listed in the remaining risks. No finding is dropped silently.
+One problem a reviewer reports. A **blocking** finding is a security hole, a wrong result or a broken rule, and is fixed before the work merges; in the security review of a whole slice, only the owner can choose to leave one. A **note** is anything else worth changing, and is fixed or listed in the remaining risks. No finding is dropped silently.
 
 ## Fix
 
@@ -64,11 +76,15 @@ Checkpoint 0, once per project, before the first slice. The owner reads and appr
 
 ## Fresh reviewer
 
-An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, reviews each task card's work in two passes, and reviews the security of the whole slice before Accept.
+An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, reviews each task card's work in two passes, and reviews the security of the whole slice before Accept. It also re-checks the changed rows of an amendment, and the questions and answers of a research slice.
 
 ## Gated commands
 
 Commands agents may run only with the owner's say-so, such as pushing to the base branch or publishing. They are listed under `gatedCommands` in `asmeant.json`. In Claude Code the guard hook asks the owner before one runs; with other tools agents follow the list as a written rule.
+
+## Guard hook
+
+The part of the Claude Code plugin that asks the owner before an agent edits a protected path or runs a gated command. It is a safety net against mistakes, not a security boundary.
 
 ## Hand back
 
@@ -84,7 +100,7 @@ How a project numbers its always-true rules and its decisions, so that tests and
 
 ## Launch gate
 
-The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, and slices add to it as they close.
+The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, slices add to it as they close, and so can a fix.
 
 ## Lead agent
 
@@ -101,6 +117,14 @@ The column of the slice map that lists the slices a slice depends on, by number.
 ## Options
 
 With Learning on, the section of a slice doc that sets out two or three real ways to build the slice, with a recommendation. The owner chooses one at Approve. In a bookshop, one slice might choose between searching in the app and searching in the database.
+
+## Outside reviewer
+
+A human who did not build the project, and who reviews the Core code before launch. The owner arranges it, and it is always on the launch gate.
+
+## Owner
+
+The one person who decides what is built. The owner passes the three checkpoints, makes the business decisions, and is the only one who merges into the base branch.
 
 ## Project brief
 

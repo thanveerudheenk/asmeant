@@ -11,14 +11,17 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 - Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `asmeant-frame`.
 - Number rules and decisions as the "ID scheme" line of the brief says. With no such line, use the defaults: R1, R2… for rules, D1, D2… for this slice's decisions and 001, 002… for decision records. R, D and D# below stand for whichever applies. See [ID schemes](../../method/asmeant.md#id-schemes).
+- **Find the slices that are already open.** The base branch does not show them: "In progress" is written on a slice's own branch. Look for `slice/*` branches, local and pushed, whose slice is not "Done" on the slice map. Do not pick a slice that is already open; carry on with it instead.
 - Pick the slice: the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned" and whose "Needs" are all "Done", or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
 - **Check what it needs.** If a slice in its "Needs" is not "Done", stop, and offer the owner three choices, with a recommendation and a reason:
   1. do the needed slice first;
   2. build here the minimum part this slice needs, and list that part under "Owns". The later slice marks it "Changed by" when it arrives;
   3. plan again: split or reorder the slices, and update the slice map.
 
-  After 2 or 3, update "Needs" on the slice map to match. If the choice changes which slice comes next, pick again.
+  After 3, pick again.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
+- **Bring the slice map up to date** on that branch. After choice 2, take the slice it no longer waits for out of this slice's "Needs". After choice 3, change the rows as agreed. If the owner has deferred or dropped a slice, write the date and their reason in its row; if they take one up again, set it back to "Planned". Only the owner decides these.
+- If the slice is marked "(research)" on the slice map, follow the steps as [a research slice](#a-research-slice) changes them.
 
 ## Steps
 
@@ -30,7 +33,7 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
    - **No:** say so in one line to the owner, and write it on the slice doc's "Research" line. Skip the note.
    - **Yes:** write a research note at `paths.research/NN-topic.md` from [the template](../../templates/research-note.md), with the question, the options, the sources and a recommendation. Mark every claim "(researched: {source})" or "(guess)". One note covers one topic; a slice may have more than one. Link each on the "Research" line. Read earlier notes on the same topic first, and do not change them: they are dated records.
    - **Only code can answer it:** do not write code now. Mark the contract line that depends on it "(guess: a spike will settle this)", with the question, and tell the owner at Approve. `asmeant-plan` writes the spike.
-   - **The question is too big** to settle on the way to building this slice: recommend a [research slice](#a-research-slice) first.
+   - **The question is too big** to settle on the way to building this slice: recommend a [research slice](#a-research-slice) first. If the owner agrees, add its row to the slice map with "(research)" after its topic, add its number to this slice's "Needs", and set this slice aside as "Planned". Carry on with the research slice on a branch of its own, with the same change to the map, and delete this slice's branch unless it holds work to come back to.
 
 4. **Check for overlap.** List the screens, routes, data and rules the slice is likely to touch. Search the slice docs in `paths.slices` for each one, and read every slice doc whose "Owns" list overlaps. Note each of their decisions or contract lines the new slice would change.
 
@@ -69,7 +72,7 @@ A research slice answers questions and writes no code. See [research](../../meth
 - **Step 7:** the owner approves the questions. Then do the research: write the research notes as in step 3, answering every question, and write each answer beside its question in the slice doc. Add each decision the answers lead to under "Decisions", and write a decision record, with status "proposed", for each binding one. Give the notes to a fresh agent, to check that every question is answered, that every claim is marked, and that each source says what the note says it does.
 - **Step 9:** offer `asmeant-prove`, not `asmeant-plan`.
 
-If the owner turns the slice back at Accept, come back here, change the notes or the questions, and offer `asmeant-prove` again.
+If the owner turns the slice back at Accept, come back here, change the notes, and offer `asmeant-prove` again. If the questions change too, the owner approves them again first.
 
 ## Stop and ask
 

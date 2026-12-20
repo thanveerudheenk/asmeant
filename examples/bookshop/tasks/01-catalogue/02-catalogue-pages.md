@@ -161,7 +161,7 @@ Check: `node --test src/web/app.test.js` → all pass, and `npm run verify` → 
 | B3, R6 | Open `/books`, look at Moths of the Northern Fells and The Lighthouse Keeper | `--test-name-pattern="B3"` | 1 test passes, named "B3, R6: …": "Only 1 left" and "Only 2 left" |
 | B4, R6 | Open `/books`, look at the quiet harbour and Under the Hollow Hill | `--test-name-pattern="B4"` | 1 test passes, named "B4, R6: …": "In stock" for both |
 | B5, R6 | Search `/books?q=LIGHTHOUSE` | `--test-name-pattern="B5"` | 1 test passes, named "B5, R6: …": only The Lighthouse at Dusk and The Lighthouse Keeper, with "£10.99", "£8.99" and their stock labels |
-| B6 | Search `/books?q=marlow`, and `/books?q=%C3%A9LODIE` ("éLODIE") | `--test-name-pattern="B6"` | 1 test passes, named "B6: …": Ada Marlow's two books; Élodie Fairweather's two books |
+| B6, R6 | Search `/books?q=marlow`, and `/books?q=%C3%A9LODIE` ("éLODIE") | `--test-name-pattern="B6"` | 1 test passes, named "B6, R6: …": Ada Marlow's two books; Élodie Fairweather's two books; each with its stock label |
 | B7 | Search `/books?q=zebra`, and `/books?q=%25` ("%") | `--test-name-pattern="B7"` | 1 test passes, named "B7: …": `200`, "No books match" with the search text, a link to `/books`, no book listed |
 | B8, R6 | Open The Lighthouse Keeper's page | `--test-name-pattern="B8"` | 1 test passes, named "B8, R6: …": its title, "Ada Marlow", "£8.99", its description, "Only 2 left" |
 | B9 | Open `/books/9999` and `/books/abc` | `--test-name-pattern="B9"` | 1 test passes, named "B9: …": `404`, "We can't find that book", a link to `/books` |

@@ -13,9 +13,10 @@ Makes one small change outside any slice. The method explains why: [work outside
 
 - Read `asmeant.json`, and the brief at `paths.brief` on the base branch. If `asmeant.json` is missing, stop and offer `asmeant-setup`. If `verifyCommand` or `corePaths` still reads `set later by asmeant-frame`, stop and offer `asmeant-frame`.
 - Check that the repo is on GitHub and that you can create pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
-- Read every slice doc in `paths.slices` whose "Owns" list covers the code you would change.
+- Find the open slices. The base branch does not show them, so look for open slice issues, and for `slice/*` branches whose slice is not "Done" on the slice map.
+- Read every slice doc in `paths.slices` whose "Owns" list covers the code you would change, on the base branch and on each open slice's branch.
 - **Check that it belongs here.**
-  - An open slice needs it: stop. It is a task card in that slice. Offer `asmeant-plan`.
+  - An open slice needs it, or built the code and is not merged yet: stop. It is a task card in that slice. Offer `asmeant-plan`.
   - It would change what the software does: stop. It is a new slice, or an [amendment](../../method/asmeant.md#amending-a-slice-after-approve) to an open one. Recommend which.
   - Otherwise it is one of two kinds. A **bug fix** puts right code that contradicts a slice doc, the brief or a decision: find the line it contradicts. A **refactor** changes how the code is laid out, and nothing a user or other code can notice. If you cannot find a line the code contradicts, it is not a bug fix: ask the owner what should happen.
 
@@ -29,14 +30,16 @@ Makes one small change outside any slice. The method explains why: [work outside
    - the files in scope, and what is out of scope;
    - the rules it must keep, by number, with their text;
    - whether a file in scope matches `corePaths`. If one does, every [Core protection](../../method/asmeant.md#core-protections) that applies, how it is provided, and the reason for each one skipped;
-   - the accept checks: `verifyCommand` exits 0, only files in scope changed, and the checks for its kind in step 3.
+   - the accept checks: `verifyCommand` exits 0, only files in scope changed, and the checks for its kind in step 3;
+   - first, check that `git branch --show-current` prints `fix/topic`. Last, report what was done, the result of each check, and any problem found outside the files in scope, which is not fixed here;
+   - stop and hand back if the branch is wrong, the work needs a file out of scope, would change behaviour or grows past about 600 lines, or the same check still fails after two honest attempts.
 
 3. **Do the work.** Start a fresh subagent in the worktree, and give it the draft as its whole brief. If your tool has no subagents, ask the owner to open a new session in the worktree and give it that brief.
    - **Bug fix:** first add a test that shows the bug, named after the rule or behaviour-sheet row it checks, run it, and see it fail for the right reason. Commit it. Then fix the code, without editing that test.
    - **Refactor:** run the existing tests first; they must all pass. If none covers the code, add tests of what it does now, and commit them before you change anything. Then refactor. Every existing test still passes, unedited.
    - Change no slice doc, except to fix the path of a file that moved.
 
-4. **Fresh review, in two passes.** As in step 4 of [asmeant-build](../asmeant-build/SKILL.md), with the draft description in place of the task card: "Pass 1: the pull request description", then "Pass 2: code and security". Fix every blocking finding, then run both passes again. Fix each note too, or list it under "Remaining risks" in the pull request description, where the owner sees it before merging. If one must be dealt with before launch, also add a line to the launch gate at `paths.launchGate`, ending "Set by: fix/topic".
+4. **Fresh review, in two passes.** As in step 4 of [asmeant-build](../asmeant-build/SKILL.md), with the draft description in place of the task card: "Pass 1: the pull request description", then "Pass 2: code and security". Fix every blocking finding, then run both passes again. Fix each note too, or list it under "Remaining risks" in the pull request description, where the owner sees it before merging. If one must be dealt with before launch, also add a line to the launch gate at `paths.launchGate`, ending "Set by: the pull request for fix/topic". The launch gate is then in scope too.
 
 5. **Open the pull request.** Run `verifyCommand` yourself on the branch; it must exit 0. Push the branch, and open a pull request from it into the base branch. Use the description, and add the result of each accept check, every Core protection skipped, and the reviewer's report with what was done about each finding. If the problem was found while building a slice, say "Refs #{slice issue}". Ask the owner to merge it.
 

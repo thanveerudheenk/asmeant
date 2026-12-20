@@ -75,4 +75,4 @@
 
 ## Your decision
 
-Accept, or reject with your reasons. A rejection becomes new task cards, then a new acceptance pack. Before you decide, you can ask "why?" about any technical choice, and get an answer in plain words, with the trade-off.
+Accept, or reject with your reasons. A rejection becomes new task cards, or new research for a research slice, and then a new acceptance pack. Before you decide, you can ask "why?" about any technical choice, and get an answer in plain words, with the trade-off.

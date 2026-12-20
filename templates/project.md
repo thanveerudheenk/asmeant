@@ -69,6 +69,7 @@ ID scheme: {how this project already numbers its rules and decisions, for exampl
 > What goes here: the slices in build order, each with what the owner can try once it is done, and the slices it needs. Put something usable and demoable early.
 >
 > - **Number:** an ID, not a place in the order. A new slice takes the next number never used, and its row goes wherever it belongs. A skipped slice keeps its number, and no number is used twice.
+> - **Research:** a slice that only answers questions, and builds nothing, has "(research)" after its topic.
 > - **Needs:** the numbers of the slices this one depends on, or "none".
 > - **Status:** Planned, In progress, Done, Deferred or Dropped. `shape` marks a slice "In progress" and `close` marks it "Done". Deferred and Dropped are the owner's choice, each with the date and a one-line reason.
 >

@@ -15,7 +15,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 - If the slice doc says "Kind: research slice", stop: there is nothing to build. Offer `asmeant-prove`.
 - If there is no slice issue or no task cards, stop and offer `asmeant-plan`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
-- Pick the first unticked task card on the checklist. Every task card it depends on must already be merged into the slice branch.
+- Pick the first unticked task card on the checklist. Every task card it depends on must already be merged into the slice branch or, for a spike, answered.
 
 ## Steps, for each task card
 
@@ -39,6 +39,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
    - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.
    - If it reports a problem outside the task card, sort it as under "A problem outside the task card" below.
    - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, then go on.
+   - **Going on after a hand-back.** The executor sees only the task card, so write every answer and change into the task card first, and update its "Planned at" line. Then remove the old worktree and branch, and start again at step 1 from the latest slice branch. If the work already committed on the branch is still right, keep the branch instead: merge the latest slice branch into it, and say under "Current state" in the task card which steps are done.
 
 ### A spike
 
@@ -56,7 +57,7 @@ A task card of kind "spike" answers a question with code that is thrown away. Do
 When an executor or a reviewer finds a problem that is not part of the task card, do not let it be fixed on the way. Sort it, and ask the owner on the slice issue, with a recommended answer. See [work outside the slice](../../method/asmeant.md#work-outside-the-slice).
 
 - **A bug in earlier work:** the code contradicts a slice doc, the brief or a decision.
-  - This slice is blocked by it: `asmeant-plan` adds a task card of kind "bug fix" to this slice, starting with a failing test. Build it before the task card it blocks.
+  - This slice needs it fixed, or this slice built the code: `asmeant-plan` adds a task card of kind "bug fix" to this slice, starting with a failing test. If it blocks a task card, build it first.
   - It is not: `asmeant-fix`, later or alongside this slice.
 - **A change to how earlier work behaves.**
   - This slice needs it: [amend this slice](../asmeant-plan/SKILL.md#amending-an-approved-slice).

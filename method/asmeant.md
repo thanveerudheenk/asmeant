@@ -115,7 +115,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 |---|---|
 | `shape` | The slice doc has a list of questions, Q1, Q2…, in place of the behaviour sheet and the contract. The owner approves the questions at Approve. Then `shape` does the research, and writes the research note and any decision records. |
 | `plan` and `build` | Skipped. |
-| `prove` | Opens the slice issue, since `plan` did not. Its acceptance pack sets each question beside its answer, in place of the scenario report, the security review and the demo. |
+| `prove` | Opens the slice issue, since `plan` did not. Its acceptance pack sets each question beside its answer, in place of the scenario report, the security review and the demo. A rejection goes back to `shape`, to change the notes or the questions. |
 | `close` | Works as usual, with no task cards to delete. |
 
 ### The slice map
@@ -134,12 +134,12 @@ The slice map is the table of slices in the project brief. Its rows are in build
 | Deferred | Put off. The row gives the date and the reason in one line. It goes back to "Planned" when the owner takes it up again. |
 | Dropped | Will not be built. The row gives the date and the reason in one line. |
 
-Only the owner defers or drops a slice. A slice that needs a deferred or dropped one cannot start as it stands, because what it needs is not done.
+A slice that only answers questions has "(research)" after its topic. Only the owner defers or drops a slice; `shape` writes it on the map, on the branch of the slice it is starting. Until a slice's branch merges, the base branch still shows it as "Planned", so agents look at the open slice branches too. A slice that needs a deferred or dropped one cannot start as it stands, because what it needs is not done.
 
 When `shape` picks a slice and something it needs is not done, it stops and offers the owner three choices, with a recommendation:
 
 1. **Do the needed slice first.**
-2. **Build the minimum part here.** This slice builds only as much of the needed slice as it depends on, and lists that part under "Owns" in its slice doc. When the later slice arrives, it marks that part "Changed by", as for any other [change to an earlier slice](#keeping-slice-docs-current).
+2. **Build the minimum part here.** This slice builds only as much of the needed slice as it depends on, and lists that part under "Owns" in its slice doc. It no longer waits for that slice, so the map's "Needs" changes to match. When the later slice arrives, it marks that part "Changed by", as for any other [change to an earlier slice](#keeping-slice-docs-current).
 3. **Plan again.** Split or reorder the slices, and update the slice map.
 
 ### Branches and merges
@@ -208,12 +208,14 @@ Every row of the approved behaviour sheet becomes a scenario check in some task 
 At the end of each slice. It takes the owner about 30 to 60 minutes, and longer with Learning on.
 
 The agent posts the acceptance pack on the slice issue:
+- **Amendments:** every change the owner approved since Approve. See [amending a slice](#amending-a-slice-after-approve).
 - **Scenario report:** every scenario, with the expected outcome beside what actually happened.
 - **Security review:** what the review of the whole slice found, and what was done about each finding.
 - **Hands-on demo:** the slice running locally with realistic sample data, and steps the owner can follow. The owner goes beyond them: they change quantities, empty the stock and try to break it.
+- **Exercises,** with [Learning](#learning) on: a small change or two to make and test.
 - **Remaining risks:** a link to the slice doc's list of what is still unproven, at the commit `prove` ran on.
 
-The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. On Accept, `close` runs.
+The owner then accepts or rejects. A rejection records its reasons on the slice issue. The lead agent plans new task cards for them, builds them, and runs `prove` again. A [research slice](#research) has no task cards: it goes back to `shape`. On Accept, `close` runs.
 
 ### Amending a slice after Approve
 
@@ -238,7 +240,7 @@ With Learning on, the owner gets three things:
 
 - **Options, before Approve.** The slice doc gives two or three real ways to build the slice, each one able to meet the whole behaviour sheet. For each: how it works in plain words, what it costs, how complex it is, how fast it is, what could go wrong, and what it locks the project into. It ends with a recommendation. The owner chooses at Approve, and the choice becomes one of the slice's decisions, or a decision record if later slices must follow it.
 - **How it works, at `prove`.** The slice doc explains how a request or action flows through the system; the key parts, named by route, type and the tests named after a rule; what was hard, and how it was solved; which trade-offs were really made, and where the build departed from the chosen option; what breaks first under load or growth; and what to look at again later. The doc's "Last verified" date covers this section too.
-- **Exercises, in the acceptance pack.** One or two small changes the owner can make and test, to see how the code works. In the bookshop: "Make 'Only N left' start at three copies, run the tests, and see which one notices." They are done on a branch of their own, and nothing from them is kept after `close`.
+- **Exercises, in the acceptance pack.** One or two small changes the owner can make and test, to see how the code works. In the bookshop: "Make 'Only N left' start at three copies, run the tests, and see which one notices." They are done on a branch of their own, such as `try/02-checkout`, which is never merged, and nothing from them is kept after `close`.
 
 With Learning off, none of these is written, and nothing else about the loop changes.
 
@@ -267,7 +269,7 @@ An executor that finds a problem outside its task card does not fix it. It repor
 
 | Kind | This slice needs the change | This slice does not need it |
 |---|---|---|
-| **A bug in earlier work:** the code contradicts a slice doc, the project brief or a decision | `plan` adds a bug fix task card to this slice, starting with a failing test | `fix`, later or alongside |
+| **A bug in earlier work:** the code contradicts a slice doc, the project brief or a decision | `plan` adds a bug fix task card to this slice, starting with a failing test. A bug in code this slice built always belongs here | `fix`, later or alongside |
 | **A change to how earlier work behaves** | [Amend this slice](#amending-a-slice-after-approve) | A new slice on the slice map. It is never slipped into this one |
 | **A refactor:** better code, same behaviour | A refactor task card in this slice | `fix`, later |
 
@@ -310,11 +312,12 @@ These protections replace line-by-line reading by the owner. A demo shows the ow
 
 ## Reviews
 
-An agent that reviews its own work repeats its own misunderstanding. So every review is done by a fresh reviewer, at four points:
+An agent that reviews its own work repeats its own misunderstanding. So every review is done by a fresh reviewer:
 
 | When | What is reviewed |
 |---|---|
-| Before Approve | The contract, with its Security part, against the behaviour sheet |
+| Before Approve | The contract, with its Security part, against the behaviour sheet. For a research slice, the questions, and later the answers and their sources |
+| When a slice is amended | Only the changed rows, against the contract |
 | After `plan` writes the task cards | Whether each task card can be followed on its own, and whether together they cover every behaviour-sheet row |
 | Before the pull request of a task card or a fix merges | The work, in two passes |
 | In `prove`, before Accept | The security of the whole slice |
@@ -381,7 +384,7 @@ Task-card pull requests refer to the slice issue, and the slice pull request clo
 
 ## Launch gate
 
-The launch gate is one checklist of everything that must be done before the project goes public. `setup` creates it, `frame` adds the first items from the project brief, and `close` adds every "before launch" item a slice turns up.
+The launch gate is one checklist of everything that must be done before the project goes public. `setup` creates it, `frame` adds the first items from the project brief, `close` adds every "before launch" item a slice turns up, and `fix` adds any that a fix turns up.
 
 - Each line links to the doc that set it, which stays the source of its detail.
 - The outside human review of Core is always on it.

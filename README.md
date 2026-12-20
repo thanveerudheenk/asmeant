@@ -76,7 +76,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks, and, with Learning on, its options and how it works.
 - [Research note](templates/research-note.md): a dated record of what was looked up for a slice: the question, options, sources and a recommendation.
 - [Task card](templates/task-card.md): one unit of agent work, written for an executor that has seen nothing else.
-- [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: decisions, checkpoints, task-card checklist and risks.
+- [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: checkpoint results, task-card checklist and links.
 - [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, security review, hands-on demo and remaining risks.
 - [Review checklist](templates/review-checklist.md): what to look for in code, in two halves, security and quality. Reviews use it unless the project names its own rules.
 - [Launch gate](templates/launch-gate.md): everything that must be done before going public, starting with an outside review of Core.

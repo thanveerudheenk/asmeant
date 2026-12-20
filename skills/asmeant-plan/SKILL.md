@@ -16,7 +16,14 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 - If `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, stop: task cards cannot be written without them. Offer `asmeant-frame`, which sets them.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Work on the slice branch, and commit everything below on it.
-- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here to rewrite or split a task card that `asmeant-build` handed back, to add task cards for a failed scenario, a review finding or a rejection at Accept, to write the task cards that waited for a spike, to add a bug fix or refactor task card for a problem in earlier work that this slice needs solved, or to [amend the slice](#amending-an-approved-slice). Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
+- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here for one of these:
+  - to rewrite or split a task card that `asmeant-build` handed back;
+  - to add task cards for a failed scenario, a review finding or a rejection at Accept;
+  - to write the task cards that waited for a spike;
+  - to add a bug fix or refactor task card for something this slice needs put right;
+  - to [amend the slice](#amending-an-approved-slice).
+
+  Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
 
 ## Steps
 
@@ -39,10 +46,10 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 5. **Fill in the slice doc's "Task cards" table**, and add to its "Remaining risks" every Core protection a task card skips, with the reason.
 
-6. **Fresh review.** Give each task card on its own to a fresh agent that did not write the task cards, one agent per task card so it sees no other, and ask whether an agent that has never seen the project could do it with only that file and the code. Then give a fresh agent the slice doc and every task card, and ask whether every B and N row is covered, and whether "Core" is right for each. Fix what it finds, and review again until it passes. If you cannot start a fresh agent, ask the owner to open a new session for the review.
+6. **Fresh review.** Give each task card on its own to a fresh agent that did not write the task cards, one agent per task card so it sees no other, and ask whether an agent that has never seen the project could do it with only that file and the code. Then give a fresh agent the slice doc and every task card, with your list of row → task card, and ask whether every B and N row is covered or marked as waiting for a spike, and whether "Core" is right for each. Fix what it finds, and review again until it passes. If you cannot start a fresh agent, ask the owner to open a new session for the review.
 
 7. **Commit, push and open the slice issue.** Commit on the slice branch and push it.
-   - **First run:** open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line and on each task card, commit and push.
+   - **First run:** open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line and any "Amended" lines, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line and on each task card, commit and push.
    - **Issue already open:** edit the existing issue's "Task cards" checklist; do not open a new issue. Add an unticked line for each new task card, in build order. For a rewritten task card, untick its line if it was ticked and say "rewritten" on it; for a split one, replace its line with one line per new task card. Leave the lines of merged task cards ticked. Add a comment on the issue saying which task cards changed and why.
 
 8. **Hand over.** Offer `asmeant-build`.
@@ -54,7 +61,7 @@ Do this when the approved behaviour sheet or contract has to change, whichever s
 1. **Ask the owner** on the slice issue, or directly if the issue is not open yet: what has to change, why, and a recommended change. Change nothing in the sheet or the contract until they say yes.
 2. **Record it** in the slice doc as a new decision, with the next number in the ID scheme. Write a decision record too if later slices must follow it.
 3. **Change the behaviour sheet and the contract** to match. A changed row keeps its ID, a new row takes the next one, and a row that no longer applies is marked "Dropped, D#". A new or changed operation also changes the contract's Security part.
-4. **Add the line** "Amended: {today}, D#, {the change in one line}" under "Approved:" in the slice doc, below any earlier one, and copy it to the Approve line of the slice issue.
+4. **Add the line** "Amended: {today}, D#, {the change in one line}" under "Approved:" in the slice doc, below any earlier one, and copy it to the Approve line of the slice issue if the issue is open.
 5. **Mark earlier slice docs.** If the change alters a line of one, add "Changed by slice NN, D#" to the end of that line, as `asmeant-shape` does.
 6. **Fresh review.** Give a fresh agent the slice doc, and ask it to check only the changed rows against the contract. Add the date and result to the "Fresh review" line. If a fix would change what the owner approved, go back to step 1.
 7. **Rewrite or add task cards** for the changed rows, with steps 3 to 7 above. A task card that has already merged is not rewritten: write a new one that changes what it built.
