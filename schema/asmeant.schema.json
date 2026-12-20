@@ -113,6 +113,18 @@
         "minLength": 1
       },
       "examples": [["git push origin main", "npm publish", "gh release create"]]
+    },
+    "reviewRules": {
+      "description": "Optional. The project's own review and coding rules, as files or folders relative to the project root. The code and security pass of every review checks the work against them. Leave it out to use Asmeant's default checklist, templates/review-checklist.md. If the listed rules say nothing about security, the security half of that checklist still applies.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "One file or folder, such as CONTRIBUTING.md.",
+        "type": "string",
+        "minLength": 1
+      },
+      "examples": [["CONTRIBUTING.md", "docs/security-rules.md"]]
     }
   },
   "$defs": {

@@ -57,15 +57,17 @@ The owner approves this section at Approve.
 
 ### Must never happen
 
-> What goes here: outcomes that would be a serious failure, each with the rule it protects. Each one also becomes a scenario check.
+> What goes here: outcomes that would be a serious failure, each with the rule it protects, and every abuse case from the contract's Security part, with the operation it guards. Each one also becomes a scenario check.
 >
 > Example:
 > - **N1** Two customers both pay for the last copy. (R1)
 > - **N2** A customer is charged twice for one order. (R3)
+> - **N3** Someone who is not the payment provider tells the shop that an order is paid. (abuse of `POST /payments/callback`)
+> - **N4** One visitor holds every copy of a book without paying. (abuse of `POST /checkout`)
 
 ## Contract
 
-> How to fill this in: `shape` drafts the contract alongside the behaviour sheet. A fresh reviewer checks it against the sheet before the owner sees either: every expected outcome has a way to happen, and nothing here allows what the sheet forbids.
+> How to fill this in: `shape` drafts the contract alongside the behaviour sheet. A fresh reviewer checks it against the sheet before the owner sees either: every expected outcome has a way to happen, nothing here allows what the sheet forbids, and the Security part leaves out no operation and no likely abuse.
 
 Fresh review against the behaviour sheet: {YYYY-MM-DD}, {result}
 Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shape` at Approve}
@@ -84,6 +86,17 @@ Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shap
 > - Screens: basket, checkout, order confirmation.
 > - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`.
 > - Data: an order has items, a total, and a status of `pending`, `paid` or `cancelled`. The `Order` type is the source of detail, and the tests named "R3:" check it.
+
+#### Security
+
+> What goes here: one row for each operation, meaning each route, command or job someone can set off: who may call it, what data it reads and writes, and how someone could abuse it. Each abuse case becomes a "must never happen" row above, named here. If an operation has nothing worth abusing, say why.
+>
+> Example:
+>
+> | Operation | Who may call it | Reads and writes | How someone could abuse it |
+> |---|---|---|---|
+> | `POST /checkout` | Any customer | Reads stock; writes an order and a stock hold | Hold every copy and never pay: N4 |
+> | `POST /payments/callback` | Only the payment provider, checked by its signature | Writes an order's status | Send a false "paid" message: N3 |
 
 ## Decisions
 
@@ -110,6 +123,6 @@ Approved: {YYYY-MM-DD}, {approved, or what the owner changed; filled in by `shap
 
 ## Remaining risks
 
-> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue and the acceptance pack link here. Name every Core protection a task card skipped, with the reason. A risk that must be dealt with before going public also goes on the launch gate.
+> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue and the acceptance pack link here. Name every Core protection a task card skipped, with the reason, and every review finding that was not fixed. A risk that must be dealt with before going public also goes on the launch gate.
 >
 > Example: The payment callback is tested against the provider's test mode only. Before launch: test one real payment end to end (added to the launch gate).

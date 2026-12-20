@@ -31,6 +31,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - `verifyCommand` and `corePaths`: the owner's answers, or, on a new project with no code yet, the exact words `set later by asmeant-frame` for each;
    - `protectedPaths`: recommend `asmeant.json` and the CI workflow folder, if there is one;
    - `gatedCommands`: recommend pushing to the base branch, force pushes, and any publish or deploy command you found;
+   - `reviewRules`: if the project already has its own review or coding rules, such as a `CONTRIBUTING.md`, recommend listing those files. Otherwise leave it out: reviews then use [the default checklist](../../templates/review-checklist.md);
    - leave `paths` out, so the defaults apply, unless the owner wants other places.
 
    Show the whole file, and write it only after the owner says yes.

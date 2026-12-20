@@ -103,7 +103,7 @@ A run passes only when its output shows the tests its expected result names, or 
 > - **Race test:** the N1 scenario above, with one copy left so a broken lock gives -1.
 > - **Property test:** random sequences of hold, pay and expire never leave stock below zero.
 > - **Mutation proof:** remove the lock and show that the race test fails.
-> - **Fresh review:** by a reviewer that did not write this code.
+> - **Fresh review:** by a reviewer that did not write this code, who also tries to find a way to oversell the last copy.
 
 ## Accept checks
 
@@ -137,9 +137,9 @@ A hand-back says what was done, what is blocked and why, and the question, with 
 
 ## Notes for maintainers
 
-> What goes here: for whoever changes this code later: what future changes will interact with it, what a reviewer should look at closely, and anything deliberately left for later, with the reason.
+> What goes here: for whoever changes this code later: what future changes will interact with it, what a reviewer should look at closely in each pass of the review (pass 1 checks the work against this task card, pass 2 checks the code and its security), and anything deliberately left for later, with the reason.
 >
-> Example: If reservations are added later (decision D1), they must use the same hold, or stock will be counted twice. Reviewers: check that every path that ends a hold releases its stock.
+> Example: If reservations are added later (decision D1), they must use the same hold, or stock will be counted twice. Reviewers, pass 1: check that every path that ends a hold releases its stock. Pass 2: check that one visitor cannot hold every copy.
 
 > Before handing this task card to an executor, check:
 > - Could an agent that has never seen this project do it with only this file and the code?

@@ -52,7 +52,7 @@ Any tool that reads Agent Skills can run the skills. [Adapters](adapters/README.
 
 ## The method
 
-[The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, task cards, Core protections, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.
+[The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, task cards, Core protections, reviews, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.
 
 ## Skills
 
@@ -62,8 +62,8 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [asmeant-frame](skills/asmeant-frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
 - [asmeant-shape](skills/asmeant-shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
 - [asmeant-plan](skills/asmeant-plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
-- [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review, then one pull request into the slice branch.
-- [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
+- [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review in two passes (the task card, then code and security), then one pull request into the slice branch.
+- [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, has the security of the whole slice reviewed, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
 - [asmeant-close](skills/asmeant-close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
 
 ## Templates
@@ -73,7 +73,8 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks.
 - [Task card](templates/task-card.md): one unit of agent work, written for an executor that has seen nothing else.
 - [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: decisions, checkpoints, task-card checklist and risks.
-- [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, hands-on demo and remaining risks.
+- [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, security review, hands-on demo and remaining risks.
+- [Review checklist](templates/review-checklist.md): what to look for in code, in two halves, security and quality. Reviews use it unless the project names its own rules.
 - [Launch gate](templates/launch-gate.md): everything that must be done before going public, starting with an outside review of Core.
 - [AGENTS.md section](templates/agents-md-section.md): the block `setup` adds to a project's `AGENTS.md`.
 - [Config schema](schema/asmeant.schema.json): the JSON Schema for a project's `asmeant.json`.

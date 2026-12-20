@@ -1,7 +1,8 @@
 // Tests for schema/asmeant.schema.json: every property and items entry has a
 // description, the default paths are the ones method/asmeant.md names, and the
 // "set later by asmeant-frame" state that setup writes on a new project is
-// accepted, with the same words wherever the skills and the method use them.
+// accepted, with the same words wherever the skills and the method use them, and
+// reviewRules is optional, with a default checklist that exists.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -88,8 +89,9 @@ describe('default paths', () => {
 
 /**
  * Checks a value against the parts of JSON Schema this schema uses: type,
- * required, properties, additionalProperties: false, minLength, uniqueItems,
- * items, anyOf, const and local $ref. Returns a list of problems, empty if none.
+ * required, properties, additionalProperties: false, minLength, minItems,
+ * uniqueItems, items, anyOf, const and local $ref. Returns a list of problems,
+ * empty if none.
  */
 function problems(value, node, where = '$') {
   if (node.$ref) {
@@ -105,6 +107,7 @@ function problems(value, node, where = '$') {
   if (node.type && node.type !== type) return [`${where}: is ${type}, not ${node.type}`];
   if (type === 'string' && node.minLength !== undefined && value.length < node.minLength) found.push(`${where}: too short`);
   if (type === 'array') {
+    if (node.minItems !== undefined && value.length < node.minItems) found.push(`${where}: too few items`);
     if (node.uniqueItems && new Set(value.map((v) => JSON.stringify(v))).size !== value.length) found.push(`${where}: repeats an item`);
     if (node.items) value.forEach((v, i) => found.push(...problems(v, node.items, `${where}[${i}]`)));
   }
@@ -117,6 +120,52 @@ function problems(value, node, where = '$') {
   }
   return found;
 }
+
+describe('reviewRules', () => {
+  const base = { verifyCommand: 'npm run verify', corePaths: [] };
+  const CHECKLIST = 'templates/review-checklist.md';
+
+  it('is optional: a config without it is valid', () => {
+    assert.ok(!schema.required.includes('reviewRules'));
+    assert.deepEqual(problems(base, schema), []);
+  });
+
+  it('accepts a list of files and folders', () => {
+    assert.deepEqual(problems({ ...base, reviewRules: ['CONTRIBUTING.md', 'docs/rules'] }, schema), []);
+  });
+
+  it('refuses anything that is not a list of paths', () => {
+    for (const reviewRules of ['CONTRIBUTING.md', { file: 'CONTRIBUTING.md' }, [1], [''], null]) {
+      assert.notDeepEqual(problems({ ...base, reviewRules }, schema), [], JSON.stringify(reviewRules));
+    }
+  });
+
+  it('refuses a repeated path', () => {
+    assert.notDeepEqual(problems({ ...base, reviewRules: ['CONTRIBUTING.md', 'CONTRIBUTING.md'] }, schema), []);
+  });
+
+  it('refuses an empty list, so no project turns the review off by mistake', () => {
+    assert.notDeepEqual(problems({ ...base, reviewRules: [] }, schema), []);
+  });
+
+  it('names a default checklist that exists, with a security half and a quality half', () => {
+    assert.ok(schema.properties.reviewRules.description.includes(CHECKLIST));
+    const checklist = read(`../${CHECKLIST}`);
+    assert.match(checklist, /^## Security$/m);
+    assert.match(checklist, /^## Quality$/m);
+  });
+
+  it('is named in the method and in the skills that write it and review against it', () => {
+    for (const file of [
+      '../method/asmeant.md',
+      '../skills/asmeant-setup/SKILL.md',
+      '../skills/asmeant-build/SKILL.md',
+      '../skills/asmeant-prove/SKILL.md',
+    ]) {
+      assert.ok(read(file).includes('reviewRules'), `${file} should name reviewRules`);
+    }
+  });
+});
 
 describe('the "set later" state on a new project', () => {
   it('names one value for setup to write and frame to replace', () => {

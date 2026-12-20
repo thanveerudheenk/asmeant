@@ -20,6 +20,17 @@
 > | B3 | Payment fails | No order, stock unchanged | 1: `B3, R3: a failed payment makes no order` | No order, stock unchanged | Pass |
 > | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | 2, both named "N1, R1:" | One succeeds, stock 0 | Pass |
 
+## Security review
+
+> What goes here: what the fresh review of the whole slice found, one row per finding, and what was done about it. If it found nothing, say so and say what was checked.
+>
+> Example:
+>
+> | Finding | Kind | What was done |
+> |---|---|---|
+> | Anyone with the link to an order confirmation could see the customer's address | Blocking | Fixed in task card 04: the page shows only the titles and the total |
+> | Nothing limits how often one visitor can start a checkout | Note | Not fixed: in the remaining risks, and on the launch gate at close |
+
 ## Try it yourself
 
 > What goes here: how to run the slice locally with realistic sample data, then a few things to try, then ways to try to break it. The owner should go beyond the list.

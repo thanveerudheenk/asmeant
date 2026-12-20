@@ -1,11 +1,11 @@
 ---
 name: asmeant-prove
-description: Proves a built Asmeant slice. Runs every scenario check and the verify command on the slice branch, updates the slice doc's remaining risks, prepares a hands-on demo, posts the acceptance pack on the slice issue, and takes it to the owner at the Accept checkpoint. Use when every task card of a slice has merged into the slice branch, or again after a rejected slice is rebuilt.
+description: Proves a built Asmeant slice. Runs every scenario check and the verify command on the slice branch, has a fresh reviewer check the security of the whole slice, updates the slice doc's remaining risks, prepares a hands-on demo, posts the acceptance pack on the slice issue, and takes it to the owner at the Accept checkpoint. Use when every task card of a slice has merged into the slice branch, or again after a rejected slice is rebuilt.
 ---
 
 # asmeant-prove
 
-Shows the owner what the slice does, and takes it to Accept. The method explains why: [prove](../../method/asmeant.md#the-loop) and [the Accept checkpoint](../../method/asmeant.md#accept-checkpoint-2). Links in this file are relative to it.
+Shows the owner what the slice does, and takes it to Accept. The method explains why: [prove](../../method/asmeant.md#the-loop), [reviews](../../method/asmeant.md#the-whole-slice) and [the Accept checkpoint](../../method/asmeant.md#accept-checkpoint-2). Links in this file are relative to it.
 
 ## Before you start
 
@@ -20,13 +20,18 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 2. **Run every scenario check**, from every task card's "Scenario checks" table. Every B and N row of the behaviour sheet must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
 
-3. **Update the slice doc's "Remaining risks".** List what is still unproven, in plain words, and every Core protection a task card skipped, with the reason. Mark each item that must be done before launch. Commit and push, and note the commit hash.
+3. **Review the security of the whole slice.** Some holes appear only when task cards are put together. Give a fresh agent that wrote none of the code the slice doc's contract, with its Security part, the whole slice diff (`git diff {base branch}...slice/NN-topic`), and the review rules: the files under `reviewRules` in `asmeant.json`, or the security half of [the default checklist](../../templates/review-checklist.md) if there are none or they say nothing about security. If your tool has a security review command of its own (in Claude Code, `/security-review`), run it as part of this. Each finding is "blocking" or "note", as in `asmeant-build`.
+   - **Blocking:** write a task card for it, as for a failed row in step 2, and start again at step 1 once it is built. If you recommend leaving it instead, ask the owner.
+   - **Anything not fixed** goes in the slice doc's "Remaining risks", marked as a launch gate item if it must be dealt with before launch.
+   - Keep every finding, with what was done about it, for the acceptance pack.
 
-4. **Prepare the demo.** Get the slice running locally with realistic sample data. Write a few steps for the owner to follow, then ways to try to break it: edge values, failed payments or inputs, two people at once, and each "must never happen" row. Follow the steps yourself before posting them. If the demo needs code the task cards did not build, such as sample data, write a task card for it first, as for a failed row in step 2.
+4. **Update the slice doc's "Remaining risks".** List what is still unproven, in plain words, every Core protection a task card skipped, with the reason, and every review finding that was not fixed. Mark each item that must be done before launch. Commit and push, and note the commit hash.
 
-5. **Post the acceptance pack** on the slice issue as a comment, from [the template](../../templates/acceptance-pack.md). Its remaining-risks part is a link to the slice doc's "Remaining risks" at the commit from step 3. Link the comment on the issue's "Acceptance pack" line.
+5. **Prepare the demo.** Get the slice running locally with realistic sample data. Write a few steps for the owner to follow, then ways to try to break it: edge values, failed payments or inputs, two people at once, and each "must never happen" row. Follow the steps yourself before posting them. If the demo needs code the task cards did not build, such as sample data, write a task card for it first, as for a failed row in step 2.
 
-6. **Accept checkpoint.** Tell the owner the pack is ready, and wait. Never mark the checkpoint passed for the owner.
+6. **Post the acceptance pack** on the slice issue as a comment, from [the template](../../templates/acceptance-pack.md). Its remaining-risks part is a link to the slice doc's "Remaining risks" at the commit from step 4. Link the comment on the issue's "Acceptance pack" line.
+
+7. **Accept checkpoint.** Tell the owner the pack is ready, and wait. Never mark the checkpoint passed for the owner.
    - On Accept: write "{date}: accepted" on the issue's Accept line, then offer `asmeant-close`.
    - On rejection: write the date and the owner's reasons on the Accept line, one line per round. Turn each reason into new or changed task cards, written and reviewed as `plan` does, and add them to the slice doc's task-card list and the issue's checklist. Then run `asmeant-build`, and `asmeant-prove` again.
 

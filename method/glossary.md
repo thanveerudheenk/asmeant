@@ -8,7 +8,7 @@ Checkpoint 2, at the end of each slice. The owner tries the built slice by hand,
 
 ## Acceptance pack
 
-What the agent hands the owner at Accept. It has three parts: a scenario report that sets each expected outcome beside what really happened, a demo the owner can try for themselves, and a link to the slice doc's list of the risks that are still open.
+What the agent hands the owner at Accept. It has a scenario report that sets each expected outcome beside what really happened, the findings of the whole slice's security review, a demo the owner can try for themselves, and a link to the slice doc's list of the risks that are still open.
 
 ## Approve
 
@@ -24,7 +24,7 @@ The part of a slice's plan that says, in plain words, what the slice should do. 
 
 ## Contract
 
-The part of a slice doc that fixes what other code will rely on: the screens, routes and data shapes. The `asmeant-shape` skill drafts it alongside the behaviour sheet, and a fresh reviewer checks one against the other. At Approve, the owner sees it as a plain summary of what users can do.
+The part of a slice doc that fixes what other code will rely on: the screens, routes and data shapes. Its Security part says, for each operation, who may call it, what data it reads and writes, and how someone could abuse it. The `asmeant-shape` skill drafts it alongside the behaviour sheet, and a fresh reviewer checks one against the other. At Approve, the owner sees it as a plain summary of what users can do.
 
 ## Core
 
@@ -42,13 +42,17 @@ A short file in `docs/decisions/`, numbered 001, 002… unless the project has i
 
 A fresh agent that does the work of one task card, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
 
+## Finding
+
+One problem a reviewer reports. A **blocking** finding is a security hole, a wrong result or a broken rule, and is fixed before the work merges. A **note** is anything else worth changing, and is fixed or listed in the remaining risks. No finding is dropped silently.
+
 ## Frame
 
 Checkpoint 0, once per project, before the first slice. The owner reads and approves the project brief.
 
 ## Fresh reviewer
 
-An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, and reviews each task-card pull request against its task card.
+An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, reviews each task card's work in two passes, and reviews the security of the whole slice before Accept.
 
 ## Gated commands
 
@@ -86,6 +90,14 @@ Files agents may not edit without the owner's say-so, such as `asmeant.json` or 
 
 The list, in each slice doc, of what is still unproven about the slice, in plain words, including every Core protection a task card skipped and why. The acceptance pack links to it. A risk that must be dealt with before going public also goes on the launch gate.
 
+## Review checklist
+
+Asmeant's default list of what to look for in code, in two halves, security and quality: `templates/review-checklist.md`. Pass 2 of a review uses it when a project has no `reviewRules` of its own.
+
+## Review rules
+
+A project's own review and coding rules, as files or folders listed under `reviewRules` in `asmeant.json`. They take the place of the review checklist. The setting is optional.
+
 ## Scenario check
 
 One row of the behaviour sheet turned into a check in a task card: the scenario, the command that runs it, and the expected result, which names the tests that must pass. A run that matches no test is a failure. In a bookshop, one might check that a book with no stock shows "Out of stock".
@@ -113,6 +125,10 @@ The table of slices in the project brief, in build order. Each row has what the 
 ## Task card
 
 One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch.
+
+## Two-pass review
+
+How a fresh reviewer checks the work of each task card. Pass 1 checks it against the task card. Pass 2 checks the code and its security, against the project's review rules or the review checklist. The report has a heading for each pass.
 
 ## Verify command
 

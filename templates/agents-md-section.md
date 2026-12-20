@@ -18,14 +18,15 @@ setup → frame → ★ FRAME: owner approves the project brief
 - Only the owner passes a checkpoint (★). Agents never mark one passed for them.
 - **shape** drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
 - **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
-- **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves.
-- **prove** runs every scenario and posts the acceptance pack on the slice issue.
+- **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves. The review has two passes: against the task card, then code and security, against `reviewRules` in `asmeant.json` or Asmeant's default checklist.
+- **prove** runs every scenario, has a fresh reviewer check the security of the whole slice, and posts the acceptance pack on the slice issue.
 - **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
 
 ### Rules
 
 - Always-true rules are numbered R1, R2… in the project brief, a slice's decisions D1, D2… in its slice doc, and decision records 001, 002…. If the brief has an "ID scheme" line, use that numbering instead. Tests that check a rule name it by number. A slice that needs a new rule adds it to the brief with the next number.
 - A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
+- A review finding is "blocking" (a security hole, a wrong result or a broken rule) or a "note". Blocking findings are fixed before the work merges. Notes are fixed, or listed in the slice's remaining risks. Nothing is dropped silently.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.

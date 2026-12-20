@@ -12,10 +12,11 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 4. [Checkpoints](#checkpoints)
 5. [Task cards](#task-cards)
 6. [Core protections](#core-protections)
-7. [Docs by lifetime](#docs-by-lifetime)
-8. [Launch gate](#launch-gate)
-9. [Stop and hand back](#stop-and-hand-back)
-10. [What to add later, and when](#what-to-add-later-and-when)
+7. [Reviews](#reviews)
+8. [Docs by lifetime](#docs-by-lifetime)
+9. [Launch gate](#launch-gate)
+10. [Stop and hand back](#stop-and-hand-back)
+11. [What to add later, and when](#what-to-add-later-and-when)
 
 ## Principles
 
@@ -35,7 +36,7 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 | **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
 | **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
 | **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
-| **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract against its behaviour sheet. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task-card pull request against its task card, and checks that a Core task card carries every protection that applies. |
+| **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract, its Security part included, against its behaviour sheet. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task card's work in two passes: against the task card, then for code quality and security. Before Accept, reviews the security of the whole slice. See [reviews](#reviews). |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
 
 The owner's time goes to the three checkpoints and to the decisions only they can make. Everything else is agent work.
@@ -73,7 +74,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
 - It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
-- Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do.
+- Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do. Its [Security part](#the-contracts-security-part) says who may call each operation and how someone could abuse it.
 - It has a fresh reviewer check the contract against the behaviour sheet before the owner sees either.
 
 **plan** turns the approved behaviour sheet and contract into work.
@@ -81,9 +82,9 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
 - It opens the **slice issue** on GitHub.
 
-**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result against the task card, opens the pull request into the slice branch, runs the verify command on the task-card branch, merges it, and ticks the task card on the slice issue. It runs the verify command itself before every merge, whether or not the project has CI.
+**build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result in [two passes](#two-passes-for-each-task-card), opens the pull request into the slice branch, runs the verify command on the task-card branch, merges it, and ticks the task card on the slice issue. It runs the verify command itself before every merge, whether or not the project has CI.
 
-**prove** runs every scenario, prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
+**prove** runs every scenario, has a fresh reviewer check the [security of the whole slice](#the-whole-slice), prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
 
 **close** runs after the owner accepts.
 - It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
@@ -129,9 +130,10 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 - the base branch and the command that verifies the build;
 - the path patterns that count as Core;
 - where the project brief, decision records, slice docs, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
-- which paths agents may not edit, and which commands need the owner's say-so.
+- which paths agents may not edit, and which commands need the owner's say-so;
+- the project's own review and coding rules, under `reviewRules`, if it has any. See [reviews](#reviews).
 
-The verify command and the Core paths are required. On a new project, `setup` writes each as the words `set later by asmeant-frame`, and `frame` replaces them with real values. The schema accepts those words; `plan` does not, and stops until they are replaced.
+Only the verify command and the Core paths are required. On a new project, `setup` writes each as the words `set later by asmeant-frame`, and `frame` replaces them with real values. The schema accepts those words; `plan` does not, and stops until they are replaced.
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
@@ -163,8 +165,8 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
 2. The agent drafts the behaviour sheet:
    - **Expected outcomes**, in plain words. "A customer who orders the last copy gets it; the next customer sees 'out of stock'."
    - **Decisions only the owner can make**, usually three to seven, each with a recommended answer. "Can a customer reserve a book that is out of stock?"
-   - **Must never happen.** "Two customers both pay for the last copy."
-3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, and nothing in the contract allows what the sheet forbids. Any mismatch is fixed before the owner sees them.
+   - **Must never happen.** "Two customers both pay for the last copy." Each way someone could abuse the slice is a row here too: "A customer opens someone else's order by changing the number in the address."
+3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, nothing in the contract allows what the sheet forbids, and the Security part leaves out no operation and no likely abuse. Any mismatch is fixed before the owner sees them.
 4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
 5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers and the result go in the slice doc, and `plan` copies the result to the slice issue when it opens it.
 
@@ -176,6 +178,7 @@ At the end of each slice. It takes the owner about 30 to 60 minutes.
 
 The agent posts the acceptance pack on the slice issue:
 - **Scenario report:** every scenario, with the expected outcome beside what actually happened.
+- **Security review:** what the review of the whole slice found, and what was done about each finding.
 - **Hands-on demo:** the slice running locally with realistic sample data, and steps the owner can follow. The owner goes beyond them: they change quantities, empty the stock and try to break it.
 - **Remaining risks:** a link to the slice doc's list of what is still unproven, at the commit `prove` ran on.
 
@@ -205,13 +208,56 @@ A Core task card carries every one of these **Core protections** that applies. A
 2. **Race tests** that run competing actions at once, with data chosen so that a broken rule gives a different result. For example, two orders for the last copy.
 3. **Property tests** that check the rule over many generated inputs, not a few chosen ones.
 4. **Mutation proof:** break the rule on purpose, and show that the key tests fail.
-5. **A fresh technical review** by an agent that did not write the code.
+5. **A fresh technical review** by an agent that did not write the code. Every task card gets one, as pass 2 of its [review](#two-passes-for-each-task-card). On a Core task card, the reviewer also tries to find a way to break each rule the task card keeps, and checks that the other protections would catch it.
 
 Each slice also keeps a **remaining-risks list** in its slice doc, which the acceptance pack links to.
 
 Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. This is an item on the launch gate, so it cannot be forgotten.
 
 These protections replace line-by-line reading by the owner. A demo shows the owner what the software does. The protections show that the risky rules hold when nobody is watching.
+
+## Reviews
+
+An agent that reviews its own work repeats its own misunderstanding. So every review is done by a fresh reviewer, at four points:
+
+| When | What is reviewed |
+|---|---|
+| Before Approve | The contract, with its Security part, against the behaviour sheet |
+| After `plan` writes the task cards | Whether each task card can be followed on its own, and whether together they cover every behaviour-sheet row |
+| Before a task card's pull request merges | The work, in two passes |
+| In `prove`, before Accept | The security of the whole slice |
+
+### Two passes for each task card
+
+The reviewer's report has one heading for each pass.
+
+- **Pass 1: the task card.** Does the work do what the task card asks, and only that?
+- **Pass 2: code and security.** Is the code sound and safe? The reviewer checks it against the project's own rules, listed under `reviewRules` in `asmeant.json`. With no `reviewRules`, it uses the [default checklist](../templates/review-checklist.md). If the project's rules say nothing about security, the security half of the default checklist still applies.
+
+The passes are separate because they fail in different ways. Code can do everything its task card says and still let a stranger read every order.
+
+Each finding is one of two kinds:
+
+- **Blocking:** a security hole, a wrong result or a broken rule. It is fixed, and the work reviewed again, before the pull request merges.
+- **Note:** anything else worth changing. It is fixed, or listed in the slice doc's remaining risks.
+
+No finding is dropped silently. The report goes in the pull request, with what was done about each one.
+
+### The whole slice
+
+Some holes appear only when task cards are put together: one adds a page that lists orders, another adds a link that anyone can open. So `prove` has a fresh reviewer check the security of the whole slice, over everything that changed between the base branch and the slice branch.
+
+A blocking finding becomes a new task card, as a failed scenario does, unless the owner chooses to leave it. Anything not fixed becomes a remaining risk, or a launch gate item if it must be dealt with before going public. The findings go in the acceptance pack, so the owner sees them at Accept.
+
+### The contract's Security part
+
+Security is cheapest to settle before there is code. So the technical part of every contract has a Security part. For each operation, meaning each route, command or job someone can set off, it says:
+
+- who may call it;
+- what data it reads and writes;
+- how someone could abuse it.
+
+Each abuse case becomes a "must never happen" row on the behaviour sheet, so it gets a scenario check like any other row. In the bookshop, "anyone can open an order by guessing its number" becomes "a customer never sees another customer's order". If the owner decides at Approve to leave one open for now, it goes in the remaining risks instead, with that decision's number.
 
 ## Docs by lifetime
 
@@ -281,6 +327,7 @@ Asmeant starts small on purpose. Add something only when a measurement shows it 
 - tokens spent per accepted behaviour;
 - handwritten lines per pull request;
 - misunderstandings caught at Approve or Accept;
+- blocking findings caught by pass 2, and by the security review of the whole slice;
 - rework after Accept.
 
 **Trim when the steps are ceremony.** Two results mean the checkpoints cost more than they catch:

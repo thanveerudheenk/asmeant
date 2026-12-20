@@ -1,11 +1,11 @@
 ---
 name: asmeant-build
-description: Builds an Asmeant slice one task card at a time. Dispatches a fresh executor in its own worktree for each task card, has a fresh reviewer check the result against the task card, then opens the pull request into the slice branch, merges it and ticks the slice issue. Use after plan has written the task cards and opened the slice issue. Never merges into the base branch.
+description: Builds an Asmeant slice one task card at a time. Dispatches a fresh executor in its own worktree for each task card, has a fresh reviewer check the result against the task card and then for code quality and security, then opens the pull request into the slice branch, merges it and ticks the slice issue. Use after plan has written the task cards and opened the slice issue. Never merges into the base branch.
 ---
 
 # asmeant-build
 
-Works through a slice's task cards, in order. The method explains why: [build](../../method/asmeant.md#the-loop), [branches and merges](../../method/asmeant.md#branches-and-merges) and [stop and hand back](../../method/asmeant.md#stop-and-hand-back). Links in this file are relative to it.
+Works through a slice's task cards, in order. The method explains why: [build](../../method/asmeant.md#the-loop), [branches and merges](../../method/asmeant.md#branches-and-merges), [reviews](../../method/asmeant.md#reviews) and [stop and hand back](../../method/asmeant.md#stop-and-hand-back). Links in this file are relative to it.
 
 **Never merge into the base branch.** Only the owner does that.
 
@@ -24,9 +24,13 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 3. **Wait for the executor** to hand back: either every accept check passed and the work is committed, or a stop condition happened (see step 7).
 
-4. **Fresh review.** Give a fresh agent that did not write the code the task card and the diff from the slice branch to the task-card branch. It checks the work against the task card: only files in scope changed, every step and accept check is met, every scenario check ran the tests its expected result names, tests that check a rule name it by number, and a Core task card carries every protection that applies. If it finds problems, send them to an executor to fix, then review again.
+4. **Fresh review, in two passes.** Give a fresh agent that did not write the code the task card, the diff from the slice branch to the task-card branch, and the review rules: every file under `reviewRules` in `asmeant.json` or, if it is not there, [the default checklist](../../templates/review-checklist.md). If the project's own rules say nothing about security, add the checklist's security half. Ask for a report with one heading for each pass:
+   - **"Pass 1: the task card".** Only files in scope changed, every step and accept check is met, every scenario check ran the tests its expected result names, tests that check a rule name it by number, and a Core task card carries every protection that applies.
+   - **"Pass 2: code and security".** The code against the review rules. If your tool has review commands of its own (in Claude Code, `/code-review` and `/security-review`), run them as part of this pass, and put what they find in the report. On a Core task card, the reviewer also tries to find a way to break each rule the task card keeps.
 
-5. **Open the pull request and merge it.** Push the task-card branch and open a pull request into the slice branch. Its description says "Refs #{slice issue}", what the task card builds, and the result of each accept check. Before merging, run `verifyCommand` yourself on the task-card branch, whether or not the project has CI; it must exit 0. Merge into the slice branch when it passes and any CI checks pass.
+   Each finding is marked "blocking" (a security hole, a wrong result or a broken rule) or "note". Send every blocking finding to an executor to fix, then run both passes again. Have each note fixed too, or add it to "Remaining risks" in the slice doc, on the slice branch. Drop nothing silently.
+
+5. **Open the pull request and merge it.** Push the task-card branch and open a pull request into the slice branch. Its description says "Refs #{slice issue}", what the task card builds, the result of each accept check, and the reviewer's report under its two headings, with what was done about each finding. Before merging, run `verifyCommand` yourself on the task-card branch, whether or not the project has CI; it must exit 0. Merge into the slice branch when it passes and any CI checks pass.
 
 6. **Tick and tidy.** Tick the task card on the slice issue, with the pull request number. Remove the worktree. Go on to the next task card.
 
