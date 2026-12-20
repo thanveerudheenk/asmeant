@@ -14,7 +14,7 @@ const method = read('../method/asmeant.md');
 const SET_LATER = 'set later by asmeant-frame';
 
 // The keys under "paths", in the order the method names their defaults.
-const PATH_KEYS = ['brief', 'decisions', 'slices', 'taskCards', 'launchGate'];
+const PATH_KEYS = ['brief', 'decisions', 'slices', 'research', 'taskCards', 'launchGate'];
 
 /** Every property and items entry in a schema, at any depth, with where it sits. */
 function describedParts(node, where = '#') {

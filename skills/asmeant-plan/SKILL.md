@@ -12,18 +12,21 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 - Read `asmeant.json`, the brief at `paths.brief`, and the slice doc at `paths.slices/NN-topic.md` on the slice branch `slice/NN-topic`.
 - Number rules and decisions as the "ID scheme" line of the brief says, in the task cards and in the test names they ask for. With no such line, use the defaults, R1, R2… and D1, D2…, as the examples below do. See [ID schemes](../../method/asmeant.md#id-schemes).
 - If the slice doc's "Approved" line has no date, stop and offer `asmeant-shape`.
+- If the slice doc says "Kind: research slice", stop: it has no task cards. Offer `asmeant-prove`.
 - If `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, stop: task cards cannot be written without them. Offer `asmeant-frame`, which sets them.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Work on the slice branch, and commit everything below on it.
-- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here to rewrite or split a task card that `asmeant-build` handed back, to add task cards for a failed scenario, a review finding or a rejection at Accept, or to [amend the slice](#amending-an-approved-slice). Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
+- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here to rewrite or split a task card that `asmeant-build` handed back, to add task cards for a failed scenario, a review finding or a rejection at Accept, to write the task cards that waited for a spike, or to [amend the slice](#amending-an-approved-slice). Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
 
 ## Steps
 
 1. **Read what the task cards will need.** The slice doc, the decision records it names, `AGENTS.md`, and the code the slice will touch. Run the verify command and the test commands you will name, so the commands in each task card are checked, not guessed. On a project with no code yet, the first task card creates them: check what you can, such as the runtime's version and the built-in tools the task cards rely on.
 
 2. **Split the work** into task cards in build order, each building part of the contract. Aim for about 400 changed lines per task card, tests included; past about 600, split it. Order them so the code builds after each one merges.
+   - **Spikes come first.** For each contract line marked "(guess: a spike will settle this)", and any other question only code can answer, write a spike: a task card of kind "spike", with the question as its goal. Do not write the task cards that depend on its answer yet. `asmeant-build` sends the answer back here, and you write them then.
 
 3. **Write each task card** at `paths.taskCards/NN-topic/NN-topic.md` from [the template](../../templates/task-card.md), following its guidance:
+   - **Kind:** build, bug fix, refactor or spike. The template says what changes for each.
    - **Planned at:** the slice branch's current short commit hash and today's date, so the executor's drift check works.
    - **Branches:** `slice/NN-topic` and `task/NN-topic/NN-topic`.
    - **Core:** "yes" when any file in scope matches a pattern in `corePaths`. A Core task card names how it provides each Core protection that applies, and why it skips any other. If a task card creates code where a mistake does the most harm, such as money, stock, permissions or migrations, and no pattern matches it, ask the owner to add one to `corePaths` before you write the task cards.
@@ -32,7 +35,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
    - **Scenario checks:** each expected result names the tests the run must show passing, or how many, such as "1 test passes: `R6: B2 a count of 0 gives "Out of stock"`". Check how your test runner reports a filter that matches no test; if it reports a pass, say in the task card what the output shows instead, so the executor can tell.
    - Copy in the contract part, the rule texts and the current state. Never write "see the slice doc".
 
-4. **Cover every row.** Every expected outcome (B rows) and must-never-happen item (N rows) in the behaviour sheet becomes a scenario check in some task card. Make a list of row → task card, and fix any row without one.
+4. **Cover every row.** Every expected outcome (B rows) and must-never-happen item (N rows) in the behaviour sheet becomes a scenario check in some task card. Make a list of row → task card, and fix any row without one. A row that waits for a spike is listed as "waits for task card NN" until its own task card is written. A spike covers no row.
 
 5. **Fill in the slice doc's "Task cards" table**, and add to its "Remaining risks" every Core protection a task card skips, with the reason.
 

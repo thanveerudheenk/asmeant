@@ -72,7 +72,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It picks the slice, and stops if a slice it needs is not done yet. See [the slice map](#the-slice-map).
 - It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number. If one of the brief's open questions now has to be answered first, it asks the owner before drafting anything.
 - It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
-- It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
+- When the slice depends on something the brief does not answer, such as a technology, a provider, a law or how others solve the problem, it writes a **research note** before the behaviour sheet. When nothing needs research, it says so in one line and skips the note. See [research](#research).
+- It asks the owner for two or three cases of their own before it drafts or researches anything, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
 - Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do. Its [Security part](#the-contracts-security-part) says who may call each operation and how someone could abuse it.
 - It has a fresh reviewer check the contract against the behaviour sheet before the owner sees either.
@@ -91,6 +92,23 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
 - It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done".
+
+### Research
+
+`shape` looks things up only when the slice needs it. There are three sizes of question.
+
+**A research note** answers a question that reading can answer. It lives in `docs/research/`, named after the slice and the topic. It has the question, the options, the sources and a recommendation, and every claim is marked "(researched: source)" or "(guess)", as in the project brief. The slice doc links to it, and the owner sees it at Approve. What it decides is written in the slice's decisions, or in a decision record.
+
+**A spike** answers a question that only code can answer, such as "can the payment provider's test mode send a failed payment?" It is a task card of its own kind, with a question in place of a contract part, and no scenario checks. `plan` writes it and `build` runs it, first in the slice. Its branch is never merged: the answer is recorded as a decision in the slice doc, and the branch is deleted. No code is written before Approve, so anything in the contract that rests on a spike is marked as a guess there, and the owner sees that when they approve. If the answer changes the contract, the slice is [amended](#amending-a-slice-after-approve).
+
+**A research slice** is for a question too big to settle on the way to building something, such as "how should the shop handle tax when it starts posting books abroad?" It is a slice on the slice map like any other, but it writes no code:
+
+| Step | What changes for a research slice |
+|---|---|
+| `shape` | The slice doc has a list of questions, Q1, Q2…, in place of the behaviour sheet and the contract. The owner approves the questions at Approve. Then `shape` does the research, and writes the research note and any decision records. |
+| `plan` and `build` | Skipped. |
+| `prove` | Opens the slice issue, since `plan` did not. Its acceptance pack sets each question beside its answer, in place of the scenario report, the security review and the demo. |
+| `close` | Works as usual, with no task cards to delete. |
 
 ### The slice map
 
@@ -119,7 +137,7 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 ### Branches and merges
 
 - Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
-- Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves.
+- Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves. A [spike](#research)'s branch is the exception: it is never merged, and is deleted once its answer is recorded.
 - `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then.
 - Only the owner merges into the base branch: a slice branch only after Accept, and `asmeant/setup` only after Frame.
 - Agents may push `asmeant/setup`, slice branches and task-card branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
@@ -129,7 +147,7 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 `asmeant.json` holds what differs between projects:
 - the base branch and the command that verifies the build;
 - the path patterns that count as Core;
-- where the project brief, decision records, slice docs, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
+- where the project brief, decision records, slice docs, research notes, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
 - which paths agents may not edit, and which commands need the owner's say-so;
 - the project's own review and coding rules, under `reviewRules`, if it has any. See [reviews](#reviews).
 
@@ -170,6 +188,8 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
 4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
 5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers and the result go in the slice doc, and `plan` copies the result to the slice issue when it opens it.
 
+The owner also sees the slice's research note, if it has one, and anything in the contract that still waits for a spike.
+
 Every row of the approved behaviour sheet becomes a scenario check in some task card, so it is tested before the slice is offered for Accept.
 
 ### Accept (checkpoint 2)
@@ -203,6 +223,7 @@ A task card is one unit of agent work.
 
 - **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the part of the contract it builds, the files to touch, the rules it must keep (by number), its accept checks, and the Core protections that apply.
 - **Small.** About 400 changed lines, tests included and generated files left out. Past about 600, split it into two task cards.
+- **One of four kinds.** Most are a *build*: they make part of the contract. A *bug fix* puts right code that breaks what a doc says. A *refactor* changes how code is laid out and not what it does. A *spike* answers one question with code that is thrown away, so most of the rules below do not apply to it: see [research](#research).
 - **Bug fixes start with a failing test.** A bug fix starts with a failing test that shows the bug; the fix doesn't edit that test.
 - **On its own branch.** The executor first checks that it is on the task card's branch, and stops if it is not.
 - **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged. Each scenario check's expected result names the tests it runs, or how many, so a run that matches no test counts as a failure, not a pass.
@@ -279,6 +300,7 @@ Every doc has a lifetime, and the rules follow from it.
 | Lifetime | What | Rule |
 |---|---|---|
 | **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited once accepted, except to mark it replaced: a new record replaces it and names the one it replaces. Each slice doc carries a "Last verified" line, which reads "not yet, slice open" until `close` stamps it with a date. |
+| **Dated record** | Research notes | True on the date they carry, and never updated after the checkpoint they were written for. What they decided lives in slice decisions and decision records, which are kept current. If a question comes up again, a new note answers it and names the old one. |
 | **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
 | **In flight** | Task cards | Exist only while their slice is open. |
 | **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |

@@ -26,6 +26,16 @@
 > | B3 | Payment fails | No order, stock unchanged | 1: `B3, R3: a failed payment makes no order` | No order, stock unchanged | Pass |
 > | N1 | Two customers pay for the last copy at once | One succeeds, stock 0 | 2, both named "N1, R1:" | One succeeds, stock 0 | Pass |
 
+## Answers
+
+> Research slice only: this takes the place of the amendments, the scenario report, the security review and the demo. Otherwise delete it. What goes here: each approved question, its answer in a sentence or two, how sure it is, and a link to the research note at the commit `prove` ran on.
+>
+> Example:
+>
+> | Question | Answer | How sure | Detail |
+> |---|---|---|---|
+> | Q1 What tax is due on a book posted abroad? | None in the first country on the owner's list, which does not tax printed books | Researched; an accountant has not confirmed it | {link to the research note} |
+
 ## Security review
 
 > What goes here: what the fresh review of the whole slice found, one row per finding, and what was done about it. If it found nothing, say so and say what was checked.

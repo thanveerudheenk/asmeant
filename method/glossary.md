@@ -94,6 +94,14 @@ Files agents may not edit without the owner's say-so, such as `asmeant.json` or 
 
 The list, in each slice doc, of what is still unproven about the slice, in plain words, including every Core protection a task card skipped and why. The acceptance pack links to it. A risk that must be dealt with before going public also goes on the launch gate.
 
+## Research note
+
+A dated record of what was looked up for a slice: the question, the options, the sources and a recommendation, with every claim marked "(researched: source)" or "(guess)". It lives in `docs/research/`, and is never updated after the checkpoint it was written for. What it decided is kept current in the slice doc and the decision records.
+
+## Research slice
+
+A slice that answers questions and writes no code. The owner approves a list of questions, Q1, Q2…, at Approve and reads the answers at Accept. It has no behaviour sheet, contract or task cards, and skips `plan` and `build`.
+
 ## Review checklist
 
 Asmeant's default list of what to look for in code, in two halves, security and quality: `templates/review-checklist.md`. Pass 2 of a review uses it when a project has no `reviewRules` of its own.
@@ -126,9 +134,13 @@ The one GitHub issue for each slice. It holds a checklist of the slice's task ca
 
 The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
 
+## Spike
+
+A task card for a question that only code can answer. Its branch is never merged: the answer is recorded as a decision in the slice doc, and the branch is deleted. In a bookshop, one might find out whether the payment provider's test mode can send a failed payment.
+
 ## Task card
 
-One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch.
+One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch. It is one of four kinds: build, bug fix, refactor or spike. A spike is never merged.
 
 ## Two-pass review
 

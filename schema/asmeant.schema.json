@@ -54,6 +54,7 @@
         "brief": "docs/project.md",
         "decisions": "docs/decisions",
         "slices": "docs/slices",
+        "research": "docs/research",
         "taskCards": "tasks",
         "launchGate": "docs/launch-gate.md"
       },
@@ -75,6 +76,12 @@
           "type": "string",
           "minLength": 1,
           "default": "docs/slices"
+        },
+        "research": {
+          "description": "The folder of research notes, each named NN-topic.md after the slice it was written for. The first note creates it.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs/research"
         },
         "taskCards": {
           "description": "The folder that holds one subfolder per open slice, named like its slice doc, with the slice's task cards inside, each named NN-topic.md. A slice's subfolder is deleted at close.",

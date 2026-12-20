@@ -16,10 +16,11 @@ setup → frame → ★ FRAME: owner approves the project brief
 
 - Each step is a skill named `asmeant-` and then the step, such as `asmeant-shape`. Run a step by that name.
 - Only the owner passes a checkpoint (★). Agents never mark one passed for them.
-- **shape** drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
+- **shape** writes a research note first if the slice needs one, then drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
 - **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
 - **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves. The review has two passes: against the task card, then code and security, against `reviewRules` in `asmeant.json` or Asmeant's default checklist.
 - **prove** runs every scenario, has a fresh reviewer check the security of the whole slice, and posts the acceptance pack on the slice issue.
+- A **research slice** answers questions and writes no code. The owner approves the questions at Approve, and it goes from **shape** straight to **prove**.
 - **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
 
 ### Rules
@@ -59,11 +60,12 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Project brief | `docs/project.md` | Durable; `shape` adds rules, `close` keeps it current |
 | Decision records | `docs/decisions/NNN-{topic}.md` | Durable; replaced, never edited |
 | Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
+| Research notes | `docs/research/NN-{topic}.md` | Dated; never updated after the checkpoint they were written for |
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
 | Launch gate | `docs/launch-gate.md` | Durable, until launch |
 | Setup branch | `asmeant/setup`, made from `{base branch}` | Merged by the owner after Frame |
 | Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
-| Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch |
+| Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch; a spike's branch is deleted, never merged |
 | Slice issue | GitHub Issues, one per slice: task-card checklist, checkpoint results, links | Closed by the slice pull request |
 | Config | `asmeant.json` | Durable |
 <!-- asmeant:end -->

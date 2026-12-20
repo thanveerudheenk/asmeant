@@ -1,6 +1,6 @@
 ---
 name: asmeant-shape
-description: Starts the next slice of an Asmeant project. Collects the owner's own cases, checks earlier slice docs that overlap, drafts the behaviour sheet and contract, has a fresh reviewer check one against the other, and takes them to the owner at the Approve checkpoint. Use when the owner wants to start a slice and the project brief is approved. Does not write task cards; plan does that after Approve.
+description: Starts the next slice of an Asmeant project. Collects the owner's own cases, researches what the brief does not answer, checks earlier slice docs that overlap, drafts the behaviour sheet and contract, has a fresh reviewer check one against the other, and takes them to the owner at the Approve checkpoint. Use when the owner wants to start a slice and the project brief is approved. Does not write task cards; plan does that after Approve.
 ---
 
 # asmeant-shape
@@ -24,11 +24,17 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 1. **Ask for the owner's cases first.** Before you draft anything, ask the owner for two or three cases in their own words. Do not suggest any. Wait for them, and write them down as given.
 
-2. **Gather what the slice inherits.** Read the brief's rules, scope, decisions and open questions that touch this slice, and the decision records it names. If this slice now needs one of the open questions answered first, ask the owner before you draft anything. Write the answer where it belongs in the brief, and take the question off "Open questions". On an existing codebase, read the code the slice will touch. Research what the slice depends on that the brief does not answer.
+2. **Gather what the slice inherits.** Read the brief's rules, scope, decisions and open questions that touch this slice, and the decision records it names. If this slice now needs one of the open questions answered first, ask the owner before you draft anything. Write the answer where it belongs in the brief, and take the question off "Open questions". On an existing codebase, read the code the slice will touch.
 
-3. **Check for overlap.** List the screens, routes, data and rules the slice is likely to touch. Search the slice docs in `paths.slices` for each one, and read every slice doc whose "Owns" list overlaps. Note each of their decisions or contract lines the new slice would change.
+3. **Research, when the slice needs it.** Does the slice depend on something the brief does not answer: a technology, a provider, a law, or how others solve the same problem?
+   - **No:** say so in one line to the owner, and write it on the slice doc's "Research" line. Skip the note.
+   - **Yes:** write a research note at `paths.research/NN-topic.md` from [the template](../../templates/research-note.md), with the question, the options, the sources and a recommendation. Mark every claim "(researched: {source})" or "(guess)". One note covers one topic; a slice may have more than one. Link each on the "Research" line. Read earlier notes on the same topic first, and do not change them: they are dated records.
+   - **Only code can answer it:** do not write code now. Mark the contract line that depends on it "(guess: a spike will settle this)", with the question, and tell the owner at Approve. `asmeant-plan` writes the spike.
+   - **The question is too big** to settle on the way to building this slice: recommend a [research slice](#a-research-slice) first.
 
-4. **Write the slice doc** at `paths.slices/NN-topic.md` from [the template](../../templates/slice.md):
+4. **Check for overlap.** List the screens, routes, data and rules the slice is likely to touch. Search the slice docs in `paths.slices` for each one, and read every slice doc whose "Owns" list overlaps. Note each of their decisions or contract lines the new slice would change.
+
+5. **Write the slice doc** at `paths.slices/NN-topic.md` from [the template](../../templates/slice.md):
    - **Last verified:** "not yet, slice open". `close` stamps the date.
    - **Owns:** the screens, routes, data and rules this slice will make or define.
    - **Behaviour sheet:** expected outcomes B1, B2…, each with its rule, and every owner's case in at least one row; decisions for the owner D1, D2…, usually three to seven, each with a recommended answer; must never happen N1, N2…, each with the rule it protects, or the operation it guards from abuse.
@@ -37,17 +43,30 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
    - A new always-true rule goes in the brief with the next rule number.
    - Mark the slice "In progress" on the brief's slice map.
 
-5. **Fresh review.** Give the slice doc and the brief to a fresh agent that did not draft them. It checks that every expected outcome has a way to happen in the contract, and that nothing in the contract allows a must-never-happen row or breaks a rule. It also checks the Security part: every operation is there, nobody may call one who should not, every abuse case has its row or its decision, and no likely abuse is missing. Fix what it finds, and review again until it passes. Write the date and result on the "Fresh review" line. If you cannot start a fresh agent, ask the owner to open a new session for the review; never review your own draft.
+6. **Fresh review.** Give the slice doc and the brief to a fresh agent that did not draft them. It checks that every expected outcome has a way to happen in the contract, and that nothing in the contract allows a must-never-happen row or breaks a rule. It also checks the Security part: every operation is there, nobody may call one who should not, every abuse case has its row or its decision, and no likely abuse is missing. Fix what it finds, and review again until it passes. Write the date and result on the "Fresh review" line. If you cannot start a fresh agent, ask the owner to open a new session for the review; never review your own draft.
 
-6. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do". Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer, and write each answer in "Owner's answer" as it comes. Then ask them to approve the behaviour sheet and the summary, or say what to change.
+7. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do", each research note with its recommendation in a sentence or two, and each guess that waits for a spike. Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer, and write each answer in "Owner's answer" as it comes. Then ask them to approve the behaviour sheet and the summary, or say what to change.
    - On a change: update the sheet and the contract, run the fresh review again if the contract changed, then ask again.
    - On approval, and only then: fill in the "Approved" line with today's date and the result, copy each answer to "Decisions" with today's date, and write a decision record for each binding one: a decision that later slices must also follow.
 
    Never mark the checkpoint passed for the owner.
 
-7. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision's number. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
+8. **Mark what changed in earlier slice docs.** For each approved change, add "Changed by slice NN, D#" to the end of the old line, naming this slice and the decision's number. Do not rewrite or delete the line. If the old decision has a decision record, write a new record that replaces it.
 
-8. **Commit and hand over.** Commit on the slice branch. Then offer `asmeant-plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
+9. **Commit and hand over.** Commit on the slice branch. Then offer `asmeant-plan`, which copies the "Approved" line to the slice issue. Do not write task cards.
+
+## A research slice
+
+A research slice answers questions and writes no code. See [research](../../method/asmeant.md#research). These steps change:
+
+- **Step 1:** ask the owner for two or three questions they want answered, and what each answer would help them decide.
+- **Step 3:** wait. The research is this slice's work, and the owner approves the questions first.
+- **Step 5:** keep the template's "Kind: research slice" line and its "Questions" section, with Q1, Q2…, each with what it decides. Leave out the behaviour sheet, the contract and the task cards. "Owns" is "nothing".
+- **Step 6:** the fresh reviewer checks that each question can be answered by research, rather than by code or by the owner alone, and that nothing the slice has to decide is missing.
+- **Step 7:** the owner approves the questions. Then do the research: write the research notes as in step 3, answering every question, and write each answer beside its question in the slice doc. Add each decision the answers lead to under "Decisions", and write a decision record, with status "proposed", for each binding one. Give the notes to a fresh agent, to check that every question is answered, that every claim is marked, and that each source says what the note says it does.
+- **Step 9:** offer `asmeant-prove`, not `asmeant-plan`.
+
+If the owner turns the slice back at Accept, come back here, change the notes or the questions, and offer `asmeant-prove` again.
 
 ## Stop and ask
 

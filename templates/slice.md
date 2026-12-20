@@ -5,10 +5,14 @@ Slice issue: {#issue number}
 Slice branch: `slice/{NN}-{topic}`
 Task cards: `tasks/{NN}-{topic}/` while the slice is open; after close, a link to that folder at its last commit
 Rules this slice relies on: {rule numbers from the project brief, for example R1, R2, R3}
+Research: {link to each research note, or "none needed" and why in a few words}
+Kind: research slice
 
 > How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes "Owns", the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Leave "Last verified" reading "not yet, slice open" until then: `close` of this slice replaces it with the date, and `close` of any later slice that marks a line here updates that date. Replace each `>` guidance block with the real content, and delete the guidance.
 >
 > Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc, except to fix the path of a file it moves.
+>
+> Delete the line "Kind: research slice" and the "Questions" section, unless this slice only answers questions and writes no code. A research slice keeps both, and leaves out the behaviour sheet, the contract, the task cards and the "Task cards" line above.
 >
 > The examples number rules R1, R2… and decisions D1, D2…, the defaults. If the project brief has an "ID scheme" line, use that numbering instead.
 
@@ -21,6 +25,20 @@ Rules this slice relies on: {rule numbers from the project brief, for example R1
 > - Routes: `POST /basket/items`, `POST /checkout`, `POST /payments/callback`
 > - Data: order, stock hold
 > - Rules: R1, R2, R3
+
+## Questions
+
+> Research slice only. What goes here: the questions the slice answers, and what each answer decides. The owner approves them at Approve. `shape` fills in the answers after that, each with a link to the research note that holds the detail.
+>
+> Example:
+>
+> | ID | Question | What it decides | Answer |
+> |---|---|---|---|
+> | Q1 | What tax is due on a book posted abroad? | Whether the shop posts abroad at all | |
+> | Q2 | Which postal services track parcels abroad, and for how much? | What the customer pays for postage | |
+
+Fresh review of the questions: {YYYY-MM-DD}, {result}
+Approved: {YYYY-MM-DD}, {approved, or what the owner changed}
 
 ## Behaviour sheet
 
@@ -85,7 +103,7 @@ Amended: {YYYY-MM-DD}, D{n}, {the change in one line}
 
 ### Technical part
 
-> What goes here: what other code will rely on: screens, routes, data shapes, events. Point to the source of detail rather than repeating it. Name it the way a search finds it, as a route, a type, a schema or the tests named after a rule, rather than as a file path, which a refactor can move.
+> What goes here: what other code will rely on: screens, routes, data shapes, events. Point to the source of detail rather than repeating it. Name it the way a search finds it, as a route, a type, a schema or the tests named after a rule, rather than as a file path, which a refactor can move. Mark a line that rests on a question only code can answer "(guess: a spike will settle this)", with the question; take the mark off once the spike has answered it.
 >
 > Example:
 > - Screens: basket, checkout, order confirmation.

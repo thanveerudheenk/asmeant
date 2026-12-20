@@ -4,10 +4,17 @@ Slice: {NN} {topic}, slice issue {#issue number}
 Slice branch: `slice/{slice NN}-{slice topic}`
 Task-card branch: `task/{slice NN}-{slice topic}/{NN}-{topic}`
 Depends on: {task card numbers, or "none"}
+Kind: {build, bug fix, refactor or spike}
 Core: {yes or no}
 Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 > How to fill this in: save as `tasks/{slice NN}-{slice topic}/{NN}-{topic}.md`. Write it for an executor that has seen nothing else: not the planning conversation, the slice doc or the other task cards. A capable agent follows clear instructions well but fills gaps badly, so put everything it needs in this file. Aim for about 400 changed lines, tests included; past about 600, split it. Replace each `>` guidance block, and delete the guidance, the examples and this note.
+>
+> **Kind** says what changes:
+> - **build** makes part of the contract. Fill in everything.
+> - **bug fix** puts right code that breaks what a slice doc, the project brief or a decision says. "Contract part it builds" quotes the line the code breaks. Step 1 adds a failing test that shows the bug, and that test is the scenario check.
+> - **refactor** changes how code is laid out, not what it does. "Contract part it builds" and "Scenario checks" read "None: refactor. Every existing test still passes, unedited."
+> - **spike** answers one question that only code can answer, and its code is thrown away. "Goal" holds the question and what depends on the answer. Leave out "Contract part it builds", "Scenario checks", "Core protections" and "Notes for maintainers". Its only accept checks are: the question is answered, what was run shows the answer, and the work is committed on this branch. Say so to the executor: "Do not push this branch. It is never merged. Report the answer, and what you ran that shows it."
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
 

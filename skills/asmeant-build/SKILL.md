@@ -12,6 +12,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 ## Before you start
 
 - Read `asmeant.json`, the slice issue's task-card checklist, and the task-card folder `paths.taskCards/NN-topic/`.
+- If the slice doc says "Kind: research slice", stop: there is nothing to build. Offer `asmeant-prove`.
 - If there is no slice issue or no task cards, stop and offer `asmeant-plan`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Pick the first unticked task card on the checklist. Every task card it depends on must already be merged into the slice branch.
@@ -38,7 +39,18 @@ Works through a slice's task cards, in order. The method explains why: [build](.
    - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.
    - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, then go on.
 
-When every task card is ticked, offer `asmeant-prove`.
+### A spike
+
+A task card of kind "spike" answers a question with code that is thrown away. Do steps 1 to 3 as usual, then, in place of steps 4 to 6:
+
+1. Check that the executor's answer fits the question, and that what it ran shows it. If not, send it back.
+2. Record the answer as a decision in the slice doc, on the slice branch, with the next number: the answer, what showed it, and "spike, task card NN".
+3. Do not push the branch, open a pull request or merge. Remove the worktree and delete the branch. If some of its code is worth having, a later task card writes it again, with tests and a review.
+4. Tick the task card on the slice issue: "answered, D#, not merged".
+5. If the answer changes the approved behaviour sheet or contract, ask the owner, as under "Stop and ask". If it fits, take "(guess: a spike will settle this)" off the contract line.
+6. Offer `asmeant-plan`, to write the task cards that waited for the answer.
+
+When every task card is ticked, and none is still waiting to be written, offer `asmeant-prove`.
 
 ## Stop and ask
 

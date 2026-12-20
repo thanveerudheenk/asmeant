@@ -18,13 +18,13 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
 ## Steps
 
-1. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit, where git history keeps it.
+1. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit, where git history keeps it. A research slice has no folder and no such line: skip this step.
 
 2. **Update "Last verified"** to today on every slice doc the slice touched: its own, where it still reads "not yet, slice open", and each earlier one with a line marked "Changed by slice NN".
 
 3. **Add to the launch gate.** For each "before launch" item in the slice doc, add an unticked line to the launch gate at `paths.launchGate`, ending "Set by: slice NN, {remaining risks, or the decision's number}".
 
-4. **Update the brief.** Mark the slice "Done" on the slice map. Check that any rule or decision the slice added is in the brief, and set its "Last verified" to today.
+4. **Update the brief.** Mark the slice "Done" on the slice map. Check that any rule or binding decision the slice added is in the brief, take any open question the slice answered off "Open questions", and set its "Last verified" to today.
 
 5. **Commit, push and open the slice pull request** from the slice branch into the base branch. Its description says "Closes #{slice issue}", what changed for users, and links to the acceptance pack and the slice doc. Ask the owner to merge it.
 

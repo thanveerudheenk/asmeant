@@ -60,7 +60,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 
 - [asmeant-setup](skills/asmeant-setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
 - [asmeant-frame](skills/asmeant-frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
-- [asmeant-shape](skills/asmeant-shape/SKILL.md): starts a slice: the owner's cases, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
+- [asmeant-shape](skills/asmeant-shape/SKILL.md): starts a slice: the owner's cases, research if the slice needs it, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
 - [asmeant-plan](skills/asmeant-plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
 - [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review in two passes (the task card, then code and security), then one pull request into the slice branch.
 - [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, has the security of the whole slice reviewed, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
@@ -71,6 +71,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [Project brief](templates/project.md): the whole project on one page: problem, users, scope, always-true rules, constraints, decisions, open questions, slice map and launch gate seed.
 - [Decision record](templates/decision-record.md): one binding decision, with its context and consequences; once accepted, replaced rather than edited.
 - [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks.
+- [Research note](templates/research-note.md): a dated record of what was looked up for a slice: the question, options, sources and a recommendation.
 - [Task card](templates/task-card.md): one unit of agent work, written for an executor that has seen nothing else.
 - [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: decisions, checkpoints, task-card checklist and risks.
 - [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, security review, hands-on demo and remaining risks.
