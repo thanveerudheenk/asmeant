@@ -58,6 +58,15 @@
 >
 > Try to break it: change quantities halfway through checkout, pay with the failing test card, leave a basket for 20 minutes and come back.
 
+## Change it yourself
+
+> Only with Learning on; otherwise delete this section. What goes here: one or two exercises, each a small change the owner can make and test to see how the code works. Give the exact steps. The owner works on a branch of its own, `try/{NN}-{topic}`, which is never merged and is deleted at close.
+>
+> Example:
+> 1. Run `git switch -c try/02-checkout slice/02-checkout`.
+> 2. Find `HOLD_MINUTES` and change 15 to 1. Start the shop, begin to pay for the last copy, wait two minutes, and look at the book in a second window. What does it say now, and why?
+> 3. Run `npm run verify`. Which tests notice the change, and which rule do they name?
+
 ## Remaining risks
 
 > What goes here: a link to the "Remaining risks" section of the slice doc, at the commit `prove` ran on, so the owner reads the list as it stood when the slice was proven. Do not copy the list here: the slice doc keeps the only copy.
@@ -66,4 +75,4 @@
 
 ## Your decision
 
-Accept, or reject with your reasons. A rejection becomes new task cards, then a new acceptance pack.
+Accept, or reject with your reasons. A rejection becomes new task cards, then a new acceptance pack. Before you decide, you can ask "why?" about any technical choice, and get an answer in plain words, with the trade-off.

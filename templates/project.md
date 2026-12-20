@@ -2,9 +2,12 @@
 
 Approved at Frame: not yet
 Last verified: not yet
+Learning: {on or off}
 ID scheme: {how this project already numbers its rules and decisions, for example "rules are INV-1, INV-2…; decision records are ADR-NNN"}
 
 > How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule, marks its slice "In progress" on the slice map and updates the map when a slice is split or added, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+>
+> "Learning" is on when the owner wants to understand how each slice is built, as well as what it does. `frame` asks, and recommends on. It adds an Options section and a How it works section to each slice doc, and exercises to the acceptance pack. With no such line, it is off.
 >
 > "ID scheme" is for an existing project that already numbers its always-true rules or its decisions. It keeps that numbering here and everywhere else, and this line is the one place that says so. On any other project, delete the line: rules are then R1, R2…, a slice's decisions D1, D2… and decision records 001, 002….
 

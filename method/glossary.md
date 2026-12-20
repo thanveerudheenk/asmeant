@@ -46,6 +46,10 @@ A short file in `docs/decisions/`, numbered 001, 002… unless the project has i
 
 A fresh agent that does the work of one task card, or one fix, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
 
+## Exercise
+
+With Learning on, a small change the owner makes and tests for themselves, to see how the code works. The acceptance pack has one or two. Nothing from them is merged, or kept after the slice closes.
+
 ## Finding
 
 One problem a reviewer reports. A **blocking** finding is a security hole, a wrong result or a broken rule, and is fixed before the work merges. A **note** is anything else worth changing, and is fixed or listed in the remaining risks. No finding is dropped silently.
@@ -70,6 +74,10 @@ Commands agents may run only with the owner's say-so, such as pushing to the bas
 
 To stop and pass the work back, instead of guessing. An executor hands back to the lead agent; the lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer.
 
+## How it works
+
+With Learning on, the section of a slice doc that explains what was built: how a request flows through it, its key parts, what was hard, the trade-offs, what breaks first, and what to look at again. `asmeant-prove` writes it.
+
 ## ID scheme
 
 How a project numbers its always-true rules and its decisions, so that tests and docs can cite them. The defaults, for a new project, are R1, R2… for rules, D1, D2… for a slice's decisions and 001, 002… for decision records. An existing project keeps the numbering it already has, such as INV-1, INV-2… for rules and ADR-NNN for decision records. The "ID scheme" line of the project brief is the one place that says so; with no such line, the defaults apply.
@@ -82,13 +90,21 @@ The checklist of everything that must be done before the project goes public. Th
 
 The agent session the owner talks to. It runs the skills, writes the docs and task cards, starts executors and fresh reviewers, merges task-card pull requests into the slice branch, and keeps the slice issue current.
 
+## Learning
+
+An optional path for an owner who wants to understand what was built. When it is on, each slice doc has an Options section before Approve and a How it works section at prove, and the acceptance pack has one or two exercises. The "Learning" line of the project brief turns it on or off, and the owner can choose differently for one slice. With no such line, it is off.
+
 ## Needs
 
 The column of the slice map that lists the slices a slice depends on, by number. A slice starts only when every slice it needs is done, unless the owner chooses another way. In a bookshop, the refunds slice needs the checkout slice.
 
+## Options
+
+With Learning on, the section of a slice doc that sets out two or three real ways to build the slice, with a recommendation. The owner chooses one at Approve. In a bookshop, one slice might choose between searching in the app and searching in the database.
+
 ## Project brief
 
-The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `asmeant-frame` skill writes it once, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. It also says whether Learning is on. The `asmeant-frame` skill writes it once, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
 
 ## Protected paths
 

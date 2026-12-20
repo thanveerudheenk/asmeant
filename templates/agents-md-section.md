@@ -18,6 +18,8 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 
 - Each step is a skill named `asmeant-` and then the step, such as `asmeant-shape`. Run a step by that name.
 - Only the owner passes a checkpoint (★). Agents never mark one passed for them.
+- At any checkpoint, the owner may ask "why?" about any technical choice. Answer in plain words, with the trade-off: what was gained, what was given up, and what else was possible.
+- If the project brief says "Learning: on", each slice doc also has an Options section, which the owner chooses from at Approve, and a How it works section, written at prove. With no such line, Learning is off.
 - **shape** writes a research note first if the slice needs one, then drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
 - **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
 - **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves. The review has two passes: against the task card, then code and security, against `reviewRules` in `asmeant.json` or Asmeant's default checklist.

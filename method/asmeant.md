@@ -10,18 +10,19 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 2. [Roles](#roles)
 3. [The loop](#the-loop)
 4. [Checkpoints](#checkpoints)
-5. [Task cards](#task-cards)
-6. [Work outside the slice](#work-outside-the-slice)
-7. [Core protections](#core-protections)
-8. [Reviews](#reviews)
-9. [Docs by lifetime](#docs-by-lifetime)
-10. [Launch gate](#launch-gate)
-11. [Stop and hand back](#stop-and-hand-back)
-12. [What to add later, and when](#what-to-add-later-and-when)
+5. [Learning](#learning)
+6. [Task cards](#task-cards)
+7. [Work outside the slice](#work-outside-the-slice)
+8. [Core protections](#core-protections)
+9. [Reviews](#reviews)
+10. [Docs by lifetime](#docs-by-lifetime)
+11. [Launch gate](#launch-gate)
+12. [Stop and hand back](#stop-and-hand-back)
+13. [What to add later, and when](#what-to-add-later-and-when)
 
 ## Principles
 
-1. **The owner decides behaviour; agents decide code.** The owner never has to read code to know whether the software does what they meant.
+1. **The owner decides behaviour; agents decide code.** The owner never has to read code to know whether the software does what they meant. They can ask why about any technical choice, and with [Learning](#learning) on they also pick between the ways to build each slice, explained in plain words.
 2. **Agree on "correct" before the code exists.** When one agent writes the plan, another writes the code and a third reviews it, a single misunderstanding can pass all three. Writing down the expected behaviour first, and having the owner approve it, is the cheapest place to catch that.
 3. **The owner tries it, hands-on.** A scripted walk-through only shows what the agent chose to show. The owner changes the inputs and tries to break it.
 4. **Ask for decisions, not a quota.** Agents bring the few questions that need business judgment. They do not hand the owner a long list of examples to read.
@@ -68,6 +69,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It numbers the rules that must always be true, R1, R2… across the whole project, so that tests can cite them: "R2: a book's stock count is never below zero."
 - On an existing codebase that already numbers its rules or decisions, it keeps that numbering and records it in the brief. See [ID schemes](#id-schemes).
 - It turns each binding decision into a decision record.
+- It asks whether to turn on [Learning](#learning), and recommends it.
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early, and fills in which slices each one needs. See [the slice map](#the-slice-map).
 
@@ -79,6 +81,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It asks the owner for two or three cases of their own before it drafts or researches anything, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
 - Alongside the behaviour sheet, it drafts the slice's **contract**: the screens, routes and data shapes other code will rely on, with a plain summary of what users can do. Its [Security part](#the-contracts-security-part) says who may call each operation and how someone could abuse it.
+- With [Learning](#learning) on, it adds the real options for building the slice, for the owner to choose between at Approve.
 - It has a fresh reviewer check the contract against the behaviour sheet before the owner sees either.
 
 **plan** turns the approved behaviour sheet and contract into work.
@@ -88,7 +91,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 
 **build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result in [two passes](#two-passes-for-each-task-card), opens the pull request into the slice branch, runs the verify command on the task-card branch, merges it, and ticks the task card on the slice issue. It runs the verify command itself before every merge, whether or not the project has CI.
 
-**prove** runs every scenario, has a fresh reviewer check the [security of the whole slice](#the-whole-slice), prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue.
+**prove** runs every scenario, has a fresh reviewer check the [security of the whole slice](#the-whole-slice), prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue. With [Learning](#learning) on, it also writes how the slice works in the slice doc, and adds an exercise or two to the pack.
 
 **close** runs after the owner accepts.
 - It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
@@ -177,13 +180,15 @@ The brief is the one place that says which scheme a project uses; `asmeant.json`
 
 There are three. Everything between them is agent work.
 
+At any checkpoint, the owner may ask "why?" about any technical choice. The agent answers in plain words, with the trade-off: what was gained, what was given up, and what else was possible. This holds whether [Learning](#learning) is on or off.
+
 ### Frame (checkpoint 0)
 
 Once per project. The owner reads the project brief and approves it, or says what to change. No slice starts before this.
 
 ### Approve (checkpoint 1)
 
-At the start of each slice, before any code. It takes the owner about 15 to 30 minutes.
+At the start of each slice, before any code. It takes the owner about 15 to 30 minutes, and longer with [Learning](#learning) on.
 
 1. Before reading the agent's draft, the owner writes two or three cases of their own. Writing first keeps the draft from steering them.
 2. The agent drafts the behaviour sheet:
@@ -192,7 +197,7 @@ At the start of each slice, before any code. It takes the owner about 15 to 30 m
    - **Must never happen.** "Two customers both pay for the last copy." Each way someone could abuse the slice is a row here too: "A customer opens someone else's order by changing the number in the address."
 3. The agent drafts the contract alongside the behaviour sheet, and a fresh reviewer checks one against the other: every expected outcome has a way to happen, nothing in the contract allows what the sheet forbids, and the Security part leaves out no operation and no likely abuse. Any mismatch is fixed before the owner sees them.
 4. The owner sees the contract as a plain summary of what users can do: "A customer can add books to a basket, change quantities and pay. Staff can mark an order as sent and issue a refund."
-5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. The owner's answers and the result go in the slice doc, and `plan` copies the result to the slice issue when it opens it.
+5. The owner approves the behaviour sheet and the contract's summary, or changes them. They approve behaviour, not technical detail. With Learning on, they also choose one of the slice's options. The owner's answers and the result go in the slice doc, and `plan` copies the result to the slice issue when it opens it.
 
 The owner also sees the slice's research note, if it has one, and anything in the contract that still waits for a spike.
 
@@ -200,7 +205,7 @@ Every row of the approved behaviour sheet becomes a scenario check in some task 
 
 ### Accept (checkpoint 2)
 
-At the end of each slice. It takes the owner about 30 to 60 minutes.
+At the end of each slice. It takes the owner about 30 to 60 minutes, and longer with Learning on.
 
 The agent posts the acceptance pack on the slice issue:
 - **Scenario report:** every scenario, with the expected outcome beside what actually happened.
@@ -222,6 +227,20 @@ What the owner approved is not changed quietly. When `plan`, `build` or `prove` 
 6. `plan` rewrites or adds task cards.
 
 The acceptance pack lists every amendment, so at Accept the owner judges the slice against the amended sheet, not the first one.
+
+## Learning
+
+Trying a slice shows the owner what it does. It does not show why it was built that way, or what was given up. Learning is an optional path for an owner who wants to understand what was built, not accept it blind.
+
+The project brief says "Learning: on" or "Learning: off". `frame` asks, and recommends on. A brief with no such line counts as off. At Approve, the owner can turn it on or off for that one slice, and the slice doc records it. A [research slice](#research) has nothing built to explain, so it skips this path.
+
+With Learning on, the owner gets three things:
+
+- **Options, before Approve.** The slice doc gives two or three real ways to build the slice, each one able to meet the whole behaviour sheet. For each: how it works in plain words, what it costs, how complex it is, how fast it is, what could go wrong, and what it locks the project into. It ends with a recommendation. The owner chooses at Approve, and the choice becomes one of the slice's decisions, or a decision record if later slices must follow it.
+- **How it works, at `prove`.** The slice doc explains how a request or action flows through the system; the key parts, named by route, type and the tests named after a rule; what was hard, and how it was solved; which trade-offs were really made, and where the build departed from the chosen option; what breaks first under load or growth; and what to look at again later. The doc's "Last verified" date covers this section too.
+- **Exercises, in the acceptance pack.** One or two small changes the owner can make and test, to see how the code works. In the bookshop: "Make 'Only N left' start at three copies, run the tests, and see which one notices." They are done on a branch of their own, and nothing from them is kept after `close`.
+
+With Learning off, none of these is written, and nothing else about the loop changes.
 
 ## Task cards
 
@@ -350,7 +369,7 @@ A slice doc stays true after its slice closes, because later slices mark what th
 
 - Near its top, each slice doc lists what the slice **owns**: the screens, routes, data and rules (by number) it made or defines. A search for a route or a rule number finds the doc that owns it.
 - `shape` reads every slice doc whose "Owns" list overlaps the new slice's contract or rules.
-- When the new slice changes one of their decisions or contract lines, the new slice's pull request marks the old line "Changed by slice NN, D#", naming the new slice and the decision that changed it. It does not rewrite the old line. A decision that has a decision record also gets a new record that replaces it.
+- When the new slice changes one of their decisions or contract lines, or a line of "How it works", the new slice's pull request marks the old line "Changed by slice NN, D#", naming the new slice and the decision that changed it. It does not rewrite the old line. A decision that has a decision record also gets a new record that replaces it.
 - `close` updates "Last verified" on every slice doc the slice touched.
 - A refactor that keeps behaviour the same does not edit slice docs: they describe behaviour and the contract, not how the code is laid out. The one exception is a file path a slice doc names. A refactor that moves that file fixes the path, and changes nothing else in the doc. To keep this rare, slice docs name routes, types and tests named after their rule, rather than file paths.
 
@@ -406,7 +425,7 @@ Asmeant starts small on purpose. Add something only when a measurement shows it 
 - rework after Accept.
 
 **Trim when the steps are ceremony.** Two results mean the checkpoints cost more than they catch:
-- they take the owner more than about an hour and a half per slice;
+- they take the owner more than about an hour and a half per slice, leaving out the time spent on [Learning](#learning);
 - the owner never changes a behaviour sheet, and the demos never find a problem.
 
 **Add when the numbers ask for it:**

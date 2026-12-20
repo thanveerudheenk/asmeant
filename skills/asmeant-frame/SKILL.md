@@ -33,6 +33,8 @@ Writes the project brief and takes it to the owner at Frame. The method explains
    - order the [slice map](../../method/asmeant.md#the-slice-map) so that something the owner can use and demo comes early. Fill in "Needs" for every slice, with the numbers of the slices it depends on or "none", and check that no slice comes before one it needs. Every slice is "Planned", unless the owner defers or drops one: then give the date and their reason in one line;
    - put anything still unanswered under "Open questions", with who answers it and which slice needs it first.
 
+   Then ask one more question: should Learning be on? Recommend "on", with the reason: the owner sees the real options before each slice is built, and reads how it works afterwards, so they do not accept it blind. Say what it costs: more to read at Approve and Accept. Write the answer on the brief's "Learning" line. See [Learning](../../method/asmeant.md#learning).
+
 5. **Write a decision record** for each binding decision, from [the template](../../templates/decision-record.md), numbered 001, 002… in `paths.decisions`, or in the brief's ID scheme if it has one, with status "proposed". List each one under the brief's "Decisions". A decision that already has a record keeps it: list that record, and do not write a second one. If the project keeps its records in a folder other than `paths.decisions`, ask the owner whether to point `paths.decisions` there, so the numbers stay in one series.
 
 6. **Set what setup left for later.** If `verifyCommand` or `corePaths` in `asmeant.json` reads `set later by asmeant-frame`, set it now, once the tools to build with are decided and the rules are written. Ask one question for each, with a recommended answer and a reason:
@@ -43,11 +45,11 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
 7. **Add the launch gate items.** Copy each item of the brief's launch gate seed to the launch gate at `paths.launchGate`, as an unticked line ending "Set by: project brief, launch gate seed." If the launch gate does not exist, create it first, as `setup` does.
 
-8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the ID scheme if the project has its own, the slice map, the decisions, the verify command and Core paths, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
+8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the ID scheme if the project has its own, the slice map, the decisions, the verify command and Core paths, whether Learning is on, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
    - On a change: make it, then ask again.
    - On approval, and only then: drop the marks on the answers the owner confirmed, and move any they would not confirm to "Open questions". Set "Approved at Frame" and "Last verified" to today, and set each decision record you wrote to "accepted {today}".
 
-   Never mark the checkpoint passed for the owner.
+   If the owner asks "why?" about any technical choice, answer in plain words, with the trade-off. Never mark the checkpoint passed for the owner.
 
 9. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; if the repo is not on GitHub yet, ask the owner to merge it locally. Never merge it yourself. Once it is merged, offer `asmeant-shape` for the first slice on the slice map.
 

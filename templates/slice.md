@@ -7,12 +7,15 @@ Task cards: `tasks/{NN}-{topic}/` while the slice is open; after close, a link t
 Rules this slice relies on: {rule numbers from the project brief, for example R1, R2, R3}
 Research: {link to each research note, or "none needed" and why in a few words}
 Kind: research slice
+Learning: {on or off}
 
 > How to fill this in: save as `docs/slices/{NN}-{topic}.md`. `shape` writes "Owns", the behaviour sheet and the contract, `plan` writes the task-card list, and `close` stamps "Last verified". Leave "Last verified" reading "not yet, slice open" until then: `close` of this slice replaces it with the date, and `close` of any later slice that marks a line here updates that date. Replace each `>` guidance block with the real content, and delete the guidance.
 >
-> Once the slice is accepted, a later slice that changes one of its decisions or contract lines adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc, except to fix the path of a file it moves.
+> Once the slice is accepted, a later slice that changes one of its decisions or contract lines, or a line of "How it works", adds "Changed by slice {NN}, D{n}" to the end of that line, naming the later slice and its decision, and leaves the rest of the line as it was. A refactor that keeps behaviour the same does not edit this doc, except to fix the path of a file it moves.
 >
-> Delete the line "Kind: research slice" and the "Questions" section, unless this slice only answers questions and writes no code. A research slice keeps both, and leaves out the behaviour sheet, the contract, the task cards and the "Task cards" line above.
+> Delete the line "Kind: research slice" and the "Questions" section, unless this slice only answers questions and writes no code. A research slice keeps both, and leaves out the behaviour sheet, the contract, the task cards, and the "Task cards" and "Learning" lines above.
+>
+> "Learning" comes from the project brief, unless the owner chooses differently for this slice at Approve. If it is off, delete the "Options" and "How it works" sections; if the brief has it off too, or does not mention it, delete the line as well.
 >
 > The examples number rules R1, R2… and decisions D1, D2…, the defaults. If the project brief has an "ID scheme" line, use that numbering instead.
 
@@ -83,6 +86,23 @@ The owner approves this section at Approve.
 > - **N3** Someone who is not the payment provider tells the shop that an order is paid. (abuse of `POST /payments/callback`)
 > - **N4** One visitor holds every copy of a book without paying. (abuse of `POST /checkout`)
 
+## Options
+
+> Only with Learning on. What goes here: two or three real ways to build this slice, each able to meet the whole behaviour sheet, then a recommendation. `shape` writes it, and the owner chooses at Approve. The choice becomes one of the slice's decisions, or a decision record if later slices must follow it.
+>
+> Example:
+>
+> | | A. Hold the stock at checkout | B. Check the stock when payment arrives |
+> |---|---|---|
+> | How it works | Starting checkout sets the copies aside for 15 minutes | Anyone can start to pay; the first payment to arrive gets the book |
+> | Cost | Nothing extra to run | Card fees on every refund |
+> | Complexity | A hold that has to end on time | Simple, until a late payment has to be refunded |
+> | Speed | One more write at checkout | Nothing extra |
+> | Risks | One visitor holds many copies | A customer pays, then hears the book is gone |
+> | Locks us into | Every later way to buy must use the same hold | Refunds from the first day |
+>
+> Recommended: A. Nobody should pay for a book and then lose it.
+
 ## Contract
 
 > How to fill this in: `shape` drafts the contract alongside the behaviour sheet. A fresh reviewer checks it against the sheet before the owner sees either: every expected outcome has a way to happen, nothing here allows what the sheet forbids, and the Security part leaves out no operation and no likely abuse.
@@ -143,6 +163,19 @@ Amended: {YYYY-MM-DD}, D{n}, {the change in one line}
 > | 01 | Basket | Adding and changing basket items | none | no |
 > | 02 | Stock hold | Holding stock while a basket waits | 01 | yes |
 > | 03 | Checkout and payment | Paying, and confirming the order | 02 | yes |
+
+## How it works
+
+> Only with Learning on. `prove` writes this from the code as built, in plain words, for an owner who does not read code. Name parts by route, type and tests named after a rule, not by file path. "Last verified" at the top covers this section too. Cover each of these in a short paragraph:
+>
+> - **The flow:** what happens, step by step, when someone uses the slice.
+> - **The key parts:** each one, and what it is for.
+> - **What was hard, and how it was solved.**
+> - **Trade-offs made,** and where the build departed from the chosen option.
+> - **What breaks first** under load or growth.
+> - **What to look at again later,** and what would be the sign to do it.
+>
+> Example, for the flow: `POST /checkout` locks the stock of each book in the basket, checks the count, and writes a hold that ends in 15 minutes. The customer then pays on the provider's page. `POST /payments/callback` marks the order as paid and turns the hold into a sale.
 
 ## Remaining risks
 

@@ -19,8 +19,9 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 ## Steps
 
 1. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit, where git history keeps it. A research slice has no folder and no such line: skip this step.
+   If Learning was on and the owner did the exercises, ask them whether the exercise branch, `try/NN-topic`, can go, then delete it. Nothing from it is merged.
 
-2. **Update "Last verified"** to today on every slice doc the slice touched: its own, where it still reads "not yet, slice open", and each earlier one with a line marked "Changed by slice NN".
+2. **Update "Last verified"** to today on every slice doc the slice touched: its own, where it still reads "not yet, slice open", and each earlier one with a line marked "Changed by slice NN". The date covers "How it works" too, if the doc has that section: check that it still holds, and mark any line this slice changed "Changed by slice NN, D#".
 
 3. **Add to the launch gate.** For each "before launch" item in the slice doc, add an unticked line to the launch gate at `paths.launchGate`, ending "Set by: slice NN, {remaining risks, or the decision's number}".
 

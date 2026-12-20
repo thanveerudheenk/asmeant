@@ -54,7 +54,7 @@ Any tool that reads Agent Skills can run the skills. [Adapters](adapters/README.
 
 ## The method
 
-[The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, task cards, work outside the slice, Core protections, reviews, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.
+[The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, learning, task cards, work outside the slice, Core protections, reviews, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.
 
 ## Skills
 
@@ -73,7 +73,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 
 - [Project brief](templates/project.md): the whole project on one page: problem, users, scope, always-true rules, constraints, decisions, open questions, slice map and launch gate seed.
 - [Decision record](templates/decision-record.md): one binding decision, with its context and consequences; once accepted, replaced rather than edited.
-- [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks.
+- [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks, and, with Learning on, its options and how it works.
 - [Research note](templates/research-note.md): a dated record of what was looked up for a slice: the question, options, sources and a recommendation.
 - [Task card](templates/task-card.md): one unit of agent work, written for an executor that has seen nothing else.
 - [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: decisions, checkpoints, task-card checklist and risks.
