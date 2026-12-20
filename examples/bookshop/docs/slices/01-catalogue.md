@@ -5,6 +5,8 @@ Slice issue: not opened (this example has no code host; the issue's body is in `
 Slice branch: `slice/01-catalogue`
 Task cards: `tasks/01-catalogue/` while the slice is open; after close, a link to that folder at its last commit
 Rules this slice relies on: R2, R6
+Research: [ignoring capitals in search](../research/01-ignoring-capitals.md)
+Learning: on
 
 ## Owns
 
@@ -27,7 +29,7 @@ The owner approves this section at Approve.
 
 | ID | When | Then | Rule |
 |---|---|---|---|
-| B1 | A customer opens the catalogue | Every book is listed by title, A to Z, ignoring capitals, each with its title, author, price and stock label | R6 |
+| B1 | A customer opens the catalogue | Every book is listed by title, A to Z, ignoring capitals, and by author where titles are the same, each with its title, author, price and stock label | R6 |
 | B2 | A book's stock count is zero | It stays in the list, in its usual place, labelled "Out of stock" (owner's case 2) | R6 |
 | B3 | A book has one or two copies | It is labelled "Only N left", where N is its stock count (owner's case 1) | R6 |
 | B4 | A book has three or more copies | It is labelled "In stock" | R6 |
@@ -45,16 +47,35 @@ The owner approves this section at Approve.
 | D2 | Do out-of-stock books stay in the list and in search results? | Yes, in their usual place, labelled "Out of stock", so customers know the shop carries them | As recommended |
 | D3 | What does search match? | Any part of the title or the author's name, ignoring capitals | As recommended |
 | D4 | In what order are books listed? | By title, A to Z, ignoring capitals | As recommended |
+| D5 | Should the site limit how often one visitor can search? | Not in this slice: nothing can be bought yet. Add a limit before launch | As recommended |
+| D6 | Which of the options below do we build? | A, search in the site | As recommended |
 
 ### Must never happen
 
 - **N1** A book whose stock count is zero shows as "In stock" or "Only N left". (R6)
 - **N2** A stock count below zero is stored. (R2)
+- **N3** Someone shares a link whose search text is code, and the code runs in another customer's browser. (abuse of `GET /books?q={text}`)
+
+## Options
+
+Both options meet the whole behaviour sheet. They differ in where the searching happens.
+
+| | A. Search in the site | B. Search in the database |
+|---|---|---|
+| How it works | At each search, the site reads every book and compares the titles and authors itself | Each book also stores its title and author in small letters, and the database finds the matches |
+| Cost | Nothing extra | Nothing extra |
+| Complexity | One small function | Two more columns, to be kept right every time a book changes |
+| Speed | Slows down as the list grows; quick for a few thousand books (guess) | Stays quick with far more books |
+| Risks | Many people searching at once could slow the site | A corrected title whose stored copy is out of date cannot be found |
+| Locks the shop into | Little: moving to B later changes no page | Every later way to add or change a book must fill both copies |
+
+Recommended: A. It is the simplest thing that works for a shop this size, and it is easy to leave.
 
 ## Contract
 
-Fresh review against the behaviour sheet: 2026-12-18, passed in round three. Round one found the list, search and book page fields missing, out-of-stock books not named in search results, and search that folded only A to Z capitals and treated `%` as a wildcard; round three checked the owner's change to D1.
+Fresh review against the behaviour sheet: 2026-12-18, passed in round three. Round one found the list, search and book page fields missing, out-of-stock books not named in search results, and search that folded only A to Z capitals and treated `%` as a wildcard; round three checked the owner's change to D1. After amendment D7, only row B1 was checked again: passed.
 Approved: 2026-12-18, approved with one change: D1, "Only N left" from two copies down, not three.
+Amended: 2026-12-18, D7, books with the same title are listed by author.
 
 ### What users can do
 
@@ -73,6 +94,14 @@ A customer can see every book the shop sells, with its price and whether it is i
 - Prices show in pounds with two decimals, such as "£8.99".
 - Search text and book text are escaped before they go into a page.
 
+#### Security
+
+| Operation | Who may call it | Reads and writes | How someone could abuse it |
+|---|---|---|---|
+| `GET /` | Anyone | Nothing | Nothing to abuse: it only redirects to `/books` |
+| `GET /books`, with or without `q` | Anyone | Reads every book; writes nothing | Share a link whose search text is code, so that it runs in another customer's browser: N3. Search over and over until the site is slow for everyone: left open until launch, D5 |
+| `GET /books/{id}` | Anyone | Reads one book; writes nothing | Try many ids: harmless, since every book is public |
+
 ## Decisions
 
 | ID | Decision | Made by | Date | Decision record |
@@ -81,6 +110,9 @@ A customer can see every book the shop sells, with its price and whether it is i
 | D2 | Out-of-stock books stay in the list and in search results, in their usual place | Owner | 2026-12-18 | none |
 | D3 | Search matches any part of the title or the author's name, ignoring capitals | Owner | 2026-12-18 | none |
 | D4 | Books are listed by title, A to Z, ignoring capitals | Owner | 2026-12-18 | none |
+| D5 | No limit on searches in this slice; add one before launch | Owner | 2026-12-18 | none |
+| D6 | Option A: search in the site, not in the database | Owner | 2026-12-18 | none |
+| D7 | Books with the same title are listed by author. Asked during plan, because row B1 did not say | Owner | 2026-12-18 | none |
 
 ## Task cards
 
@@ -89,8 +121,20 @@ A customer can see every book the shop sells, with its price and whether it is i
 | 01 | Books and stock | The project, the book table with its stock count constraint, sample books, and the stock label | none | yes |
 | 02 | Catalogue pages | The book list, search, the book page and the "book not found" page | 01 | no |
 
+## How it works
+
+*Written by hand, to show what `asmeant-prove` writes. This example stops after plan, so the code described here was never built.*
+
+- **The flow.** A customer opens `GET /books`, perhaps with some search text. The site reads every book, turns the titles, the authors and the search text into small letters in the same way, keeps the books that match, sorts them, and makes the page. `GET /books/{id}` reads one book and makes its page.
+- **The key parts.** The `book` table holds the books, and refuses a stock count below zero: see the tests named "R2:". `stockLabel` is the only place where a count becomes words such as "Out of stock": see the tests named "R6:". The routes only read. Nothing a customer does can change a book.
+- **What was hard.** Accented letters. The database ignores capitals only for A to Z, so a search for "élodie" would have missed Élodie Fairweather. The site does the comparing instead.
+- **Trade-offs made.** Option A, as chosen: less to build and keep right, in exchange for a search that slows down as the list grows. The build did not depart from it.
+- **What breaks first.** Search, because each one reads every book. It would show with many times more books, or with many people searching at once.
+- **What to look at again later.** If a search starts to feel slow, move to option B. No page has to change.
+
 ## Remaining risks
 
 - **Race test skipped** in task card 01: nothing in this slice changes a stock count after a book is added, so there is nothing to race. Slice 02 adds the first change to stock counts, and its task cards must add the race test.
 - The outside review of the Core code (`src/db/`, `src/stock/`) is still to come. It is already on the launch gate.
 - Search reads every book on each request. That is fine for the few thousand books the shop has, but it has not been tried with more.
+- Nothing limits how often one visitor can search (D5). Before launch: put a limit in front of `/books`.

@@ -19,6 +19,7 @@ The fresh reviews were done by fresh agents that had not written what they revie
 | [docs/project.md](docs/project.md) | `asmeant-frame`, the project brief. `asmeant-shape` added rule R6 and marked slice 01 "In progress". |
 | [docs/decisions/](docs/decisions/) | `asmeant-frame`: decision records 001 to 004, accepted at Frame. |
 | [docs/launch-gate.md](docs/launch-gate.md) | `asmeant-setup` wrote the first line, the outside review of Core; `asmeant-frame` added two lines from the brief's launch gate seed. |
+| [docs/research/01-ignoring-capitals.md](docs/research/01-ignoring-capitals.md) | Written by hand after the run, as `asmeant-shape` writes one now: a research note, short enough to be one paragraph. |
 | [docs/slices/01-catalogue.md](docs/slices/01-catalogue.md) | `asmeant-shape` wrote "Owns", the behaviour sheet, the contract, the fresh review line, the Approved line and the decisions. `asmeant-plan` wrote the task-card list and the remaining risks. |
 | [tasks/01-catalogue/](tasks/01-catalogue/) | `asmeant-plan`: two task cards, one of them Core. |
 | [slice-issue.md](slice-issue.md) | `asmeant-plan`: the body of the slice issue. |
@@ -40,6 +41,17 @@ The fresh reviews were done by fresh agents that had not written what they revie
   - Each scenario check's expected result names the tests it runs, and a run that matches no test is a failure.
   - A slice doc's "Last verified" reads "not yet, slice open" until `asmeant-close` stamps it with a date.
 
-  The slice doc and the two task cards were updated by hand for these changes after the run. `AGENTS.md` was updated to match its template, which now says that shape also adds rules to the brief, and that a project can keep its own ID scheme. The bookshop is a new project, so it uses the default numbering. `owner-answers.md` gained a note that plan has since gained a step, and the owner's answer to setup's `CLAUDE.md` question, which the run did not record. Nothing else from the run was changed.
+  The slice doc and the two task cards were updated by hand for these changes after the run. `AGENTS.md` was updated to match its template, which now says that shape also adds rules to the brief, and that a project can keep its own ID scheme. The bookshop is a new project, so it uses the default numbering. `owner-answers.md` gained a note that plan has since gained a step, and the owner's answer to setup's `CLAUDE.md` question, which the run did not record.
+
+- **Some parts were added by hand later**, when Asmeant gained research notes, Learning, security in the contract and amendments. No skill ran again, and no agent reviewed them. They show what each part looks like:
+  - in the project brief: the "Learning" line, the "Needs" column, and slice 06, which is deferred;
+  - the research note;
+  - in the slice doc: decisions D5 to D7, row N3, "Options", the contract's "Security" part, the "Amended" line with its change to row B1, and "How it works". `asmeant-prove` writes "How it works" once the code is built; here it describes the planned code, and says so;
+  - in the task cards: the "Kind" line, the scenario checks for the changed B1 and for N3, what to do about a problem outside the task card, and the two headings of the reviewer's report, in the notes of task card 02;
+  - in the slice issue: the amendment;
+  - in `owner-answers.md`: the answers behind these, each marked "Added after the run";
+  - `AGENTS.md`, which again matches its template.
+
+  Nothing else from the run was changed.
 - **No `CLAUDE.md`.** The owner's answer to setup's `CLAUDE.md` question is yes, so in their repository setup writes a `CLAUDE.md` with the one line `@AGENTS.md`. It is left out here: inside this repository, Claude Code would load it and read the bookshop's rules as if they were this repository's own.
 - **Not copied:** the scratch repository's README and the empty `.gitkeep` files `asmeant-setup` made to keep the folders.

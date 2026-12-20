@@ -2,6 +2,7 @@
 
 Approved at Frame: 2026-12-18
 Last verified: 2026-12-18
+Learning: on
 
 ## Problem and outcome
 
@@ -50,13 +51,14 @@ People in Hollowmere order books from large online sellers, because they cannot 
 
 ## Slice map
 
-| Slice | What the owner can try | Status |
-|---|---|---|
-| 01 Catalogue | Browse and search books, and see what is in stock | In progress |
-| 02 Stock counts | Staff sign in and change a book's stock count | Planned |
-| 03 Basket and checkout | Put books in a basket, pay, and collect them in the shop | Planned |
-| 04 Staff orders and refunds | See new orders, mark them as collected, and issue a refund | Planned |
-| 05 Posting | Choose to have books posted, pay for postage, and staff mark posted orders as sent | Planned |
+| Slice | What the owner can try | Needs | Status |
+|---|---|---|---|
+| 01 Catalogue | Browse and search books, and see what is in stock | none | In progress |
+| 02 Stock counts | Staff sign in and change a book's stock count | 01 | Planned |
+| 03 Basket and checkout | Put books in a basket, pay, and collect them in the shop | 01 | Planned |
+| 04 Staff orders and refunds | See new orders, mark them as collected, and issue a refund | 02, 03 | Planned |
+| 05 Posting | Choose to have books posted, pay for postage, and staff mark posted orders as sent | 03, 04 | Planned |
+| 06 Gift cards | Buy a gift card, and spend it on a book | 03 | Deferred 2026-12-18: the owner wants to see people buying online first |
 
 ## Launch gate seed
 

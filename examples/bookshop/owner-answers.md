@@ -35,6 +35,8 @@ One answer per section of the brief, in the order frame asks.
 - **Launch gate:** "The lawyer checks the returns and privacy wording, and the payment provider approves our live account."
 - **In-shop sales and stock counts.** **Added during the run:** frame asked, under constraints, whether the shop's till updates stock counts. "No, the till is separate. Staff will change the counts by hand after selling in the shop."
 - **What posting costs the customer.** **Added during the run:** frame asked, under open questions. "I'll decide when we get to posting."
+- **Learning.** **Added after the run:** frame now asks whether to turn Learning on. "Yes. I don't read code, but I want to know what I'm paying for and why it was done that way."
+- **Gift cards.** **Added after the run:** frame now asks for a reason when a slice is deferred. "Put gift cards on the list, but not yet. I want to see people buying online first."
 - **Frame checkpoint:** one change, then approve. The change: "Collecting in the shop is enough to start. Posting books can be its own slice, after the staff order list."
 
 ## asmeant-shape, slice 01
@@ -47,8 +49,14 @@ One answer per section of the brief, in the order frame asks.
 
 **Decisions for the owner:** accept every recommended answer, except one: "Say 'only N left' from two copies down, not three. Three still feels like plenty."
 
+**Added after the run:** two more decisions, now that the contract has a Security part and Learning is on.
+
+- **A limit on searches:** "Not now, nobody can buy anything yet. But do it before we open."
+- **Which option to build:** "A. If it gets slow, we'll change it."
+
 **Approve:** approve the behaviour sheet and "What users can do" once that change is made.
 
 ## asmeant-plan, slice 01
 
 - **Core paths, now that stock code is planned.** **Added during the run:** plan had no step for this at the time of this run (it has one now), but task card 01 creates the stock count table while `corePaths` was still empty, and `asmeant.json` is a protected path, so the lead agent asked. "Yes, add `src/db/**` and `src/stock/**`."
+- **Two books with the same title.** **Added after the run:** row B1 did not say which comes first, so plan asked, as an amendment. "By author. That's how we shelve them."

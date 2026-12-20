@@ -28,4 +28,4 @@ Earlier note on this: {link, or "none"}
 
 ## Sources
 
-> What goes here: each source, with its address and the date it was read.
+> What goes here: each source, with its address. Each was read on the date at the top, unless you say otherwise.

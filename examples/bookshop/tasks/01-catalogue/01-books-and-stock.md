@@ -4,6 +4,7 @@ Slice: 01 catalogue, slice issue: not opened (this example has no code host; the
 Slice branch: `slice/01-catalogue`
 Task-card branch: `task/01-catalogue/01-books-and-stock`
 Depends on: none
+Kind: build
 Core: yes
 Planned at: commit `7dd5363`, 2026-12-18
 
@@ -203,7 +204,7 @@ All must pass before the pull request is opened:
 - [ ] Step 5's two mutations each made a test fail, and both are undone
 - [ ] `package.json` has no `dependencies` or `devDependencies`
 
-When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, and the result of each check. Do not open the pull request or merge; the lead agent does that after a fresh review.
+When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, the result of each check, and any problem you found outside this task card, which you did not fix. Do not open the pull request or merge; the lead agent does that after a fresh review.
 
 ## Stop conditions
 
@@ -217,6 +218,7 @@ Stop and hand back to the lead agent if:
 - a check fails, and fixing it would change the expected behaviour;
 - the same check still fails after two honest attempts;
 - a Core protection that applies cannot be provided;
+- a problem outside this task card blocks the work: do not fix it here;
 - the next step needs a protected path (`asmeant.json`), a command that needs the owner's say-so, or anything that cannot be undone;
 - `node:sqlite` is missing or does not enforce the `CHECK` constraints on your Node.js version, or the tests need any package from outside Node.js.
 

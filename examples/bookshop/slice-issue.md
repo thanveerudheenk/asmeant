@@ -7,7 +7,7 @@ Remaining risks: [the slice doc's "Remaining risks"](docs/slices/01-catalogue.md
 
 ## Checkpoints
 
-- **Approve:** 2026-12-18, approved with one change: D1, "Only N left" from two copies down, not three.
+- **Approve:** 2026-12-18, approved with one change: D1, "Only N left" from two copies down, not three. Amended: 2026-12-18, D7, books with the same title are listed by author.
 - **Accept:**
 
 ## Task cards

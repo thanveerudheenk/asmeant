@@ -4,6 +4,7 @@ Slice: 01 catalogue, slice issue: not opened (this example has no code host; the
 Slice branch: `slice/01-catalogue`
 Task-card branch: `task/01-catalogue/02-catalogue-pages`
 Depends on: 01
+Kind: build
 Core: no
 Planned at: commit `7dd5363`, 2026-12-18
 
@@ -144,9 +145,9 @@ Check: `npm start` (set `PORT` if 3000 is busy, and use that port in the URL bel
 
 ### Step 4: Scenario tests
 
-In `src/web/app.test.js`, start `http.createServer(createApp(db))` on port `0` in a `before` hook, with `db = openDatabase()` and `addSampleBooks(db)`, close it in `after`, and use `fetch`. Write one test per row of "Scenario checks" below, and name it after its row, such as `B2, R6: a book with no stock stays in the list, labelled "Out of stock"`. Each test checks what its "Expected" cell says. Compare titles, authors and descriptions with `escapeHtml(value)`, and take stock counts and descriptions from `listBooks(db)` and `getBook(db, id)`, not from fixed text.
+In `src/web/app.test.js`, start `http.createServer(createApp(db))` on port `0` in a `before` hook, with `db = openDatabase()` and `addSampleBooks(db)`, close it in `after`, and use `fetch`. Write one test for each row of "Scenario checks" below that runs in this file, and name it after its row, such as `B2, R6: a book with no stock stays in the list, labelled "Out of stock"`. Each test checks what its "Expected" cell says. Compare titles, authors and descriptions with `escapeHtml(value)`, and take stock counts and descriptions from `listBooks(db)` and `getBook(db, id)`, not from fixed text.
 
-Also add, in `src/web/app.test.js`: `GET /` answers `302` with `Location: /books`; each row on `/books` links to `/books/{id}` for its book; `/books?q=%20%20` lists all twelve books. And in `src/catalogue/books.test.js`: with `addBook`, two books with the same title by different authors come out ordered by author.
+Also add, in `src/web/app.test.js`: `GET /` answers `302` with `Location: /books`; each row on `/books` links to `/books/{id}` for its book; `/books?q=%20%20` lists all twelve books. And in `src/catalogue/books.test.js`: with `addBook`, two books with the same title by different authors come out ordered by author, in a test named `B1: books with the same title are listed by author`.
 
 Check: `node --test src/web/app.test.js` → all pass, and `npm run verify` → exit 0.
 
@@ -155,6 +156,7 @@ Check: `node --test src/web/app.test.js` → all pass, and `npm run verify` → 
 | Sheet row | Scenario | Runs as | Expected |
 |---|---|---|---|
 | B1, R6 | Open `/books` | `node --test --test-name-pattern="B1" src/web/app.test.js` | 1 test passes, named "B1, R6: …": `200`; the twelve titles appear in the order under "Current state"; each has its author, price and stock label |
+| B1 (same title) | List two books that share a title | `node --test --test-name-pattern="B1" src/catalogue/books.test.js` | 1 test passes, `B1: books with the same title are listed by author` |
 | B2, R6 | Open `/books`, look at A Field Guide to Puddles | `--test-name-pattern="B2"` | 1 test passes, named "B2, R6: …": listed, in its place by title, with "Out of stock" |
 | B3, R6 | Open `/books`, look at Moths of the Northern Fells and The Lighthouse Keeper | `--test-name-pattern="B3"` | 1 test passes, named "B3, R6: …": "Only 1 left" and "Only 2 left" |
 | B4, R6 | Open `/books`, look at the quiet harbour and Under the Hollow Hill | `--test-name-pattern="B4"` | 1 test passes, named "B4, R6: …": "In stock" for both |
@@ -164,9 +166,9 @@ Check: `node --test src/web/app.test.js` → all pass, and `npm run verify` → 
 | B8, R6 | Open The Lighthouse Keeper's page | `--test-name-pattern="B8"` | 1 test passes, named "B8, R6: …": its title, "Ada Marlow", "£8.99", its description, "Only 2 left" |
 | B9 | Open `/books/9999` and `/books/abc` | `--test-name-pattern="B9"` | 1 test passes, named "B9: …": `404`, "We can't find that book", a link to `/books` |
 | N1, R6 | For every sample book with stock count 0, look at its row on `/books`, its row in a search for its title, and its page | `--test-name-pattern="N1"` | 1 test passes, named "N1, R6: …": "Out of stock" in all three, and never "In stock" or "Only" for that book |
-| (escaping) | Search `/books?q=<script>`, in a test named `escaping: search text is escaped` | `--test-name-pattern="escaping"` | 1 test passes, `escaping: search text is escaped`: the page holds `&lt;script&gt;`, never `<script>` from the search text |
+| N3 | Open a link to `/books?q=<script>` | `--test-name-pattern="N3"` | 1 test passes, named `N3: search text is escaped`: the page holds `&lt;script&gt;`, never `<script>` from the search text |
 
-All scenario commands above run as `node --test --test-name-pattern="{row}" src/web/app.test.js`. A run passes only when its output shows a ✔ line for the one test its expected result names. A run that matches no test is a failure, even though `node --test` reports a pass: its output then lists only the file name, and counts the file as one test.
+Where a row gives only the pattern, the whole command is `node --test --test-name-pattern="{row}" src/web/app.test.js`. A run passes only when its output shows a ✔ line for the one test its expected result names. A run that matches no test is a failure, even though `node --test` reports a pass: its output then lists only the file name, and counts the file as one test.
 
 ## Core protections
 
@@ -183,7 +185,7 @@ All must pass before the pull request is opened:
 - [ ] `grep -rn --exclude="*.test.js" "Out of stock\|In stock\|left'" src/web src/catalogue`, in a POSIX shell such as Git Bash, finds nothing: labels come only from `stockLabel`
 - [ ] `package.json` still has no dependencies
 
-When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, and the result of each check. Do not open the pull request or merge; the lead agent does that after a fresh review.
+When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, the result of each check, and any problem you found outside this task card, which you did not fix. Do not open the pull request or merge; the lead agent does that after a fresh review.
 
 ## Stop conditions
 
@@ -196,6 +198,7 @@ Stop and hand back to the lead agent if:
 - the work needs a file that is not in scope, or grows past about 600 changed lines;
 - a check fails, and fixing it would change the expected behaviour;
 - the same check still fails after two honest attempts;
+- a problem outside this task card blocks the work: do not fix it here;
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone;
 - the expected order of titles under "Current state" does not come out of the sort in step 1 on your Node.js version.
 
@@ -203,4 +206,9 @@ A hand-back says what was done, what is blocked and why, and the question, with 
 
 ## Notes for maintainers
 
-Search reads every book and filters in JavaScript. That is fine for the few thousand books a small shop has; with many more, move the folding into a stored column. Slice 03 adds "add to basket" on these pages: an out-of-stock book must not get that button (R1). Reviewers: check that every value written into a page goes through `escapeHtml`.
+Search reads every book and filters in JavaScript, which is option A, the one the owner chose. That is fine for the few thousand books a small shop has; with many more, move the folding into a stored column. Slice 03 adds "add to basket" on these pages: an out-of-stock book must not get that button (R1).
+
+What to look at closely in the review, under the two headings of the reviewer's report:
+
+- **Pass 1: the task card.** The order of titles, accented capitals included, and that every scenario check ran the test it names.
+- **Pass 2: code and security.** Every value written into a page goes through `escapeHtml` (N3), and no page writes a stock label except through `stockLabel` (R6).
