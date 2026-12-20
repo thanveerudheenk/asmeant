@@ -1,0 +1,7 @@
+interface:
+  display_name: "Asmeant: fix"
+  short_description: "Fix a bug or refactor outside any open slice"
+  default_prompt: "Use $asmeant-fix to fix this bug, or make this refactor, outside any slice."
+
+policy:
+  allow_implicit_invocation: false

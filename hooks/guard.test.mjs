@@ -138,6 +138,7 @@ describe('matchingGate', () => {
     assert.equal(matchingGate('git push origin slice/02-x', gated), null);
     assert.equal(matchingGate('git push origin task/02-checkout/01-basket', gated), null);
     assert.equal(matchingGate('git push origin asmeant/setup', gated), null);
+    assert.equal(matchingGate('git push origin fix/stock-label-at-zero', gated), null);
     assert.equal(matchingGate('npm run publish-docs', gated), null);
     assert.equal(matchingGate('git status', gated), null);
     assert.equal(matchingGate('echo git push origin main', gated), null);

@@ -20,7 +20,7 @@ Checkpoint 1, at the start of each slice. The owner approves the slice's behavio
 
 ## Base branch
 
-The branch the project's finished work lives on, usually `main`, named `baseBranch` in `asmeant.json`. Slice branches are made from it and merge back into it. Only the owner merges into it, and agents never push to it.
+The branch the project's finished work lives on, usually `main`, named `baseBranch` in `asmeant.json`. Slice branches and fix branches are made from it and merge back into it. Only the owner merges into it, and agents never push to it.
 
 ## Behaviour sheet
 
@@ -44,11 +44,15 @@ A short file in `docs/decisions/`, numbered 001, 002… unless the project has i
 
 ## Executor
 
-A fresh agent that does the work of one task card, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
+A fresh agent that does the work of one task card, or one fix, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
 
 ## Finding
 
 One problem a reviewer reports. A **blocking** finding is a security hole, a wrong result or a broken rule, and is fixed before the work merges. A **note** is anything else worth changing, and is fixed or listed in the remaining risks. No finding is dropped silently.
+
+## Fix
+
+A bug fix or a refactor made outside any open slice, with the `asmeant-fix` skill. It has its own branch, such as `fix/stock-label-at-zero`, a two-pass review, and a pull request into the base branch that the owner merges. It never changes what the software should do. In a bookshop, one might make a page show "Out of stock" where the slice doc already says it should.
 
 ## Frame
 
@@ -89,6 +93,10 @@ The file `docs/project.md`, which describes the whole project: the problem, the 
 ## Protected paths
 
 Files agents may not edit without the owner's say-so, such as `asmeant.json` or the CI workflows. They are listed as glob patterns under `protectedPaths` in `asmeant.json`. In Claude Code the guard hook asks the owner before an edit to one; with other tools agents follow the list as a written rule.
+
+## Refactor
+
+A change to how code is laid out that keeps what it does the same. Every existing test still passes, unedited.
 
 ## Remaining risks
 
@@ -144,7 +152,7 @@ One unit of agent work. A task card is one self-contained file that an agent can
 
 ## Two-pass review
 
-How a fresh reviewer checks the work of each task card. Pass 1 checks it against the task card. Pass 2 checks the code and its security, against the project's review rules or the review checklist. The report has a heading for each pass.
+How a fresh reviewer checks the work of each task card and each fix. Pass 1 checks it against the task card. Pass 2 checks the code and its security, against the project's review rules or the review checklist. The report has a heading for each pass.
 
 ## Verify command
 

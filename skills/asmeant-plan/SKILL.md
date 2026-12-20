@@ -16,7 +16,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 - If `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, stop: task cards cannot be written without them. Offer `asmeant-frame`, which sets them.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Work on the slice branch, and commit everything below on it.
-- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here to rewrite or split a task card that `asmeant-build` handed back, to add task cards for a failed scenario, a review finding or a rejection at Accept, to write the task cards that waited for a spike, or to [amend the slice](#amending-an-approved-slice). Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
+- **Is the slice issue already open?** If the slice doc's "Slice issue" line has an issue number, plan has run on this slice before, and you are here to rewrite or split a task card that `asmeant-build` handed back, to add task cards for a failed scenario, a review finding or a rejection at Accept, to write the task cards that waited for a spike, to add a bug fix or refactor task card for a problem in earlier work that this slice needs solved, or to [amend the slice](#amending-an-approved-slice). Write and review only those task cards, then take the "issue already open" path in step 7. Never open a second issue for a slice.
 
 ## Steps
 

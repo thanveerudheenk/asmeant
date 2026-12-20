@@ -11,12 +11,13 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 3. [The loop](#the-loop)
 4. [Checkpoints](#checkpoints)
 5. [Task cards](#task-cards)
-6. [Core protections](#core-protections)
-7. [Reviews](#reviews)
-8. [Docs by lifetime](#docs-by-lifetime)
-9. [Launch gate](#launch-gate)
-10. [Stop and hand back](#stop-and-hand-back)
-11. [What to add later, and when](#what-to-add-later-and-when)
+6. [Work outside the slice](#work-outside-the-slice)
+7. [Core protections](#core-protections)
+8. [Reviews](#reviews)
+9. [Docs by lifetime](#docs-by-lifetime)
+10. [Launch gate](#launch-gate)
+11. [Stop and hand back](#stop-and-hand-back)
+12. [What to add later, and when](#what-to-add-later-and-when)
 
 ## Principles
 
@@ -33,9 +34,9 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 
 | Role | Who | Does |
 |---|---|---|
-| **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice into the base branch. |
-| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, and keeps the slice issue current. |
-| **Executor** | A fresh agent, one per task card | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
+| **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice and each fix into the base branch. |
+| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, sorts problems found [outside the slice](#work-outside-the-slice), and keeps the slice issue current. |
+| **Executor** | A fresh agent, one per task card or fix | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
 | **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract, its Security part included, against its behaviour sheet. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task card's work in two passes: against the task card, then for code quality and security. Before Accept, reviews the security of the whole slice. See [reviews](#reviews). |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
 
@@ -52,9 +53,11 @@ setup → frame → ★ FRAME: owner approves the project brief
         shape → ★ APPROVE → plan → build (one task card at a time) → prove → ★ ACCEPT → close
           ▲                                                                                │
           └───────────────────────── next slice from the slice map ────────────────────────┘
+
+fix: a bug fix or refactor that no open slice needs → pull request → owner merges it
 ```
 
-**GitHub is required from plan on.** `setup`, `frame` and `shape` work in any git repository. `plan`, `build`, `prove` and `close` keep the slice on a GitHub issue and move work through GitHub pull requests, so they need the project on GitHub and an agent that can create issues and pull requests there. There is no fallback: each of the four stops if it cannot reach GitHub.
+**GitHub is required from plan on.** `setup`, `frame` and `shape` work in any git repository. `plan`, `build`, `prove` and `close` keep the slice on a GitHub issue and move work through GitHub pull requests, and `fix` opens a pull request, so these five need the project on GitHub and an agent that can create issues and pull requests there. There is no fallback: each of the five stops if it cannot reach GitHub.
 
 **setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. On a new project with no code yet, it writes the verify command and the Core paths as `set later by asmeant-frame`, because neither can be known before the tools and the rules are chosen. Then it offers to run `asmeant-frame`.
 
@@ -92,6 +95,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
 - It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done".
+
+**fix** runs outside the loop, at any time after Frame. It makes one bug fix or refactor that no open slice needs, on its own branch, and opens a pull request that the owner merges. See [the fix path](#the-fix-path).
 
 ### Research
 
@@ -139,8 +144,9 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 - Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
 - Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves. A [spike](#research)'s branch is the exception: it is never merged, and is deleted once its answer is recorded.
 - `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then.
-- Only the owner merges into the base branch: a slice branch only after Accept, and `asmeant/setup` only after Frame.
-- Agents may push `asmeant/setup`, slice branches and task-card branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
+- Each fix outside a slice has its own branch, made from the base branch and named `fix/` and then its topic: `fix/stock-label-at-zero`. It becomes one pull request into the base branch.
+- Only the owner merges into the base branch: a slice branch only after Accept, `asmeant/setup` only after Frame, and a fix branch once its review has passed.
+- Agents may push `asmeant/setup`, slice branches, task-card branches and fix branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
 
 ### Configuration
 
@@ -155,7 +161,7 @@ Only the verify command and the Core paths are required. On a new project, `setu
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
-The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. What keeps the base branch safe is branch protection on GitHub, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on. GitHub Free has no branch protection on private repositories: there, only the guard hook and the written rules keep agents off the base branch, so the owner checks what agents push.
+The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. Pushing a setup, slice, task-card or fix branch is not gated, because agents may push those; the gated commands that `setup` recommends stop only pushes to the base branch and force pushes. What keeps the base branch safe is branch protection on GitHub, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on. GitHub Free has no branch protection on private repositories: there, only the guard hook and the written rules keep agents off the base branch, so the owner checks what agents push.
 
 ### ID schemes
 
@@ -232,11 +238,44 @@ A task card is one unit of agent work.
 - **A file, not an issue.** Task cards live as files in the slice's task-card folder, because executors read them inside their worktrees, and a long task card can outgrow a tracker's size limit for an issue's text.
 - **Deleted at close.** When the slice closes, its task-card folder is deleted. Git history keeps it, and the slice doc links to the folder at its last commit.
 
+## Work outside the slice
+
+An agent building a slice often finds something wrong elsewhere. One rule keeps the slice the size the owner approved: **a change the slice needs goes through the slice, with the owner's approval; a change it does not need stays out.**
+
+### A problem found along the way
+
+An executor that finds a problem outside its task card does not fix it. It reports it, or hands back if the problem blocks its work. The lead agent sorts the problem into one of three kinds and asks the owner on the slice issue, with a recommendation:
+
+| Kind | This slice needs the change | This slice does not need it |
+|---|---|---|
+| **A bug in earlier work:** the code contradicts a slice doc, the project brief or a decision | `plan` adds a bug fix task card to this slice, starting with a failing test | `fix`, later or alongside |
+| **A change to how earlier work behaves** | [Amend this slice](#amending-a-slice-after-approve) | A new slice on the slice map. It is never slipped into this one |
+| **A refactor:** better code, same behaviour | A refactor task card in this slice | `fix`, later |
+
+Something put off for later goes in this slice's remaining risks, so that it is not lost.
+
+### The fix path
+
+`fix` makes one change outside any slice. The change is one of two kinds:
+
+- **A bug fix.** The code contradicts a slice doc, the project brief or a decision. In the bookshop, a slice doc says a book with no copies shows "Out of stock", and the page for one book says "Only 0 left". It starts with a failing test that shows the bug, and the fix does not edit that test.
+- **A refactor that keeps behaviour the same.** Every existing test still passes, unedited.
+
+The owner already approved what the software should do, so there is no checkpoint. But the work is as careful as in a slice:
+
+- It has its own `fix/` branch, and its pull request description stands in for a task card.
+- A fresh reviewer checks it in [two passes](#two-passes-for-each-task-card). Notes that are not fixed are listed in the pull request, since there is no open slice doc to list them in.
+- If it touches a Core path, it carries the [Core protections](#core-protections).
+- The pull request goes to the base branch, and the owner merges it.
+- It changes no slice doc, except to fix the path of a file that moved.
+
+A change that grows past about 600 lines, or that would change behaviour, is not a fix. It stops, and goes through an open slice as an amendment, or onto the slice map as a new slice.
+
 ## Core protections
 
 **Core** is the part of a project where a mistake does the most harm. In the bookshop it is taking payment, counting stock and deciding which staff can issue refunds. Each project names its Core as path patterns in `asmeant.json`. A task card that touches those paths is a Core task card.
 
-A Core task card carries every one of these **Core protections** that applies. Any it skips is named, with the reason, in the remaining risks.
+A Core task card carries every one of these **Core protections** that applies, and so does a fix outside a slice. Any it skips is named, with the reason, in the remaining risks.
 
 1. **Constraints** in the database or type system that make the invalid state impossible. For example, a stock count column that cannot go below zero.
 2. **Race tests** that run competing actions at once, with data chosen so that a broken rule gives a different result. For example, two orders for the last copy.
@@ -258,12 +297,12 @@ An agent that reviews its own work repeats its own misunderstanding. So every re
 |---|---|
 | Before Approve | The contract, with its Security part, against the behaviour sheet |
 | After `plan` writes the task cards | Whether each task card can be followed on its own, and whether together they cover every behaviour-sheet row |
-| Before a task card's pull request merges | The work, in two passes |
+| Before the pull request of a task card or a fix merges | The work, in two passes |
 | In `prove`, before Accept | The security of the whole slice |
 
 ### Two passes for each task card
 
-The reviewer's report has one heading for each pass.
+A fix outside a slice gets the same two passes, with its pull request description in place of a task card. The reviewer's report has one heading for each pass.
 
 - **Pass 1: the task card.** Does the work do what the task card asks, and only that?
 - **Pass 2: code and security.** Is the code sound and safe? The reviewer checks it against the project's own rules, listed under `reviewRules` in `asmeant.json`. With no `reviewRules`, it uses the [default checklist](../templates/review-checklist.md). If the project's rules say nothing about security, the security half of the default checklist still applies.
@@ -273,7 +312,7 @@ The passes are separate because they fail in different ways. Code can do everyth
 Each finding is one of two kinds:
 
 - **Blocking:** a security hole, a wrong result or a broken rule. It is fixed, and the work reviewed again, before the pull request merges.
-- **Note:** anything else worth changing. It is fixed, or listed in the slice doc's remaining risks.
+- **Note:** anything else worth changing. It is fixed, or listed in the slice doc's remaining risks. For a fix, the list is in its pull request.
 
 No finding is dropped silently. The report goes in the pull request, with what was done about each one.
 
@@ -343,6 +382,7 @@ An agent that keeps going on a guess does more harm than one that stops. An agen
 - a check fails, and fixing it would change the approved behaviour;
 - the same check still fails after two honest attempts;
 - a Core task card cannot carry a protection that applies;
+- it finds a problem outside its task card that blocks the work. One that does not block it is reported, not fixed: see [work outside the slice](#work-outside-the-slice);
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
 
 Who hands back to whom:

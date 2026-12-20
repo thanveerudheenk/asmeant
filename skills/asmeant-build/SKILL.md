@@ -23,7 +23,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 2. **Dispatch the executor.** Start a fresh subagent in that worktree. Its whole brief is the task card: "Follow the task card at {path}. If a stop condition happens, stop and hand back." Add nothing from this conversation. If your tool has no subagents, ask the owner to open a new session in the worktree and give it that brief.
 
-3. **Wait for the executor** to hand back: either every accept check passed and the work is committed, or a stop condition happened (see step 7).
+3. **Wait for the executor** to hand back: either every accept check passed and the work is committed, or a stop condition happened (see step 7). It may also report a problem it found outside the task card.
 
 4. **Fresh review, in two passes.** Give a fresh agent that did not write the code the task card, the diff from the slice branch to the task-card branch, and the review rules: every file under `reviewRules` in `asmeant.json` or, if it is not there, [the default checklist](../../templates/review-checklist.md). If the project's own rules say nothing about security, add the checklist's security half. Ask for a report with one heading for each pass:
    - **"Pass 1: the task card".** Only files in scope changed, every step and accept check is met, every scenario check ran the tests its expected result names, tests that check a rule name it by number, and a Core task card carries every protection that applies.
@@ -37,6 +37,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 7. **Hand-backs.** When an executor or reviewer hands back:
    - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.
+   - If it reports a problem outside the task card, sort it as under "A problem outside the task card" below.
    - If only the owner can answer, comment on the slice issue: what was done, what is blocked and why, and the question, with a recommended answer. Record the owner's answer as a decision in the slice doc, with the next number in the [ID scheme](../../method/asmeant.md#id-schemes) the brief gives, then go on.
 
 ### A spike
@@ -49,6 +50,22 @@ A task card of kind "spike" answers a question with code that is thrown away. Do
 4. Tick the task card on the slice issue: "answered, D#, not merged".
 5. If the answer changes the approved behaviour sheet or contract, ask the owner, as under "Stop and ask". If it fits, take "(guess: a spike will settle this)" off the contract line.
 6. Offer `asmeant-plan`, to write the task cards that waited for the answer.
+
+### A problem outside the task card
+
+When an executor or a reviewer finds a problem that is not part of the task card, do not let it be fixed on the way. Sort it, and ask the owner on the slice issue, with a recommended answer. See [work outside the slice](../../method/asmeant.md#work-outside-the-slice).
+
+- **A bug in earlier work:** the code contradicts a slice doc, the brief or a decision.
+  - This slice is blocked by it: `asmeant-plan` adds a task card of kind "bug fix" to this slice, starting with a failing test. Build it before the task card it blocks.
+  - It is not: `asmeant-fix`, later or alongside this slice.
+- **A change to how earlier work behaves.**
+  - This slice needs it: [amend this slice](../asmeant-plan/SKILL.md#amending-an-approved-slice).
+  - It does not: add a new slice to the slice map, with the next number never used. Never slip it into this slice.
+- **A refactor:** better code, same behaviour.
+  - This slice needs it: `asmeant-plan` adds a task card of kind "refactor" to this slice.
+  - It does not: `asmeant-fix`, later.
+
+List anything put off for later in the slice doc's "Remaining risks".
 
 When every task card is ticked, and none is still waiting to be written, offer `asmeant-prove`.
 

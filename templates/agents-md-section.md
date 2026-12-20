@@ -12,6 +12,8 @@ setup → frame → ★ FRAME: owner approves the project brief
         shape → ★ APPROVE → plan → build (one task card at a time) → prove → ★ ACCEPT → close
           ▲                                                                                │
           └───────────────────────── next slice from the slice map ────────────────────────┘
+
+fix: a bug fix or refactor that no open slice needs → pull request → owner merges it
 ```
 
 - Each step is a skill named `asmeant-` and then the step, such as `asmeant-shape`. Run a step by that name.
@@ -22,6 +24,7 @@ setup → frame → ★ FRAME: owner approves the project brief
 - **prove** runs every scenario, has a fresh reviewer check the security of the whole slice, and posts the acceptance pack on the slice issue.
 - A **research slice** answers questions and writes no code. The owner approves the questions at Approve, and it goes from **shape** straight to **prove**.
 - **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
+- **fix** makes one bug fix or refactor that no open slice needs, on its own `fix/` branch, with the same two-pass review. Only the owner merges it.
 
 ### Rules
 
@@ -34,7 +37,8 @@ setup → frame → ★ FRAME: owner approves the project brief
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.
 - A slice's number is its ID, not its place in the order, and is never used twice. A slice starts only when every slice in its "Needs" on the slice map is Done, unless the owner chooses another way. Only the owner defers or drops a slice.
 - Agents may create, comment on and edit a slice issue without asking.
-- Agents may push `asmeant/setup`, slice branches and task-card branches. Never push to `{base branch}`.
+- A change the open slice needs goes through the slice, with the owner's approval. A change it does not need stays out: a bug or a refactor goes to `asmeant-fix`, and a change in behaviour becomes a new slice. An executor that finds a problem outside its task card reports it and does not fix it.
+- Agents may push `asmeant/setup`, slice branches, task-card branches and fix branches. Never push to `{base branch}`.
 - Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
 
 ### Stop and hand back
@@ -49,6 +53,7 @@ Stop and hand back when:
 - a check fails, and fixing it would change the approved behaviour;
 - the same check still fails after two honest attempts;
 - a Core task card cannot carry a protection that applies;
+- a problem outside the task card blocks the work;
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone, such as pushing to the base branch or publishing.
 
 An executor hands back to the lead agent. The lead agent hands back to the owner, on the slice issue, when only the owner can answer. A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. Leave the branch clean, with all work committed or none. A task card that stays stuck goes back to `asmeant-plan`, to be rewritten or split, not to a bigger model.
@@ -66,6 +71,7 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Setup branch | `asmeant/setup`, made from `{base branch}` | Merged by the owner after Frame |
 | Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
 | Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch; a spike's branch is deleted, never merged |
+| Fix branch | `fix/{topic}`, made from `{base branch}` | Merged by the owner after its review |
 | Slice issue | GitHub Issues, one per slice: task-card checklist, checkpoint results, links | Closed by the slice pull request |
 | Config | `asmeant.json` | Durable |
 <!-- asmeant:end -->

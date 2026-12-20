@@ -123,7 +123,7 @@ All must pass before the pull request is opened:
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
 - [ ] {Any check specific to this task card}
 
-When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, and the result of each check. Do not open the pull request or merge; the lead agent does that after a fresh review.
+When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, the result of each check, and any problem you found outside this task card, which you did not fix. Do not open the pull request or merge; the lead agent does that after a fresh review.
 
 ## Stop conditions
 
@@ -137,6 +137,7 @@ Stop and hand back to the lead agent if:
 - a check fails, and fixing it would change the expected behaviour;
 - the same check still fails after two honest attempts;
 - a Core protection that applies cannot be provided;
+- a problem outside this task card blocks the work: do not fix it here;
 - the next step needs a protected path, a command that needs the owner's say-so, or anything that cannot be undone;
 - {a stop condition specific to this task card, for example: "the provider's test mode cannot send a failed payment"}.
 

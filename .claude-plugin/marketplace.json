@@ -8,7 +8,7 @@
     {
       "name": "asmeant",
       "source": "./",
-      "description": "Seven skills for the Asmeant loop, from setup to close, and a guard hook for protected paths and gated commands."
+      "description": "Eight skills: the Asmeant loop, from setup to close, a fix path outside it, and a guard hook for protected paths and gated commands."
     }
   ]
 }

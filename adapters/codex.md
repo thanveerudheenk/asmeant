@@ -1,6 +1,6 @@
 # Asmeant in Codex
 
-Codex reads Agent Skills, so the seven Asmeant skills work there as they are: `$asmeant-setup`, `$asmeant-frame`, `$asmeant-shape`, `$asmeant-plan`, `$asmeant-build`, `$asmeant-prove` and `$asmeant-close`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
+Codex reads Agent Skills, so the eight Asmeant skills work there as they are: `$asmeant-setup`, `$asmeant-frame`, `$asmeant-shape`, `$asmeant-plan`, `$asmeant-build`, `$asmeant-prove`, `$asmeant-close` and `$asmeant-fix`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
 
 ## Install the whole set, not single skills
 
@@ -10,7 +10,7 @@ Codex looks for skills in a `.agents/skills/` folder, in the project or in your 
 
 ```text
 .agents/
-├── skills/      asmeant-setup, asmeant-frame … asmeant-close
+├── skills/      asmeant-setup, asmeant-frame … asmeant-close, asmeant-fix
 ├── method/
 ├── templates/
 └── schema/
@@ -50,7 +50,7 @@ path = "/path/to/the/other/asmeant-plan/SKILL.md"
 enabled = false
 ```
 
-`$asmeant-setup`, `$asmeant-frame`, `$asmeant-build` and `$asmeant-close` run only when you ask for them by name. Their `agents/openai.yaml` turns off implicit use, because they write project-wide files, merge pull requests, or open one into the base branch.
+`$asmeant-setup`, `$asmeant-frame`, `$asmeant-build`, `$asmeant-close` and `$asmeant-fix` run only when you ask for them by name. Their `agents/openai.yaml` turns off implicit use, because they write project-wide files, merge pull requests, or open one into the base branch.
 
 ## The AGENTS.md section
 

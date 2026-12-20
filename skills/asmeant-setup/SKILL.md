@@ -30,7 +30,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - `baseBranch`: the default branch you found;
    - `verifyCommand` and `corePaths`: the owner's answers, or, on a new project with no code yet, the exact words `set later by asmeant-frame` for each;
    - `protectedPaths`: recommend `asmeant.json` and the CI workflow folder, if there is one;
-   - `gatedCommands`: recommend pushing to the base branch, force pushes, and any publish or deploy command you found;
+   - `gatedCommands`: recommend pushing to the base branch, force pushes, and any publish or deploy command you found. Do not gate pushes to setup, slice, task-card or fix branches: agents may push those;
    - `reviewRules`: if the project already has its own review or coding rules, such as a `CONTRIBUTING.md`, recommend listing those files. Otherwise leave it out: reviews then use [the default checklist](../../templates/review-checklist.md);
    - leave `paths` out, so the defaults apply, unless the owner wants other places.
 
@@ -49,7 +49,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
 9. **Ask the owner to turn on branch protection** for the base branch on GitHub: require a pull request before merging, and block force pushes. Say why in one sentence: the guard hook is a safety net, not a security boundary ([configuration](../../method/asmeant.md#configuration)). The owner does this; do not change repository settings yourself. If the repo is not on GitHub yet, ask them to do it as soon as it is.
    - If the repo is private on GitHub Free, branch protection is not available. Tell the owner that the guard hook (in Claude Code) and the written rules in `AGENTS.md` are then the only things that keep agents off the base branch, and both can be got round by mistake. Recommend keeping `git push` to the base branch, and force pushes, in `gatedCommands`, and checking what agents push. Making the repository public, or a paid plan, makes branch protection available. Then carry on: setup does not stop for this.
 
-10. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. If the repo is not on GitHub yet, or you could not create issues and pull requests there, tell the owner that `asmeant-plan`, `asmeant-build`, `asmeant-prove` and `asmeant-close` need it, so it must be ready before the first slice is planned. Then offer to run `asmeant-frame`.
+10. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. If the repo is not on GitHub yet, or you could not create issues and pull requests there, tell the owner that `asmeant-plan`, `asmeant-build`, `asmeant-prove`, `asmeant-close` and `asmeant-fix` need it, so it must be ready before the first slice is planned. Then offer to run `asmeant-frame`.
 
 ## Stop and ask
 
