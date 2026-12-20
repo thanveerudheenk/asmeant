@@ -65,10 +65,11 @@ setup → frame → ★ FRAME: owner approves the project brief
 - On an existing codebase that already numbers its rules or decisions, it keeps that numbering and records it in the brief. See [ID schemes](#id-schemes).
 - It turns each binding decision into a decision record.
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
-- It orders the **slice map** so that something the owner can use and demo comes early.
+- It orders the **slice map** so that something the owner can use and demo comes early, and fills in which slices each one needs. See [the slice map](#the-slice-map).
 
 **shape** starts each **slice**.
-- It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number.
+- It picks the slice, and stops if a slice it needs is not done yet. See [the slice map](#the-slice-map).
+- It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number. If one of the brief's open questions now has to be answered first, it asks the owner before drafting anything.
 - It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
 - It asks the owner for two or three cases of their own, then drafts the **behaviour sheet** from the research or the idea.
 - It lists the decisions only the owner can make.
@@ -88,6 +89,31 @@ setup → frame → ★ FRAME: owner approves the project brief
 - It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
 - It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
+- It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done".
+
+### The slice map
+
+The slice map is the table of slices in the project brief. Its rows are in build order.
+
+- **A slice's number is its ID, not its place in the order.** A new slice takes the next number that was never used, wherever its row goes. A skipped slice keeps its number, and a number is never used again for another slice.
+- **Needs** lists the numbers of the slices a slice depends on, or "none". In the bookshop, refunds need checkout, because there is nothing to refund until someone can pay. `frame` fills it in, and `shape` updates it when a slice is split or added.
+- **Status** is one of five:
+
+| Status | Means |
+|---|---|
+| Planned | Not started. |
+| In progress | `shape` has started it, and it is not closed yet. |
+| Done | The owner accepted it, and it is closed. |
+| Deferred | Put off. The row gives the date and the reason in one line. It goes back to "Planned" when the owner takes it up again. |
+| Dropped | Will not be built. The row gives the date and the reason in one line. |
+
+Only the owner defers or drops a slice. A slice that needs a deferred or dropped one cannot start as it stands, because what it needs is not done.
+
+When `shape` picks a slice and something it needs is not done, it stops and offers the owner three choices, with a recommendation:
+
+1. **Do the needed slice first.**
+2. **Build the minimum part here.** This slice builds only as much of the needed slice as it depends on, and lists that part under "Owns" in its slice doc. When the later slice arrives, it marks that part "Changed by", as for any other [change to an earlier slice](#keeping-slice-docs-current).
+3. **Plan again.** Split or reorder the slices, and update the slice map.
 
 ### Branches and merges
 

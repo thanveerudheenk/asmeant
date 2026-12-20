@@ -28,7 +28,7 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
 5. **Commit, push and open the slice pull request** from the slice branch into the base branch. Its description says "Closes #{slice issue}", what changed for users, and links to the acceptance pack and the slice doc. Ask the owner to merge it.
 
-6. **After the merge.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Then offer `asmeant-shape` for the next slice on the slice map.
+6. **After the merge.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Then offer `asmeant-shape` for the next slice: name the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned" and whose "Needs" are all "Done". If every "Planned" slice still needs something, say what each one waits for, and ask the owner which to do. If none is left, say so, and point to the launch gate.
 
 ## Stop and ask
 

@@ -11,14 +11,20 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 
 - Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `asmeant-frame`.
 - Number rules and decisions as the "ID scheme" line of the brief says. With no such line, use the defaults: R1, R2… for rules, D1, D2… for this slice's decisions and 001, 002… for decision records. R, D and D# below stand for whichever applies. See [ID schemes](../../method/asmeant.md#id-schemes).
-- Pick the slice: the first "Planned" row of the slice map, or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
+- Pick the slice: the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned" and whose "Needs" are all "Done", or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
+- **Check what it needs.** If a slice in its "Needs" is not "Done", stop, and offer the owner three choices, with a recommendation and a reason:
+  1. do the needed slice first;
+  2. build here the minimum part this slice needs, and list that part under "Owns". The later slice marks it "Changed by" when it arrives;
+  3. plan again: split or reorder the slices, and update the slice map.
+
+  After 2 or 3, update "Needs" on the slice map to match. If the choice changes which slice comes next, pick again.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
 
 ## Steps
 
 1. **Ask for the owner's cases first.** Before you draft anything, ask the owner for two or three cases in their own words. Do not suggest any. Wait for them, and write them down as given.
 
-2. **Gather what the slice inherits.** Read the brief's rules, scope, decisions and open questions that touch this slice, and the decision records it names. On an existing codebase, read the code the slice will touch. Research what the slice depends on that the brief does not answer.
+2. **Gather what the slice inherits.** Read the brief's rules, scope, decisions and open questions that touch this slice, and the decision records it names. If this slice now needs one of the open questions answered first, ask the owner before you draft anything. Write the answer where it belongs in the brief, and take the question off "Open questions". On an existing codebase, read the code the slice will touch. Research what the slice depends on that the brief does not answer.
 
 3. **Check for overlap.** List the screens, routes, data and rules the slice is likely to touch. Search the slice docs in `paths.slices` for each one, and read every slice doc whose "Owns" list overlaps. Note each of their decisions or contract lines the new slice would change.
 
@@ -48,4 +54,4 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
 - An owner's case or answer contradicts a numbered rule or an approved decision: show both, and ask which stands.
 - The slice needs a business decision that you cannot recommend an answer for: ask the owner before drafting further.
 - The fresh reviewer still finds a mismatch after two rounds: show the owner the mismatch, with a recommended fix.
-- The slice looks too big to try out as a whole: recommend splitting it, and update the slice map if the owner agrees.
+- The slice looks too big to try out as a whole: recommend splitting it. If the owner agrees, update the slice map: each new slice takes the next number never used, its row goes where it belongs in the build order, and "Needs" is right for every slice the split touches.

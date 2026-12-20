@@ -4,7 +4,7 @@ Approved at Frame: not yet
 Last verified: not yet
 ID scheme: {how this project already numbers its rules and decisions, for example "rules are INV-1, INV-2…; decision records are ADR-NNN"}
 
-> How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule and marks its slice "In progress" on the slice map, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+> How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule, marks its slice "In progress" on the slice map and updates the map when a slice is split or added, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
 >
 > "ID scheme" is for an existing project that already numbers its always-true rules or its decisions. It keeps that numbering here and everywhere else, and this line is the one place that says so. On any other project, delete the line: rules are then R1, R2…, a slice's decisions D1, D2… and decision records 001, 002….
 
@@ -63,15 +63,20 @@ ID scheme: {how this project already numbers its rules and decisions, for exampl
 
 ## Slice map
 
-> What goes here: the slices in build order, each with what the owner can try once it is done. Put something usable and demoable early. `close` marks each slice done.
+> What goes here: the slices in build order, each with what the owner can try once it is done, and the slices it needs. Put something usable and demoable early.
+>
+> - **Number:** an ID, not a place in the order. A new slice takes the next number never used, and its row goes wherever it belongs. A skipped slice keeps its number, and no number is used twice.
+> - **Needs:** the numbers of the slices this one depends on, or "none".
+> - **Status:** Planned, In progress, Done, Deferred or Dropped. `shape` marks a slice "In progress" and `close` marks it "Done". Deferred and Dropped are the owner's choice, each with the date and a one-line reason.
 >
 > Example:
 >
-> | Slice | What the owner can try | Status |
-> |---|---|---|
-> | 01 Catalogue | Browse and search books, and see what is in stock | Done |
-> | 02 Checkout | Put books in a basket and pay | In progress |
-> | 03 Staff orders | See new orders, mark them as sent, issue a refund | Planned |
+> | Slice | What the owner can try | Needs | Status |
+> |---|---|---|---|
+> | 01 Catalogue | Browse and search books, and see what is in stock | none | Done |
+> | 02 Checkout | Put books in a basket and pay | 01 | In progress |
+> | 04 Gift cards | Buy a gift card and spend it on a book | 02 | Deferred {YYYY-MM-DD}: the owner wants to see a month of sales first |
+> | 03 Staff orders | See new orders, mark them as sent, issue a refund | 02 | Planned |
 
 ## Launch gate seed
 

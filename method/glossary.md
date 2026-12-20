@@ -70,6 +70,10 @@ The checklist of everything that must be done before the project goes public. Th
 
 The agent session the owner talks to. It runs the skills, writes the docs and task cards, starts executors and fresh reviewers, merges task-card pull requests into the slice branch, and keeps the slice issue current.
 
+## Needs
+
+The column of the slice map that lists the slices a slice depends on, by number. A slice starts only when every slice it needs is done, unless the owner chooses another way. In a bookshop, the refunds slice needs the checkout slice.
+
 ## Project brief
 
 The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. The `asmeant-frame` skill writes it once, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
@@ -104,7 +108,7 @@ The one GitHub issue for each slice. It holds a checklist of the slice's task ca
 
 ## Slice map
 
-The list of slices in the project brief, in build order, each with what the owner can try once it is done and its status: Planned, In progress or Done.
+The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
 
 ## Task card
 
