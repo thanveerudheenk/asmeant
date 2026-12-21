@@ -258,6 +258,26 @@ describe('a project with no real users', () => {
     assert.ok(gate > merge, 'close should add to the launch gate only after the merge');
   });
 
+  it('has frame switch to real users only when nothing is open, and close and fix wait for its pull request', () => {
+    const frame = read('../skills/asmeant-frame/SKILL.md');
+    const later = frame.slice(frame.indexOf('## When real users come later'));
+    const check = later.search(/^1\. \*\*Check that nothing is open\*\*/m);
+    const change = later.search(/^\d+\. \*\*Change the line, and open the pull request at once\.\*\*/m);
+    assert.ok(check >= 0, 'frame should first check that nothing is open');
+    assert.ok(change > check, 'frame should change the line only after that check');
+    assert.match(later, /closed but the owner has not merged counts/);
+    assert.match(later, /on the base branch onto the launch gate/);
+    assert.doesNotMatch(later, /before any other pull request/);
+    const fix = read('../skills/asmeant-fix/SKILL.md');
+    const fixMerge = fix.indexOf('Merge the latest base branch into the fix branch, and read the brief there');
+    assert.ok(fixMerge >= 0 && fix.indexOf('Launch gate seed') > fixMerge,
+      'fix should read "Real users" after merging the base branch in, just before its pull request opens');
+    for (const file of ['../skills/asmeant-close/SKILL.md', '../skills/asmeant-fix/SKILL.md']) {
+      assert.match(read(file), /[Aa] pull request from `asmeant\/setup` that changes (the line|it) to yes is open(:\*\*|,) stop/,
+        `${file} should wait while frame's pull request is open`);
+    }
+  });
+
   it('leaves the launch gate to frame: setup no longer creates it from the template', () => {
     assert.ok(!read('../skills/asmeant-setup/SKILL.md').includes('templates/launch-gate.md'));
     assert.ok(read('../skills/asmeant-frame/SKILL.md').includes('templates/launch-gate.md'));

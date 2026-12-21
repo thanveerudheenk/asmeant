@@ -308,6 +308,7 @@ The owner already approved what the software should do, so there is no checkpoin
 - If it touches a Core path, it carries the [Core protections](#core-protections).
 - The pull request goes to the base branch, and the owner merges it.
 - It changes no slice doc, except to fix the path of a file that moved.
+- A note that must be dealt with before launch goes on the [launch gate](#launch-gate), or, with "Real users: no", into the brief's launch gate seed. While `frame`'s pull request that switches to real users is open, `fix` waits for it.
 
 A change that grows past about 600 lines, or that would change behaviour, is not a fix. It stops, and goes through an open slice as an amendment, or onto the slice map as a new slice.
 
@@ -409,7 +410,7 @@ The launch gate is one checklist of everything that must be done before launch. 
 
 - **Yes:** `frame` creates the launch gate, with the outside review of Core as its first line, and adds the items from the brief's launch gate seed. `close` adds every "before launch" item a slice turns up, and `fix` adds any that a fix turns up.
 - **No:** there is no launch gate file. Anything that would have gone on it is marked "before real users" and stays where it was found: in the brief's launch gate seed, or in a slice doc's remaining risks. A fix has no slice doc, so what it turns up goes in the brief's launch gate seed.
-- **No, then yes:** when the owner wants real users, they run `frame` again. It changes the line to yes and opens its pull request at once, so that `close` and `fix` wait for it. Then it creates the launch gate with the outside review of Core first, and copies onto it every item marked "before real users" in the brief and the slice docs, including those of slices that are closed but not yet merged, and of open fixes. A slice still being built adds its own items when it closes: `close` merges the base branch in first, so it sees the new line. The owner merges `frame`'s pull request before any other, so that no slice closes while the line still reads no on the base branch.
+- **No, then yes:** when the owner wants real users, they run `frame` again. It switches only when nothing is open: no slice, counting one that is closed but not yet merged, and no fix pull request. Otherwise it names what to finish or merge first, and stops. This happens at most once in a project, so waiting costs little. Then `frame` changes the line to yes and opens its pull request at once, as a draft until the gate is on it, and `close` and `fix` wait while it is open. It creates the launch gate with the outside review of Core first, and copies onto it every item marked "before real users" in the brief and the slice docs on the base branch, which holds them all, since nothing was open. A slice that starts while the pull request is open adds its own items when it closes: `close` merges the base branch in first, so it sees the new line.
 - **Yes, then no:** once a project has a launch gate, it keeps it. `frame` does not turn the answer back to no.
 
 `setup` does not create the launch gate, because it runs before `frame` asks the question. One skill, `frame`, creates the gate, whether at Frame or when real users come later.

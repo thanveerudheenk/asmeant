@@ -154,7 +154,7 @@ Three of these docs are close to ones you may already know by another name:
 |---|---|---|
 | Project brief | A short PRD plus a roadmap | Problem, users, scope, rules, constraints, slice map |
 | Slice doc (behaviour sheet and contract) | A spec, `spec.md`, `requirements.md` | The exact behaviour of one slice |
-| Task card | `tasks.md` | One unit of build work |
+| Task card | `tasks.md` | One unit of agent work |
 
 A team that prefers other file names can change where the docs live under `paths` in `asmeant.json`, such as `PRD.md` for the brief or `specs/` for the slice docs. The brief's file name and the folders can change; the files inside the folders keep Asmeant's names, such as `02-checkout.md`.
 

@@ -108,7 +108,7 @@ The day the project first reaches real users. Making the code public, as open so
 
 ## Launch gate
 
-The checklist of everything that must be done before launch. Every project has one unless its brief says "Real users: no". The `asmeant-frame` skill creates it, with the outside review of Core as its first line, and adds the items from the launch gate seed; slices add to it as they close, and so can a fix. With "Real users: no" there is no launch gate file: what would go on it is marked "before real users" in the brief and the slice docs. When the owner wants real users, they run `asmeant-frame` again, which changes the line to yes and copies it all onto a new gate. Once a project has a launch gate, it keeps it.
+The checklist of everything that must be done before launch. Every project has one unless its brief says "Real users: no". The `asmeant-frame` skill creates it, with the outside review of Core as its first line, and adds the items from the launch gate seed; slices add to it as they close, and so can a fix. With "Real users: no" there is no launch gate file: what would go on it is marked "before real users" in the brief and the slice docs. When the owner wants real users, they run `asmeant-frame` again: once no slice and no fix pull request is open, it changes the line to yes and copies it all onto a new gate. Once a project has a launch gate, it keeps it.
 
 ## Launch gate seed
 
@@ -148,7 +148,7 @@ Files agents may not edit without the owner's say-so, such as `asmeant.json` or 
 
 ## Real users
 
-The line of the project brief that says whether the project is for real users ("yes") or just for the owner to try out ("no"). The `asmeant-frame` skill asks, in the words "Is this for real users, or just for you to try out?". With "yes", or with no such line, the project has a launch gate. With "no", it has none, and anything that must be done before launch is marked "before real users" instead. When the owner wants real users, they run `asmeant-frame` again, which changes the line to yes and creates the gate.
+The line of the project brief that says whether the project is for real users ("yes") or just for the owner to try out ("no"). The `asmeant-frame` skill asks, in the words "Is this for real users, or just for you to try out?". With "yes", or with no such line, the project has a launch gate. With "no", it has none, and anything that must be done before launch is marked "before real users" instead. When the owner wants real users, they run `asmeant-frame` again: once no slice and no fix pull request is open, it changes the line to yes and creates the gate.
 
 ## Refactor
 
