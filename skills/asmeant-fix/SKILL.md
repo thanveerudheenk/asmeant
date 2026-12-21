@@ -11,7 +11,7 @@ Makes one small change outside any slice. The method explains why: [work outside
 
 ## Before you start
 
-- Read `asmeant.json`, and the brief at `paths.brief` on the base branch. If `asmeant.json` is missing, stop and offer `asmeant-setup`. If `verifyCommand` or `corePaths` still reads `set later by asmeant-frame`, stop and offer `asmeant-frame`.
+- Read `asmeant.json`, and the brief at `paths.brief` on the base branch. If `asmeant.json` is missing, stop and offer `asmeant-setup`. If the brief has no "Approved at Frame" date, stop and offer `asmeant-frame`: fix runs only after Frame. If `verifyCommand` or `corePaths` still reads `set later by asmeant-frame`, stop and offer `asmeant-frame`.
 - Check that the repo is on GitHub and that you can create pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Find the open slices. The base branch does not show them, so look for open slice issues, and for `slice/*` branches whose slice is not "Done" on the slice map.
 - Read every slice doc in `paths.slices` whose "Owns" list covers the code you would change, on the base branch and on each open slice's branch.

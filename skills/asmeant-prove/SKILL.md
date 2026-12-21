@@ -9,8 +9,8 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 ## Before you start
 
-- Read `asmeant.json`, the slice doc, the slice issue and the task cards in `paths.taskCards/NN-topic/`.
-- If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
+- Read `asmeant.json` and the slice doc. If it says "Kind: research slice", follow [a research slice](#a-research-slice) below, which has no task cards and may have no slice issue yet.
+- Read the slice issue and the task cards in `paths.taskCards/NN-topic/`. If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Pull the latest slice branch `slice/NN-topic`, if it has been pushed, and work on it.
 
@@ -18,7 +18,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 1. **Run the verify command.** It must exit 0. If it fails, stop: that is work for `asmeant-build`.
 
-2. **Run every scenario check**, from every task card's "Scenario checks" table; a spike or a refactor has none. Every B and N row of the behaviour sheet, as amended, must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card, written and reviewed as `plan` does and added to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
+2. **Run every scenario check**, from every task card's "Scenario checks" table; a spike or a refactor has none. Every B and N row of the behaviour sheet, as amended, must have run. A run passes only when its output shows the tests its expected result names, or that many tests, passing. A run that matches no test is a failure, even if the test runner reports a pass. Write down, for each row, the scenario, what was expected, the tests that ran, and what actually happened. A failed row needs a new or changed task card: run `asmeant-plan` for it, which writes and reviews it and adds it to the slice doc's task-card list and the issue's checklist; then `asmeant-build` builds it. The slice is not offered for Accept until every row passes.
 
 3. **Review the security of the whole slice.** Some holes appear only when task cards are put together. Give a fresh agent that wrote none of the code the slice doc's contract, with its Security part, the whole slice diff (`git diff {base branch}...slice/NN-topic`), and the review rules: the files under `reviewRules` in `asmeant.json`, or the security half of [the default checklist](../../templates/review-checklist.md) if there are none or they say nothing about security. If your tool has a security review command of its own (in Claude Code, `/security-review`), run it as part of this. Each finding is "blocking" or "note", as in `asmeant-build`.
    - **Blocking:** write a task card for it, as for a failed row in step 2, and start again at step 1 once it is built. If you recommend leaving it instead, ask the owner.
@@ -33,14 +33,14 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 7. **Accept checkpoint.** Tell the owner the pack is ready, and wait. Never mark the checkpoint passed for the owner. If they ask "why?" about any technical choice, answer in plain words, with the trade-off.
    - On Accept: write "{date}: accepted" on the issue's Accept line, then offer `asmeant-close`.
-   - On rejection: write the date and the owner's reasons on the Accept line, one line per round. Turn each reason into new or changed task cards, written and reviewed as `plan` does, and add them to the slice doc's task-card list and the issue's checklist. Then run `asmeant-build`, and `asmeant-prove` again.
+   - On rejection: write the date and the owner's reasons on the Accept line, one line per round. Run `asmeant-plan` to turn each reason into new or changed task cards. Then run `asmeant-build`, and `asmeant-prove` again.
 
 ## A research slice
 
 If the slice doc says "Kind: research slice", there is no code to prove. See [research](../../method/asmeant.md#research). Check GitHub and pull the slice branch as above, then, in place of steps 1 to 6:
 
 1. If any question in the slice doc has no answer, stop and offer `asmeant-shape`.
-2. Push the slice branch. If the slice doc's "Slice issue" line has no number, open the slice issue from [the template](../../templates/slice-issue.md), with "None: research slice" under "Task cards", and put its number in the slice doc.
+2. Push the slice branch. If the slice doc's "Slice issue" line has no number, open the slice issue from [the template](../../templates/slice-issue.md), with the Approve line copied from the slice doc's "Approved" line and "None: research slice" under "Task cards", and put its number in the slice doc.
 3. Update "Remaining risks" with what is still a guess and what would settle it. Commit, push, and note the commit hash.
 4. Post the acceptance pack. "Answers" takes the place of the scenario report, the security review and the demo: each question, its answer, how sure it is, and a link to the research note at that commit.
 

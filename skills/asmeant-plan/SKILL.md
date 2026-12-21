@@ -59,7 +59,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 Do this when the approved behaviour sheet or contract has to change, whichever skill found it. The method explains why: [amending a slice](../../method/asmeant.md#amending-a-slice-after-approve).
 
 1. **Ask the owner** on the slice issue, or directly if the issue is not open yet: what has to change, why, and a recommended change. Change nothing in the sheet or the contract until they say yes.
-2. **Record it** in the slice doc as a new decision, with the next number in the ID scheme. Write a decision record too if later slices must follow it.
+2. **Record it** in the slice doc as a new decision, with the next number in the ID scheme. Write a decision record too, with status "accepted {today}", if later slices must follow it.
 3. **Change the behaviour sheet and the contract** to match. A changed row keeps its ID, a new row takes the next one, and a row that no longer applies is marked "Dropped, D#". A new or changed operation also changes the contract's Security part.
 4. **Add the line** "Amended: {today}, D#, {the change in one line}" under "Approved:" in the slice doc, below any earlier one, and copy it to the Approve line of the slice issue if the issue is open.
 5. **Mark earlier slice docs.** If the change alters a line of one, add "Changed by slice NN, D#" to the end of that line, as `asmeant-shape` does.

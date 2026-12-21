@@ -98,6 +98,10 @@ With Learning on, the section of a slice doc that explains what was built: how a
 
 How a project numbers its always-true rules and its decisions, so that tests and docs can cite them. The defaults, for a new project, are R1, R2… for rules, D1, D2… for a slice's decisions and 001, 002… for decision records. An existing project keeps the numbering it already has, such as INV-1, INV-2… for rules and ADR-NNN for decision records. The "ID scheme" line of the project brief is the one place that says so; with no such line, the defaults apply.
 
+## Last verified
+
+A line near the top of the project brief and of each slice doc, giving the date the doc was last checked against the code. A slice doc's line reads "not yet, slice open" until `asmeant-close` stamps it. Each later slice that marks a line in it "Changed by" updates the date when it closes.
+
 ## Launch gate
 
 The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, slices add to it as they close, and so can a fix.

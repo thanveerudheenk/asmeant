@@ -78,7 +78,7 @@
           "default": "docs/slices"
         },
         "research": {
-          "description": "The folder of research notes, each named NN-topic.md after the slice it was written for. The first note creates it.",
+          "description": "The folder of research notes, each named NN-topic.md, where NN is the number of the slice it was written for and the topic is what was researched. The first note creates it.",
           "type": "string",
           "minLength": 1,
           "default": "docs/research"
