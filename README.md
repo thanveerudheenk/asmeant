@@ -127,7 +127,7 @@ Until `asmeant.json` is gone, the guard hook may have Claude Code ask you before
 - **The `@AGENTS.md` line in `CLAUDE.md`.** It makes Claude Code read `AGENTS.md`, which is still worth doing. Remove it only if setup added it (`git log -p -- CLAUDE.md` shows when it came in) and the owner no longer wants it.
 - **Branch protection on the base branch.** It keeps every change going through a pull request, which is worth having without Asmeant.
 
-Removing Asmeant costs no history: Asmeant keeps everything in plain files the project owns, and only the config, the `AGENTS.md` section and the task cards of open slices belong to Asmeant itself.
+Removing Asmeant costs no history: Asmeant keeps everything in plain files the project owns, and only the config, the `AGENTS.md` section, the task cards of open slices and, if the project added them, the plugin entries in `.claude/settings.json` belong to Asmeant itself.
 
 ## The method
 
