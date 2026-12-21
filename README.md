@@ -52,6 +52,65 @@ Copy the skills, with the method, templates and schema beside them, into the pro
 
 Any tool that reads Agent Skills can run the skills. [Adapters](adapters/README.md) says what a page for another tool needs to cover.
 
+## Uninstall
+
+Removing Asmeant has two parts: removing the tool from your agent, and removing Asmeant from a project. You can do one without the other.
+
+### Remove the tool
+
+**Claude Code.** Uninstall the plugin:
+
+```text
+/plugin uninstall asmeant@asmeant
+```
+
+Then, if you also want Claude Code to stop checking the Asmeant repository for updates, remove it as a marketplace:
+
+```text
+/plugin marketplace remove asmeant
+```
+
+**Keep the plugin, but turn it off in one project.** Add this to the project's `.claude/settings.json`. If the file already exists, add the `enabledPlugins` entry to what is there; do not replace the file.
+
+```json
+{
+  "enabledPlugins": {
+    "asmeant@asmeant": false
+  }
+}
+```
+
+The plugin stays on in your other projects. `.claude/settings.json` is usually committed, so this turns the plugin off for everyone who works in the project. To turn it off for yourself only, put the same entry in `.claude/settings.local.json` instead, which is meant to stay out of git.
+
+**Codex.** See [Removing Asmeant](adapters/codex.md#removing-asmeant) in the Codex page.
+
+### Remove Asmeant from a project
+
+Removing the tool leaves the project's files as they are. To take Asmeant out of the project too, make a branch from the base branch, such as `chore/remove-asmeant`, make the changes below on it, and open one pull request that the owner merges. The [glossary](method/glossary.md) explains any term you do not know.
+
+**1. Finish or abandon any open slice first.** A slice is one feature being built. The slice map in the project brief (`docs/project.md` by default) lists every slice with its status, and each slice in progress has a slice issue: the GitHub issue that tracks it. For each slice in progress, choose one:
+
+- **Finish it:** take it through Accept and close as usual, and have the owner merge its pull request into the base branch.
+- **Abandon it:** close its slice issue, mark it "Dropped" on the slice map with the date and a one-line reason, and delete its branches, on GitHub and in your local copy: the slice branch (`slice/…`) and its task branches (`task/…`). Deleting them throws away any work on them that has not been merged into the base branch, so save anything you want to keep first.
+
+Then, for each open fix branch (`fix/…`), have the owner merge its pull request or close it, and delete the branch.
+
+**2. Remove these**, in this order:
+
+- **The task-card folder**, if it exists. It is `tasks/`, unless `paths.taskCards` in `asmeant.json` names another folder, so look before you delete `asmeant.json`. It only holds the task cards of open slices, so once step 1 is done nothing in it is needed.
+- **The Asmeant section of `AGENTS.md`.** Delete everything from the line `<!-- asmeant:start -->` to the line `<!-- asmeant:end -->`, both marker lines included. Leave the rest of the file as it is.
+- **`asmeant.json`**, at the project root. The guard hook only acts in a project that has this file, so it goes silent at once on this branch, even while the plugin is still installed, and everywhere else once the pull request is merged.
+
+Until `asmeant.json` is gone, the guard hook may have Claude Code ask you before one of these edits or commands, if it matches `protectedPaths` or `gatedCommands` in that file. That is expected: say yes. The hook only asks, and never blocks.
+
+**3. Keep these:**
+
+- **The project brief, decision records, slice docs, research notes and launch gate.** By default they are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/` and `docs/launch-gate.md`. They are the project's own docs: what each feature does, why each decision was made, and what must happen before launch. None of them needs Asmeant to stay useful. The only edit worth making, and it is optional, is to the lines that tell the reader to run an Asmeant skill, such as a note that `asmeant-close` keeps a file current: delete them or say who does it now.
+- **The `@AGENTS.md` line in `CLAUDE.md`.** It makes Claude Code read `AGENTS.md`, which is still worth doing. Remove it only if setup added it (`git log -p -- CLAUDE.md` shows when it came in) and the owner no longer wants it.
+- **Branch protection on the base branch.** It keeps every change going through a pull request, which is worth having without Asmeant.
+
+Removing Asmeant costs no history: Asmeant keeps everything in plain files the project owns, and only the config, the `AGENTS.md` section and the task cards of open slices belong to Asmeant itself.
+
 ## The method
 
 [The Asmeant method](method/asmeant.md) explains the whole workflow: principles, roles, the loop, the checkpoints, learning, task cards, work outside the slice, Core protections, reviews, docs by lifetime, the launch gate, and when to stop and hand back. The [glossary](method/glossary.md) defines its terms.

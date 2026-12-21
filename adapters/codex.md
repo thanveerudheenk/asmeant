@@ -63,3 +63,43 @@ The guard hook is part of the Claude Code plugin, and it does not run in Codex. 
 Codex has hooks of its own, but they cannot yet ask the user, only block, so the guard is not ported to them.
 
 Even in Claude Code the hook is only a safety net ([configuration](../method/asmeant.md#configuration)). In Codex, branch protection on the base branch is the only thing that stops a push to it, so turn it on. `$asmeant-setup` asks you to. GitHub Free has no branch protection on private repositories, so on a free private repository nothing stops a push to the base branch except the written rules: check what agents push.
+
+## Removing Asmeant
+
+This takes the Asmeant skills out of Codex. Do it wherever you copied them: in the project's `.agents/` folder, in the `.agents/` folder in your home folder, or both.
+
+1. **Delete the Asmeant skill folders.** They are the folders in `.agents/skills/` whose names start with `asmeant-`. That folder may hold other skills too, so delete only the `asmeant-*` folders, never the whole `.agents/skills/` folder. With the project as the current folder:
+
+   ```sh
+   # macOS, Linux, or Git Bash on Windows
+   rm -rf .agents/skills/asmeant-*
+   ```
+
+   ```powershell
+   # PowerShell
+   Remove-Item -Recurse -Force .agents\skills\asmeant-*
+   ```
+
+   For the copy in your home folder, put `~/` in front of each path: `~/.agents/skills/asmeant-*`.
+
+2. **Delete `.agents/method`, `.agents/templates` and `.agents/schema`, but only if nothing else uses them.** Asmeant put them there, but something else could use them too: another skill, or a file in the project. After step 1, search the rest of `.agents/` and the project for `method/`, `templates/` and `schema/`. If anything outside these three folders still points at them, or you are not sure, keep them. Otherwise:
+
+   ```sh
+   # macOS, Linux, or Git Bash on Windows
+   rm -rf .agents/method .agents/templates .agents/schema
+   ```
+
+   ```powershell
+   # PowerShell
+   Remove-Item -Recurse -Force .agents\method, .agents\templates, .agents\schema
+   ```
+
+   For the copy in your home folder, put `~/` in front of each path, as in step 1.
+
+3. **Remove the entries you added to `~/.codex/config.toml`** to turn off a duplicate Asmeant copy, as in [Skills that share a name](#skills-that-share-a-name). They are the `[[skills.config]]` entries whose `path` points to an `asmeant-*` skill.
+
+4. **Restart Codex** and run `/skills` to check that no `asmeant-` skill is left.
+
+If the copy was committed in the project, make these deletions in the same pull request as the project steps below.
+
+To take Asmeant out of the project itself, follow [Remove Asmeant from a project](../README.md#remove-asmeant-from-a-project) in the README. Those steps are the same in Codex and Claude Code.
