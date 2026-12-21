@@ -11,6 +11,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 ## Before you start
 
+- If two slices are open and the owner has not said which one this is for, ask. Work in that slice's own worktree or clone, never in a checkout another session is using. See [two slices at once](../../method/asmeant.md#two-slices-at-once).
 - Read `asmeant.json`, the slice issue's task-card checklist, and the task-card folder `paths.taskCards/NN-topic/`.
 - If the slice doc says "Kind: research slice", stop: there is nothing to build. Offer `asmeant-prove`.
 - If there is no slice issue or no task cards, stop and offer `asmeant-plan`.
@@ -61,7 +62,7 @@ When an executor or a reviewer finds a problem that is not part of the task card
   - It is not: `asmeant-fix`, later or alongside this slice.
 - **A change to how earlier work behaves.**
   - This slice needs it: [amend this slice](../asmeant-plan/SKILL.md#amending-an-approved-slice).
-  - It does not: add a new slice to the slice map, with the next number never used. Never slip it into this slice.
+  - It does not: add a new slice to the slice map, with the next number not used on the base branch or on another open slice's branch. Never slip it into this slice.
 - **A refactor:** better code, same behaviour.
   - This slice needs it: `asmeant-plan` adds a task card of kind "refactor" to this slice.
   - It does not: `asmeant-fix`, later.

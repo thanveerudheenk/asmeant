@@ -1,26 +1,30 @@
 ---
 name: asmeant-shape
-description: Starts the next slice of an Asmeant project. Collects the owner's own cases, researches what the brief does not answer, checks earlier slice docs that overlap, drafts the behaviour sheet and contract, has a fresh reviewer check one against the other, and takes them to the owner at the Approve checkpoint. Use when the owner wants to start a slice and the project brief is approved. Does not write task cards; plan does that after Approve.
+description: Starts the next slice of an Asmeant project. Collects the owner's own cases, researches what the brief does not answer, checks earlier slice docs that overlap, drafts the behaviour sheet and contract, checks that it owns nothing an open slice owns, has a fresh reviewer check one against the other, and takes them to the owner at the Approve checkpoint. Use when the owner wants to start a slice and the project brief is approved. Does not write task cards; plan does that after Approve.
 ---
 
 # asmeant-shape
 
-Starts a slice and takes it to the owner at Approve. The method explains why: [shape](../../method/asmeant.md#the-loop), [the Approve checkpoint](../../method/asmeant.md#approve-checkpoint-1) and [keeping slice docs current](../../method/asmeant.md#keeping-slice-docs-current). Links in this file are relative to it.
+Starts a slice and takes it to the owner at Approve. The method explains why: [shape](../../method/asmeant.md#the-loop), [two slices at once](../../method/asmeant.md#two-slices-at-once), [the Approve checkpoint](../../method/asmeant.md#approve-checkpoint-1) and [keeping slice docs current](../../method/asmeant.md#keeping-slice-docs-current). Links in this file are relative to it.
 
 ## Before you start
 
 - Read `asmeant.json` and the brief at `paths.brief` on the base branch. If the brief there has no "Approved at Frame" date, stop. If it is approved on `asmeant/setup` but not yet merged, ask the owner to merge that branch first; otherwise offer `asmeant-frame`.
 - Number rules and decisions as the "ID scheme" line of the brief says. With no such line, use the defaults: R1, R2… for rules, D1, D2… for this slice's decisions and 001, 002… for decision records. R, D and D# below stand for whichever applies. See [ID schemes](../../method/asmeant.md#id-schemes).
-- **Find the slices that are already open.** The base branch does not show them: "In progress" is written on a slice's own branch. Look for `slice/*` branches, local and pushed, whose slice is not "Done" on the slice map. Do not pick a slice that is already open; carry on with it instead.
-- Pick the slice: the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned" and whose "Needs" are all "Done", or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
-- **Check what it needs.** If a slice in its "Needs" is not "Done", stop, and offer the owner three choices, with a recommendation and a reason:
+- **Find the slices that are already open.** The base branch does not show them: "In progress" is written on a slice's own branch. Look at `slice/*` branches, local and pushed: a slice is open when its `slice/*` branch marks it "In progress" or "Done" and the slice map on the base branch does not yet mark it "Done". Read the base branch's map, not git's record of merged branches, which a squash merge leaves wrong. A slice stays open until the owner merges its slice pull request. At most two slices are open at once. See [two slices at once](../../method/asmeant.md#two-slices-at-once).
+  - **Two are open:** stop. No third slice starts. Offer to carry on with one of them.
+  - **One is open:** ask the owner whether to carry on with it or start a second slice beside it. A second slice must pass two checks: everything it needs is "Done", below, and its "Owns" list shares nothing with the open slice's, at the end of step 5.
+  - Never start a slice that is already open; carry on with it instead.
+- **Numbers are shared with an open slice.** If another slice is open, a new rule, decision record or slice takes the next number not used on the base branch or on that slice's branch.
+- Pick the slice: the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned", is not open on a slice branch, and whose "Needs" are all "Done" on the base branch, or the one the owner names. Confirm it with the owner. Its number `NN` and its topic (short, lower case, words joined by hyphens) follow the slice map.
+- **Check what it needs.** If a slice in its "Needs" is not "Done" on the base branch, stop: a slice that is still open is not done. Offer the owner three choices, with a recommendation and a reason. If the slice it needs is the other open slice, choice 2 does not apply, because that slice owns the part:
   1. do the needed slice first;
   2. build here the minimum part this slice needs, and list that part under "Owns". The later slice marks it "Changed by" when it arrives;
   3. plan again: split or reorder the slices, and update the slice map.
 
   After 3, pick again.
 - Make the slice branch `slice/NN-topic` from the latest base branch. Commit everything below on it.
-- **Bring the slice map up to date** on that branch. After choice 2, take the slice it no longer waits for out of this slice's "Needs". After choice 3, change the rows as agreed. If the owner has deferred or dropped a slice, write the date and their reason in its row; if they take one up again, set it back to "Planned". Only the owner decides these.
+- **Bring the slice map up to date** on that branch. Mark this slice "In progress" at once, and commit, so that other agents see it is open. After choice 2, take the slice it no longer waits for out of this slice's "Needs". After choice 3, change the rows as agreed. If the owner has deferred or dropped a slice, write the date and their reason in its row; if they take one up again, set it back to "Planned". Only the owner decides these.
 - If the slice is marked "(research)" on the slice map, follow the steps as [a research slice](#a-research-slice) changes them.
 
 ## Steps
@@ -45,14 +49,16 @@ Starts a slice and takes it to the owner at Approve. The method explains why: [s
    - **Contract:** "What users can do" in plain words, and the technical part, pointing to the sources of detail. Its **Security** part takes each operation, meaning each route, command or job someone can set off, and says who may call it, what data it reads and writes, and how someone could abuse it. Make each abuse case a must-never-happen row, and name the row beside it. If you would leave one open for now, make it a decision for the owner; if they agree, it goes in "Remaining risks" with that decision's number, not on the sheet. See [the contract's Security part](../../method/asmeant.md#the-contracts-security-part).
    - **Learning:** if the brief says "Learning: on", keep the template's "Learning" line and write the "Options" section. Give two or three real ways to build the slice, each able to meet the whole behaviour sheet; never add a weak one to make the others look good. For each: how it works in plain words, cost, complexity, speed, risks, and what it locks the project into. End with a recommendation. Draft the contract for the option you recommend, and add the choice to "Decisions for the owner". If the brief says off, or has no such line, delete both the line and the section. See [Learning](../../method/asmeant.md#learning).
    - A new always-true rule goes in the brief with the next rule number.
-   - Mark the slice "In progress" on the brief's slice map.
+   - **Check against the open slice,** if another one is open. "Owns" is known only now, so this check comes here, before the fresh review and Approve. Read the open slice's doc on its branch, and compare its "Owns" list with this one. Also compare the lines of earlier slice docs that each slice changes: the ones you noted in step 4, and the open slice's decisions that change an earlier slice. If they share a screen, route, data or rule, or both change the same line, stop, tell the owner what both slices own or change, and let them choose, with a recommendation:
+     - **wait** for the open slice's pull request to merge: commit the draft on this slice's branch and stop. Until then this slice still counts as open. Once the other slice has merged, run `asmeant-shape` again: merge the latest base branch into this slice's branch, do step 4 again, and carry on from step 5;
+     - **change this slice's scope** so the two lists share nothing: redraft "Owns", the behaviour sheet and the contract, and check again.
 
 6. **Fresh review.** Give the slice doc and the brief to a fresh agent that did not draft them. It checks that every expected outcome has a way to happen in the contract, and that nothing in the contract allows a must-never-happen row or breaks a rule. It also checks the Security part: every operation is there, nobody may call one who should not, every abuse case has its row or its decision, and no likely abuse is missing. Fix what it finds, and review again until it passes. Write the date and result on the "Fresh review" line. If you cannot start a fresh agent, ask the owner to open a new session for the review; never review your own draft.
 
 7. **Approve checkpoint.** Show the owner the behaviour sheet and "What users can do", each research note with its recommendation in a sentence or two, and each guess that waits for a spike. Show the technical part only if they ask. Ask each decision for the owner one at a time, with its recommended answer, and write each answer in "Owner's answer" as it comes. Then ask them to approve the behaviour sheet and the summary, or say what to change. If they ask "why?" about any technical choice, answer in plain words, with the trade-off.
    - With Learning on: show them the options before the decisions, and say in one line that they can turn Learning off for this slice. If they choose another option than the one you recommended, redraft the contract for it.
    - The owner may turn Learning on or off for this slice only. Record it on the slice doc's "Learning" line, adding the line back from [the template](../../templates/slice.md) if step 5 deleted it. If they turn it on now, write "Options", then ask again.
-   - On a change: update the sheet and the contract, run the fresh review again if the contract changed, then ask again.
+   - On a change: update the sheet and the contract, run the fresh review again if the contract changed, and the check against the open slice if "Owns" changed, then ask again.
    - On approval, and only then: fill in the "Approved" line with today's date and the result, copy each answer to "Decisions" with today's date, and write a decision record, with status "accepted {today}", for each binding one: a decision that later slices must also follow.
 
    Never mark the checkpoint passed for the owner.

@@ -102,9 +102,17 @@ How a project numbers its always-true rules and its decisions, so that tests and
 
 A line near the top of the project brief and of each slice doc, giving the date the doc was last checked against the code. A slice doc's line reads "not yet, slice open" until `asmeant-close` stamps it. Each later slice that marks a line in it "Changed by" updates the date when it closes.
 
+## Launch
+
+The day the project first reaches real users. Making the code public, as open source, is not a launch.
+
 ## Launch gate
 
-The checklist of everything that must be done before the project goes public. The `asmeant-setup` skill creates it, with the outside review of Core as its first line. The `asmeant-frame` skill adds the first items from the project brief, slices add to it as they close, and so can a fix.
+The checklist of everything that must be done before launch. Every project has one unless its brief says "Real users: no". The `asmeant-frame` skill creates it, with the outside review of Core as its first line, and adds the items from the launch gate seed; slices add to it as they close, and so can a fix. With "Real users: no" there is no launch gate file: what would go on it is marked "before real users" in the brief and the slice docs. When the owner wants real users, they run `asmeant-frame` again, which changes the line to yes and copies it all onto a new gate. Once a project has a launch gate, it keeps it.
+
+## Launch gate seed
+
+The section of the project brief that lists the first things to do before launch, found while framing. With real users, `asmeant-frame` copies each one to the launch gate. With "Real users: no", each one is marked "before real users" and stays in the seed, and a fix adds what it turns up there too, until `asmeant-frame` creates the gate.
 
 ## Lead agent
 
@@ -116,7 +124,7 @@ An optional path for an owner who wants to understand what was built. When it is
 
 ## Needs
 
-The column of the slice map that lists the slices a slice depends on, by number. A slice starts only when every slice it needs is done, unless the owner chooses another way. In a bookshop, the refunds slice needs the checkout slice.
+The column of the slice map that lists the slices a slice depends on, by number. A slice starts only when every slice it needs is done, meaning its slice pull request has merged, unless the owner chooses another way. In a bookshop, the refunds slice needs the checkout slice.
 
 ## Options
 
@@ -124,7 +132,7 @@ With Learning on, the section of a slice doc that sets out two or three real way
 
 ## Outside reviewer
 
-A human who did not build the project, and who reviews the Core code before launch. The owner arranges it, and it is always on the launch gate.
+A human who did not build the project, and who reviews the Core code before launch. The owner arranges it, and it is always the first line of the launch gate.
 
 ## Owner
 
@@ -132,11 +140,15 @@ The one person who decides what is built. The owner passes the three checkpoints
 
 ## Project brief
 
-The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the first launch gate items. It also says whether Learning is on. The `asmeant-frame` skill writes it once, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the launch gate seed. It also says whether Learning is on, and whether the project is for real users. The `asmeant-frame` skill writes it once, and changes its "Real users" line if real users come later, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
 
 ## Protected paths
 
 Files agents may not edit without the owner's say-so, such as `asmeant.json` or the CI workflows. They are listed as glob patterns under `protectedPaths` in `asmeant.json`. In Claude Code the guard hook asks the owner before an edit to one; with other tools agents follow the list as a written rule.
+
+## Real users
+
+The line of the project brief that says whether the project is for real users ("yes") or just for the owner to try out ("no"). The `asmeant-frame` skill asks, in the words "Is this for real users, or just for you to try out?". With "yes", or with no such line, the project has a launch gate. With "no", it has none, and anything that must be done before launch is marked "before real users" instead. When the owner wants real users, they run `asmeant-frame` again, which changes the line to yes and creates the gate.
 
 ## Refactor
 
@@ -144,7 +156,7 @@ A change to how code is laid out that keeps what it does the same. Every existin
 
 ## Remaining risks
 
-The list, in each slice doc, of what is still unproven about the slice, in plain words, including every Core protection a task card skipped and why. The acceptance pack links to it. A risk that must be dealt with before going public also goes on the launch gate.
+The list, in each slice doc, of what is still unproven about the slice, in plain words, including every Core protection a task card skipped and why. The acceptance pack links to it. A risk that must be dealt with before launch is marked "before launch", and goes on the launch gate when the slice closes. If the brief says "Real users: no", it is marked "before real users" instead, and stays here.
 
 ## Research note
 
@@ -168,7 +180,7 @@ One row of the behaviour sheet turned into a check in a task card: the scenario,
 
 ## Slice
 
-One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout.
+One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout. At most two slices are open at once, and only when everything the second one needs is done and their "Owns" lists share nothing. A slice is open from the moment `asmeant-shape` marks it "In progress" until the owner merges its slice pull request.
 
 ## Slice branch
 
@@ -184,7 +196,7 @@ The one GitHub issue for each slice. It holds a checklist of the slice's task ca
 
 ## Slice map
 
-The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
+The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. At most two slices are open at once, and a slice counts as Done only once its slice pull request has merged. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
 
 ## Spike
 

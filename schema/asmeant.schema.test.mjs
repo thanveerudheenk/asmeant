@@ -1,8 +1,10 @@
 // Tests for schema/asmeant.schema.json: every property and items entry has a
 // description, the default paths are the ones method/asmeant.md names, and the
 // "set later by asmeant-frame" state that setup writes on a new project is
-// accepted, with the same words wherever the skills and the method use them, and
-// reviewRules is optional, with a default checklist that exists.
+// accepted, with the same words wherever the skills and the method use them,
+// reviewRules is optional, with a default checklist that exists, and a project
+// with no real users needs no launch gate file, with the same "Real users" words
+// wherever the skills, templates and method use them.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -204,5 +206,60 @@ describe('the "set later" state on a new project', () => {
     ]) {
       assert.ok(read(file).includes(SET_LATER), `${file} should say "${SET_LATER}"`);
     }
+  });
+});
+
+describe('a project with no real users', () => {
+  const QUESTION = 'Is this for real users, or just for you to try out?';
+  const MARK = 'before real users';
+
+  it('needs no launch gate in the config: paths, and so paths.launchGate, are optional', () => {
+    assert.ok(!schema.required.includes('paths'));
+    assert.equal(schema.properties.paths.required, undefined);
+    assert.deepEqual(problems({ verifyCommand: 'npm run verify', corePaths: [] }, schema), []);
+  });
+
+  it('says in the launchGate description that the file exists only with real users', () => {
+    assert.match(schema.properties.paths.properties.launchGate.description, /Real users/);
+  });
+
+  it('asks the question in the same words in the method and in frame', () => {
+    for (const file of ['../method/asmeant.md', '../skills/asmeant-frame/SKILL.md']) {
+      assert.ok(read(file).includes(QUESTION), `${file} should ask "${QUESTION}"`);
+    }
+  });
+
+  it('gives the brief template a "Real users" line, and the bookshop brief "Real users: yes"', () => {
+    assert.match(read('../templates/project.md'), /^Real users: \{yes or no\}$/m);
+    assert.match(read('../examples/bookshop/docs/project.md'), /^Real users: yes$/m);
+  });
+
+  it('uses the same mark in the method and in every skill and template that writes or reads it', () => {
+    for (const file of [
+      '../method/asmeant.md',
+      '../method/glossary.md',
+      '../templates/project.md',
+      '../templates/slice.md',
+      '../templates/agents-md-section.md',
+      '../skills/asmeant-frame/SKILL.md',
+      '../skills/asmeant-prove/SKILL.md',
+      '../skills/asmeant-close/SKILL.md',
+      '../skills/asmeant-fix/SKILL.md',
+    ]) {
+      assert.ok(read(file).includes(MARK), `${file} should say "${MARK}"`);
+    }
+  });
+
+  it('has close merge the base branch in before it reads "Real users" for the launch gate', () => {
+    const close = read('../skills/asmeant-close/SKILL.md');
+    const merge = close.search(/^1\. \*\*Bring the slice branch up to date\.\*\*/m);
+    const gate = close.search(/^\d+\. \*\*Add to the launch gate/m);
+    assert.ok(merge >= 0, 'close step 1 should bring the slice branch up to date');
+    assert.ok(gate > merge, 'close should add to the launch gate only after the merge');
+  });
+
+  it('leaves the launch gate to frame: setup no longer creates it from the template', () => {
+    assert.ok(!read('../skills/asmeant-setup/SKILL.md').includes('templates/launch-gate.md'));
+    assert.ok(read('../skills/asmeant-frame/SKILL.md').includes('templates/launch-gate.md'));
   });
 });

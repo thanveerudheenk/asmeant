@@ -45,7 +45,7 @@
 > | Finding | Kind | What was done |
 > |---|---|---|
 > | Anyone with the link to an order confirmation could see the customer's address | Blocking | Fixed in task card 04: the page shows only the titles and the total |
-> | Nothing limits how often one visitor can start a checkout | Note | Not fixed: in the remaining risks, and on the launch gate at close |
+> | Nothing limits how often one visitor can start a checkout | Note | Not fixed: in the remaining risks, marked "before launch", so it goes on the launch gate at close |
 
 ## Try it yourself
 

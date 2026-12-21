@@ -90,7 +90,7 @@
           "default": "tasks"
         },
         "launchGate": {
-          "description": "The launch gate checklist file.",
+          "description": "The launch gate checklist file. Only a project whose brief says \"Real users: yes\", or has no such line, has one: frame creates it. With \"Real users: no\" the file does not exist, and nothing needs it to.",
           "type": "string",
           "minLength": 1,
           "default": "docs/launch-gate.md"

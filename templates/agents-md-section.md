@@ -38,8 +38,10 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - After Approve, only the owner can change the behaviour sheet or the contract. Ask on the slice issue. If they agree, record the change as a new decision, add an "Amended: {date}, D#, {change}" line under "Approved:" in the slice doc, and have `asmeant-plan` rewrite or add task cards.
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.
 - A slice's number is its ID, not its place in the order, and is never used twice. A slice starts only when every slice in its "Needs" on the slice map is Done, unless the owner chooses another way. Only the owner defers or drops a slice.
+- At most two slices are open at once. A slice stays open until the owner merges its slice pull request. A second one starts only when everything it needs is Done and its "Owns" list shares nothing with the open slice's. Each open slice is worked on in its own worktree or clone. While two are open, a new rule, decision record or slice takes the next number not used on the base branch or on the other slice's branch.
+- If the project brief says "Real users: no", there is no launch gate. Anything that must be done before launch is marked "before real users" in the brief or the slice doc, and moves onto the launch gate when the owner wants real users and runs `asmeant-frame` again. Only `asmeant-frame` changes that line.
 - Agents may create, comment on and edit a slice issue without asking.
-- A change the open slice needs goes through the slice, with the owner's approval. A change it does not need stays out: a bug or a refactor goes to `asmeant-fix`, and a change in behaviour becomes a new slice. An executor that finds a problem outside its task card reports it and does not fix it.
+- A change an open slice needs goes through that slice, with the owner's approval. A change it does not need stays out: a bug or a refactor goes to `asmeant-fix`, and a change in behaviour becomes a new slice. An executor that finds a problem outside its task card reports it and does not fix it.
 - Agents may push `asmeant/setup`, slice branches, task-card branches and fix branches. Never push to `{base branch}`.
 - Do not edit a path in `protectedPaths`, or run a command in `gatedCommands`, without the owner's say-so.
 
@@ -69,7 +71,7 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Slice docs | `docs/slices/NN-{topic}.md` | Durable; stamped "Last verified" at close |
 | Research notes | `docs/research/NN-{topic}.md` | Dated; never updated after the checkpoint they were written for |
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
-| Launch gate | `docs/launch-gate.md` | Durable, until launch |
+| Launch gate | `docs/launch-gate.md`, unless the brief says "Real users: no" | Durable, until launch |
 | Setup branch | `asmeant/setup`, made from `{base branch}` | Merged by the owner after Frame |
 | Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
 | Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch. The branch of a spike, a task card that only answers a question with throwaway code, is deleted instead |

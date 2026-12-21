@@ -1,6 +1,6 @@
 ---
 name: asmeant-setup
-description: Prepares a repository for the Asmeant method. Writes asmeant.json, the docs folders, the Asmeant section of AGENTS.md and the launch gate, then offers asmeant-frame. Use once per project, when the owner wants to start using Asmeant, or to add what an earlier setup left out. Not for starting a slice; use asmeant-shape for that.
+description: Prepares a repository for the Asmeant method. Writes asmeant.json, the docs folders and the Asmeant section of AGENTS.md, then offers asmeant-frame. Use once per project, when the owner wants to start using Asmeant, or to add what an earlier setup left out. Not for starting a slice; use asmeant-shape for that.
 ---
 
 # asmeant-setup
@@ -15,7 +15,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - the default branch;
    - how the project builds, lints and tests: package scripts, a Makefile, CI workflows, the README;
    - code where a mistake does the most harm: payments, stock, permissions, personal data, migrations;
-   - which of `asmeant.json`, `AGENTS.md`, `CLAUDE.md`, the docs folders and the launch gate already exist;
+   - which of `asmeant.json`, `AGENTS.md`, `CLAUDE.md` and the docs folders already exist;
    - whether the repo is on GitHub, and whether you can create issues and pull requests there, for example with `gh auth status`.
 
    If `asmeant.json` exists, read it, and do only the steps whose result is missing.
@@ -36,7 +36,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
 
    Show the whole file, and write it only after the owner says yes.
 
-6. **Make the folders** that `paths` names (by default `docs/decisions/`, `docs/slices/` and `tasks/`), each with an empty `.gitkeep` so git keeps it.
+6. **Make the folders** that `paths` names (by default `docs/decisions/`, `docs/slices/` and `tasks/`), each with an empty `.gitkeep` so git keeps it. Do not create the launch gate: only a project with real users has one, and `asmeant-frame` asks about that and creates it. See [launch gate](../../method/asmeant.md#launch-gate).
 
 7. **Add the AGENTS.md section** from [the template](../../templates/agents-md-section.md). Fill in `{base branch}`, change the paths under "Where things live" if `paths` changes them, and keep the `<!-- asmeant:start -->` and `<!-- asmeant:end -->` markers.
    - No `AGENTS.md`: create it with the section.
@@ -44,12 +44,10 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - `AGENTS.md` has no markers: ask, then add the section at the end.
    - No `CLAUDE.md`, or one that does not mention `AGENTS.md`, and the owner uses Claude Code: ask whether to add the line `@AGENTS.md` to it, so Claude Code reads it too.
 
-8. **Create the launch gate** at `paths.launchGate` from [the template](../../templates/launch-gate.md). Fill in the project name, keep the first line (the outside review of Core), and delete the guidance and the example lines. If the file exists, leave it; if the outside review of Core is not on it, ask to add that line.
-
-9. **Ask the owner to turn on branch protection** for the base branch on GitHub: require a pull request before merging, and block force pushes. Say why in one sentence: the guard hook is a safety net, not a security boundary ([configuration](../../method/asmeant.md#configuration)). The owner does this; do not change repository settings yourself. If the repo is not on GitHub yet, ask them to do it as soon as it is.
+8. **Ask the owner to turn on branch protection** for the base branch on GitHub: require a pull request before merging, and block force pushes. Say why in one sentence: the guard hook is a safety net, not a security boundary ([configuration](../../method/asmeant.md#configuration)). The owner does this; do not change repository settings yourself. If the repo is not on GitHub yet, ask them to do it as soon as it is.
    - If the repo is private on GitHub Free, branch protection is not available. Tell the owner that the guard hook (in Claude Code) and the written rules in `AGENTS.md` are then the only things that keep agents off the base branch, and both can be got round by mistake. Recommend keeping `git push` to the base branch, and force pushes, in `gatedCommands`, and checking what agents push. Making the repository public, or a paid plan, makes branch protection available. Then carry on: setup does not stop for this.
 
-10. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. If the repo is not on GitHub yet, or you could not create issues and pull requests there, tell the owner that `asmeant-plan`, `asmeant-build`, `asmeant-prove`, `asmeant-close` and `asmeant-fix` need it, so it must be ready before the first slice is planned. Then offer to run `asmeant-frame`.
+9. **Commit and hand over.** Commit everything on `asmeant/setup`, and list the files created or changed. Do not merge the branch: `frame` commits on it too, and the owner merges it after approving the brief at Frame. Never push to the base branch. If the repo is not on GitHub yet, or you could not create issues and pull requests there, tell the owner that `asmeant-plan`, `asmeant-build`, `asmeant-prove`, `asmeant-close` and `asmeant-fix` need it, so it must be ready before the first slice is planned. Then offer to run `asmeant-frame`.
 
 ## Stop and ask
 

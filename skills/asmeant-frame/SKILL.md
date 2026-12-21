@@ -1,17 +1,23 @@
 ---
 name: asmeant-frame
-description: Interviews the owner, one question at a time, to write an Asmeant project brief, the first decision records and the first launch gate items, and ends at the Frame checkpoint, where the owner approves the brief. Use once per project, after setup and before the first slice, for a new idea or an existing codebase. Not for a project whose brief is already approved; use asmeant-shape to start a slice.
+description: Interviews the owner, one question at a time, to write an Asmeant project brief, the first decision records and, for a project with real users, the launch gate, and ends at the Frame checkpoint, where the owner approves the brief. Use once per project, after setup and before the first slice, for a new idea or an existing codebase, and again when a project framed without real users is about to get them. Not otherwise for a project whose brief is already approved; use asmeant-shape to start a slice.
 ---
 
 # asmeant-frame
 
-Writes the project brief and takes it to the owner at Frame. The method explains why: [frame](../../method/asmeant.md#the-loop) and [the Frame checkpoint](../../method/asmeant.md#frame-checkpoint-0). Links in this file are relative to it.
+Writes the project brief and takes it to the owner at Frame. The method explains why: [frame](../../method/asmeant.md#the-loop), [the Frame checkpoint](../../method/asmeant.md#frame-checkpoint-0) and [the launch gate](../../method/asmeant.md#launch-gate). Links in this file are relative to it.
 
 ## Before you start
 
-- Switch to the branch `asmeant/setup`, or make it from the base branch if it does not exist. Commit everything below on it.
+- Switch to the branch `asmeant/setup`, or make it from the latest base branch if it does not exist, for example because it was merged and deleted after Frame. If it exists, merge the latest base branch into it first, so that you read the brief as it is now. Commit everything below on it.
 - Read `asmeant.json`. If it is missing, stop and offer `asmeant-setup`.
-- Read the brief at `paths.brief`. If "Approved at Frame" has a date (it reads "not yet" until Frame), the project is framed: if `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, do only step 6, then step 9, on `asmeant/setup` brought up to date with the latest base branch; otherwise stop and offer `asmeant-shape`. If a draft exists, carry on from it.
+- Read the brief at `paths.brief`. If "Approved at Frame" has a date (it reads "not yet" until Frame), the project is framed. Then:
+  - if `verifyCommand` or `corePaths` in `asmeant.json` still reads `set later by asmeant-frame`, do only step 6, then step 9;
+  - if the brief says "Real users: no" and the owner now wants real users, or the brief does not say "no" and there is no launch gate at `paths.launchGate`, follow [when real users come later](#when-real-users-come-later);
+  - if a pull request from `asmeant/setup` that changes the line to yes is still open, and a slice or fix pull request has merged since it was opened, follow [when real users come later](#when-real-users-come-later) again;
+  - otherwise stop and offer `asmeant-shape`.
+
+  If a draft exists, carry on from it.
 
 ## Steps
 
@@ -35,6 +41,8 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
    Then ask one more question: should Learning be on? Recommend "on", with the reason: the owner sees the real options before each slice is built, and reads how it works afterwards, so they do not accept it blind. Say what it costs: more to read at Approve and Accept. Write the answer on the brief's "Learning" line. See [Learning](../../method/asmeant.md#learning).
 
+   Then ask, in these words: "Is this for real users, or just for you to try out?" Explain the two answers. **Yes:** the project gets a launch gate, a checklist of everything to do before the first real user arrives, starting with an outside review of the Core code. **No:** there is no launch gate yet; anything that must be done before real users is kept in the brief and the slice docs, marked "before real users", and moves onto a launch gate when the owner changes the answer to yes. Recommend from what the owner has said about users; if you are not sure, recommend yes, which keeps the gate. Write "Real users: yes" or "Real users: no" on the brief. See [launch gate](../../method/asmeant.md#launch-gate).
+
 5. **Write a decision record** for each binding decision, from [the template](../../templates/decision-record.md), numbered 001, 002… in `paths.decisions`, or in the brief's ID scheme if it has one, with status "proposed". List each one under the brief's "Decisions". A decision that already has a record keeps it: list that record, and do not write a second one. If the project keeps its records in a folder other than `paths.decisions`, ask the owner whether to point `paths.decisions` there, so the numbers stay in one series.
 
 6. **Set what setup left for later.** If `verifyCommand` or `corePaths` in `asmeant.json` reads `set later by asmeant-frame`, set it now, once the tools to build with are decided and the rules are written. Ask one question for each, with a recommended answer and a reason:
@@ -43,15 +51,29 @@ Writes the project brief and takes it to the owner at Frame. The method explains
 
    Show the changed `asmeant.json`, and write it only after the owner says yes. It is usually a protected path, so the owner is asked again before the edit.
 
-7. **Add the launch gate items.** Copy each item of the brief's launch gate seed to the launch gate at `paths.launchGate`, as an unticked line ending "Set by: project brief, launch gate seed." If the launch gate does not exist, create it first, as `setup` does.
+7. **Create the launch gate, if the project has real users.**
+   - **"Real users: yes":** create the launch gate at `paths.launchGate` from [the template](../../templates/launch-gate.md). Fill in the project name, keep the first line (the outside review of Core), and delete the guidance and the example lines. If the file already exists, leave it; if the outside review of Core is not on it, ask to add that line. Then copy each item of the brief's launch gate seed to it, as an unticked line ending "Set by: project brief, launch gate seed." An item that already ends with its own "Set by", such as one a fix added, keeps that one.
+   - **"Real users: no":** do not create it. Mark each item of the brief's launch gate seed "before real users", and leave it there. If a launch gate file already exists, for example from an earlier version of `setup`, ask the owner whether to delete it; first move any line on it other than the outside review of Core to the launch gate seed, marked the same way. If the owner wants to keep the file, the project keeps its gate: change the line to "Real users: yes", and say so.
 
-8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the ID scheme if the project has its own, the slice map, the decisions, the verify command and Core paths, whether Learning is on, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
+8. **Frame checkpoint.** Give the owner the brief's path and a short summary: the rules, the ID scheme if the project has its own, the slice map, the decisions, the verify command and Core paths, whether Learning is on, whether the project is for real users and so has a launch gate, the open questions, and every answer still marked "(researched…)" or "(guess)". Ask them to approve the brief or say what to change.
    - On a change: make it, then ask again.
    - On approval, and only then: drop the marks on the answers the owner confirmed, and move any they would not confirm to "Open questions". Set "Approved at Frame" and "Last verified" to today, and set each decision record you wrote to "accepted {today}".
 
    If the owner asks "why?" about any technical choice, answer in plain words, with the trade-off. Never mark the checkpoint passed for the owner.
 
 9. **Commit and hand over.** Commit on `asmeant/setup`, and list the files written. Push the branch and open a pull request from it into the base branch, for the owner to merge; if the repo is not on GitHub yet, ask the owner to merge it locally. Never merge it yourself. Once it is merged, offer `asmeant-shape` for the first slice on the slice map.
+
+## When real users come later
+
+Do this when the brief says "Real users: no" and the owner now wants the project to reach real users, or when the brief does not say "no" and the launch gate is missing. Work on `asmeant/setup`, as "Before you start" says. Every step skips an item that is already on the launch gate, so running this section again is safe.
+
+1. **Change the line, and open the pull request at once.** If the brief says "Real users: no", confirm with the owner, then change it to "Real users: yes". If the brief has no "Real users" line, add "Real users: yes". Commit, push `asmeant/setup`, and open its pull request into the base branch now, before copying anything, so that `asmeant-close` and `asmeant-fix` see the change is coming and wait for it. On a second run, the pull request is already open: carry on from step 2.
+2. **Create the launch gate**, as in step 7 for "Real users: yes", with the outside review of Core as its first line and every item of the brief's launch gate seed after it.
+3. **Copy every item marked "before real users"** in each slice doc in `paths.slices` onto the launch gate, as an unticked line ending "Set by: slice NN, {remaining risks, or the decision's number}". Read the slice docs on the base branch, and also on each slice branch that `asmeant-close` has marked "Done" but the owner has not merged yet. Do not copy from a slice still being built: it adds its own items when `asmeant-close` runs for it, which merges the base branch in first and so reads the new line. Also copy each "before real users" line that an open `fix/*` branch added to the brief's launch gate seed, keeping its own "Set by".
+4. **Show the owner** the new launch gate, and say that the project launches only when every line is ticked, the outside review of Core first.
+5. **Commit and hand over.** Commit on `asmeant/setup` and push it, to the pull request opened in step 1. Ask the owner to merge it before any other pull request, so that no slice closes and no fix merges while the base branch still says "Real users: no". If one does merge first, run this section again before the owner merges. Never merge it yourself.
+
+A project that has a launch gate keeps it: do not change "Real users: yes" back to "no".
 
 ## Stop and ask
 

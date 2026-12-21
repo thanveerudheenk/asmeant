@@ -9,6 +9,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 ## Before you start
 
+- If two slices are open and the owner has not said which one this is for, ask. Work in that slice's own worktree or clone, never in a checkout another session is using. See [two slices at once](../../method/asmeant.md#two-slices-at-once).
 - Read `asmeant.json`, the brief at `paths.brief`, and the slice doc at `paths.slices/NN-topic.md` on the slice branch `slice/NN-topic`.
 - Number rules and decisions as the "ID scheme" line of the brief says, in the task cards and in the test names they ask for. With no such line, use the defaults, R1, R2… and D1, D2…, as the examples below do. See [ID schemes](../../method/asmeant.md#id-schemes).
 - If the slice doc's "Approved" line has no date, stop and offer `asmeant-shape`.
@@ -59,8 +60,8 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 Do this when the approved behaviour sheet or contract has to change, whichever skill found it. The method explains why: [amending a slice](../../method/asmeant.md#amending-a-slice-after-approve).
 
 1. **Ask the owner** on the slice issue, or directly if the issue is not open yet: what has to change, why, and a recommended change. Change nothing in the sheet or the contract until they say yes.
-2. **Record it** in the slice doc as a new decision, with the next number in the ID scheme. Write a decision record too, with status "accepted {today}", if later slices must follow it.
-3. **Change the behaviour sheet and the contract** to match. A changed row keeps its ID, a new row takes the next one, and a row that no longer applies is marked "Dropped, D#". A new or changed operation also changes the contract's Security part.
+2. **Record it** in the slice doc as a new decision, with the next number in the ID scheme. Write a decision record too, with status "accepted {today}", if later slices must follow it. If another slice is open, the record takes the next number not used on the base branch or on that slice's branch ([two slices at once](../../method/asmeant.md#two-slices-at-once)).
+3. **Change the behaviour sheet and the contract** to match. A changed row keeps its ID, a new row takes the next one, and a row that no longer applies is marked "Dropped, D#". A new or changed operation also changes the contract's Security part. If another slice is open and the change adds to this slice's "Owns", compare it with the open slice's "Owns" as `asmeant-shape` does. If they would share anything, tell the owner, who chooses between waiting for the other slice to merge and changing the amendment.
 4. **Add the line** "Amended: {today}, D#, {the change in one line}" under "Approved:" in the slice doc, below any earlier one, and copy it to the Approve line of the slice issue if the issue is open.
 5. **Mark earlier slice docs.** If the change alters a line of one, add "Changed by slice NN, D#" to the end of that line, as `asmeant-shape` does.
 6. **Fresh review.** Give a fresh agent the slice doc, and ask it to check only the changed rows against the contract. Add the date and result to the "Fresh review" line. If a fix would change what the owner approved, go back to step 1.

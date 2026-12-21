@@ -1,6 +1,6 @@
 {
   "name": "asmeant",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A workflow for building software with AI agents: the owner approves what each slice should do before it is built, and tries it before accepting it. Eight skills (setup, frame, shape, plan, build, prove, close, fix) and a guard hook that asks the owner before protected edits and gated commands.",
   "author": {
     "name": "Asmeant contributors"

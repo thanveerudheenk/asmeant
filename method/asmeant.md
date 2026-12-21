@@ -60,9 +60,9 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 
 **GitHub is required from plan on.** `setup`, `frame` and `shape` work in any git repository. `plan`, `build`, `prove` and `close` keep the slice on a GitHub issue and move work through GitHub pull requests, and `fix` opens a pull request, so these five need the project on GitHub and an agent that can create issues and pull requests there. There is no fallback: each of the five stops if it cannot reach GitHub.
 
-**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file, a section in the project's `AGENTS.md`, and a launch gate whose first line is the outside review of Core. On a new project with no code yet, it writes the verify command and the Core paths as `set later by asmeant-frame`, because neither can be known before the tools and the rules are chosen. Then it offers to run `asmeant-frame`.
+**setup** prepares a project for Asmeant. It adds the folders, the `asmeant.json` config file and a section in the project's `AGENTS.md`. It does not create the [launch gate](#launch-gate): only a project with real users has one, and `frame` asks about that. On a new project with no code yet, it writes the verify command and the Core paths as `set later by asmeant-frame`, because neither can be known before the tools and the rules are chosen. Then it offers to run `asmeant-frame`.
 
-**frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`).
+**frame** runs once per project, before the first slice, and writes the **project brief** (`docs/project.md`). It runs once more if a project framed without real users later gets them; see [launch gate](#launch-gate).
 - It interviews the owner one question at a time. Each question comes with a recommended answer the owner can accept or change.
 - Before a question about policy, such as refunds or data retention, it researches first and marks which answers came from research and which are its own guesses.
 - On an existing codebase, it drafts the brief from the code and docs first and asks only about the gaps.
@@ -70,11 +70,13 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - On an existing codebase that already numbers its rules or decisions, it keeps that numbering and records it in the brief. See [ID schemes](#id-schemes).
 - It turns each binding decision into a decision record.
 - It asks whether to turn on [Learning](#learning), and recommends it.
+- It asks whether the project is for real users, and writes the answer on the brief's "Real users" line. If it is, `frame` creates the [launch gate](#launch-gate) and adds the first items from the brief.
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early, and fills in which slices each one needs. See [the slice map](#the-slice-map).
 
 **shape** starts each **slice**.
 - It picks the slice, and stops if a slice it needs is not done yet. See [the slice map](#the-slice-map).
+- If another slice is already open, it checks that the two can be open together. See [two slices at once](#two-slices-at-once).
 - It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number. If one of the brief's open questions now has to be answered first, it asks the owner before drafting anything.
 - It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
 - When the slice depends on something the brief does not answer, such as a technology, a provider, a law or how others solve the problem, it writes a **research note** before the behaviour sheet. When nothing needs research, it says so in one line and skips the note. See [research](#research).
@@ -94,10 +96,11 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 **prove** runs every scenario, has a fresh reviewer check the [security of the whole slice](#the-whole-slice), prepares a demo the owner can try hands-on, brings the slice doc's list of remaining risks up to date, and posts the **acceptance pack** on the slice issue. With [Learning](#learning) on, it also writes how the slice works in the slice doc, and adds an exercise or two to the pack.
 
 **close** runs after the owner accepts.
+- It first merges the latest base branch into the slice branch and runs the verify command, so that everything after reads the project as it is now, including any change to the brief's "Real users" line made while the slice was open.
 - It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
-- It adds any "before launch" items to the launch gate and marks the slice done on the brief's slice map.
+- It adds any "before launch" items to the launch gate, if the project has one, and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
-- It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done".
+- It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done". If another slice is still open, it says so: the next slice can start beside it, as [two slices at once](#two-slices-at-once) allows.
 
 **fix** runs outside the loop, at any time after Frame. It makes one bug fix or refactor that no open slice needs, on its own branch, and opens a pull request that the owner merges. See [the fix path](#the-fix-path).
 
@@ -130,11 +133,11 @@ The slice map is the table of slices in the project brief. Its rows are in build
 |---|---|
 | Planned | Not started. |
 | In progress | `shape` has started it, and it is not closed yet. |
-| Done | The owner accepted it, and it is closed. |
+| Done | The owner accepted it and it is closed. `close` writes "Done" on the slice branch, and it counts once the owner has merged the slice pull request, so that the base branch shows it. |
 | Deferred | Put off. The row gives the date and the reason in one line. It goes back to "Planned" when the owner takes it up again. |
 | Dropped | Will not be built. The row gives the date and the reason in one line. |
 
-A slice that only answers questions has "(research)" after its topic. Only the owner defers or drops a slice; `shape` writes it on the map, on the branch of the slice it is starting. Until a slice's branch merges, the base branch still shows it as "Planned", so agents look at the open slice branches too. A slice that needs a deferred or dropped one cannot start as it stands, because what it needs is not done.
+A slice that only answers questions has "(research)" after its topic. Only the owner defers or drops a slice; `shape` writes it on the map, on the branch of the slice it is starting. Until a slice's branch merges, the base branch still shows it as "Planned", so agents look at the open slice branches too. A slice is **open** from the moment `shape` marks it "In progress" on its own branch until the owner merges its slice pull request: until the base branch's slice map marks it "Done". A slice that `close` has marked "Done" on its branch, but whose pull request is not merged yet, is still open, and is not yet done for any slice that needs it. A slice that needs a deferred or dropped one cannot start as it stands, because what it needs is not done.
 
 When `shape` picks a slice and something it needs is not done, it stops and offers the owner three choices, with a recommendation:
 
@@ -142,21 +145,37 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 2. **Build the minimum part here.** This slice builds only as much of the needed slice as it depends on, and lists that part under "Owns" in its slice doc. It no longer waits for that slice, so the map's "Needs" changes to match. When the later slice arrives, it marks that part "Changed by", as for any other [change to an earlier slice](#keeping-slice-docs-current).
 3. **Plan again.** Split or reorder the slices, and update the slice map.
 
+When the slice it needs is the other [open slice](#two-slices-at-once), choice 2 does not apply: the part it would build is already owned by that slice.
+
+### Two slices at once
+
+`build` runs a slice's task cards one at a time, in order. Slices are different: two can be open at the same time, and no more. A slice stays open until the owner merges its slice pull request.
+
+- **A second slice starts only when every slice it needs is "Done".** A slice that is still open is not done, so a slice that needs the open one waits for it.
+- **The two slices own nothing in common.** "Owns" is known only once `shape` has drafted the second slice's doc, so `shape` compares the two "Owns" lists then, before Approve. Changing the same line of an earlier slice doc counts as owning something in common too. If they share anything, `shape` tells the owner what both slices own, and the owner chooses: wait for the first slice's pull request to merge, or change the second slice's scope so the lists share nothing. An [amendment](#amending-a-slice-after-approve) that adds to either slice's "Owns" is checked against the other open slice in the same way.
+- **Numbers are shared.** A new rule, decision record or slice takes the next number not used on the base branch or on the other open slice's branch, so the two slices never take the same one.
+- **The slice map is edited on both branches.** Each slice marks itself on the brief's slice map on its own branch, so the second slice to close meets the first one's changes. `close` merges the base branch into the slice branch before anything else, and resolves the slice map: the other slice's row from the base branch, this slice's row from this branch. Then it runs the verify command, and only then tidies the docs and opens the slice pull request.
+- **Each open slice has its own working folder.** Two lead agents working at once never share one checkout: each works in its own worktree or clone, so that switching branches for one slice cannot overwrite the other's work. Each skill asks which slice to work on when two are open and the owner has not said.
+
+The limit is two because the owner is the bottleneck, not the agents. Agents could build more slices at once, but the owner reviews every Approve and Accept, and a third open slice would leave more checkpoints waiting than one person can give proper time to.
+
 ### Branches and merges
 
 - Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
 - Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves. A [spike](#research)'s branch is the exception: it is never merged, and is deleted once its answer is recorded.
-- `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then.
+- `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then. If `frame` runs again later, when real users come, it makes `asmeant/setup` again from the base branch if the branch was deleted, and the owner merges it once they have seen the new launch gate.
 - Each fix outside a slice has its own branch, made from the base branch and named `fix/` and then its topic: `fix/stock-label-at-zero`. It becomes one pull request into the base branch.
-- Only the owner merges into the base branch: a slice branch only after Accept, `asmeant/setup` only after Frame, and a fix branch once its review has passed.
+- Only the owner merges into the base branch: a slice branch only after Accept, `asmeant/setup` only after Frame or after seeing the new launch gate, and a fix branch once its review has passed.
 - Agents may push `asmeant/setup`, slice branches, task-card branches and fix branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
 
 ### Configuration
 
+A project lives in one repository; a project split across several repositories is not covered yet.
+
 `asmeant.json` holds what differs between projects:
 - the base branch and the command that verifies the build;
 - the path patterns that count as Core;
-- where the project brief, decision records, slice docs, research notes, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`;
+- where the project brief, decision records, slice docs, research notes, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`. The launch gate file exists only for a project with real users;
 - which paths agents may not edit, and which commands need the owner's say-so;
 - the project's own review and coding rules, under `reviewRules`, if it has any. See [reviews](#reviews).
 
@@ -184,7 +203,7 @@ At any checkpoint, the owner may ask "why?" about any technical choice. The agen
 
 ### Frame (checkpoint 0)
 
-Once per project. The owner reads the project brief and approves it, or says what to change. No slice starts before this.
+Once per project. The owner reads the project brief and approves it, or says what to change. No slice starts before this. When `frame` runs again because real users are coming, that is not a second Frame checkpoint: the owner only confirms the answer and merges the new launch gate.
 
 ### Approve (checkpoint 1)
 
@@ -306,7 +325,7 @@ A Core task card carries every one of these **Core protections** that applies, a
 
 Each slice also keeps a **remaining-risks list** in its slice doc, which the acceptance pack links to.
 
-Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. This is an item on the launch gate, so it cannot be forgotten.
+Before launch, and before real money flows, an **outside human reviews** the payment, stock and permission code. It is the first line of the [launch gate](#launch-gate), which a project has once it is for real users, so it cannot be forgotten.
 
 These protections replace line-by-line reading by the owner. A demo shows the owner what the software does. The protections show that the risky rules hold when nobody is watching.
 
@@ -342,7 +361,7 @@ No finding is dropped silently. The report goes in the pull request, with what w
 
 Some holes appear only when task cards are put together: one adds a page that lists orders, another adds a link that anyone can open. So `prove` has a fresh reviewer check the security of the whole slice, over everything that changed between the base branch and the slice branch.
 
-A blocking finding becomes a new task card, as a failed scenario does, unless the owner chooses to leave it. Anything not fixed becomes a remaining risk, or a launch gate item if it must be dealt with before going public. The findings go in the acceptance pack, so the owner sees them at Accept.
+A blocking finding becomes a new task card, as a failed scenario does, unless the owner chooses to leave it. Anything not fixed becomes a remaining risk. One that must be dealt with before launch is marked "before launch", or "before real users" if the brief says "Real users: no". `close` adds it to the launch gate, if the project has one. The findings go in the acceptance pack, so the owner sees them at Accept.
 
 ### The contract's Security part
 
@@ -384,13 +403,22 @@ Task-card pull requests refer to the slice issue, and the slice pull request clo
 
 ## Launch gate
 
-The launch gate is one checklist of everything that must be done before the project goes public. `setup` creates it, `frame` adds the first items from the project brief, `close` adds every "before launch" item a slice turns up, and `fix` adds any that a fix turns up.
+**Launch** is the day the project first reaches real users. Making the code public, as open source, is not a launch: nobody relies on it yet.
+
+The launch gate is one checklist of everything that must be done before launch. Only a project with real users has one. `frame` asks the owner "Is this for real users, or just for you to try out?", and writes the answer on the brief's "Real users" line. A brief with no such line counts as yes, so a project framed before the line existed keeps its gate.
+
+- **Yes:** `frame` creates the launch gate, with the outside review of Core as its first line, and adds the items from the brief's launch gate seed. `close` adds every "before launch" item a slice turns up, and `fix` adds any that a fix turns up.
+- **No:** there is no launch gate file. Anything that would have gone on it is marked "before real users" and stays where it was found: in the brief's launch gate seed, or in a slice doc's remaining risks. A fix has no slice doc, so what it turns up goes in the brief's launch gate seed.
+- **No, then yes:** when the owner wants real users, they run `frame` again. It changes the line to yes and opens its pull request at once, so that `close` and `fix` wait for it. Then it creates the launch gate with the outside review of Core first, and copies onto it every item marked "before real users" in the brief and the slice docs, including those of slices that are closed but not yet merged, and of open fixes. A slice still being built adds its own items when it closes: `close` merges the base branch in first, so it sees the new line. The owner merges `frame`'s pull request before any other, so that no slice closes while the line still reads no on the base branch.
+- **Yes, then no:** once a project has a launch gate, it keeps it. `frame` does not turn the answer back to no.
+
+`setup` does not create the launch gate, because it runs before `frame` asks the question. One skill, `frame`, creates the gate, whether at Frame or when real users come later.
 
 - Each line links to the doc that set it, which stays the source of its detail.
 - The outside human review of Core is always on it.
 - In the bookshop, other lines might be "a rate limit in front of the checkout" or "a lawyer has checked the returns policy".
 
-The project goes public only when every line is done.
+The project launches only when every line is done.
 
 ## Stop and hand back
 

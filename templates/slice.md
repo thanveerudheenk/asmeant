@@ -179,6 +179,8 @@ Amended: {YYYY-MM-DD}, D{n}, {the change in one line}
 
 ## Remaining risks
 
-> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue and the acceptance pack link here. Name every Core protection a task card skipped, with the reason, and every review finding that was not fixed. A risk that must be dealt with before going public also goes on the launch gate.
+> What goes here: what is still unproven, in plain words, kept current through the slice. This is the slice's only list of risks; the slice issue and the acceptance pack link here. Name every Core protection a task card skipped, with the reason, and every review finding that was not fixed. Mark a risk that must be dealt with before launch "before launch", and `close` adds it to the launch gate. If the brief says "Real users: no", there is no launch gate: mark it "before real users" instead, and it stays here until the owner wants real users and `frame` copies it onto a new gate.
 >
 > Example: The payment callback is tested against the provider's test mode only. Before launch: test one real payment end to end (added to the launch gate).
+>
+> The same risk, in a project with "Real users: no": The payment callback is tested against the provider's test mode only. Before real users: test one real payment end to end.

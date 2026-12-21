@@ -123,7 +123,7 @@ Until `asmeant.json` is gone, the guard hook may have Claude Code ask you before
 
 **3. Keep these:**
 
-- **The project brief, decision records, slice docs, research notes and launch gate.** By default they are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/` and `docs/launch-gate.md`. They are the project's own docs: what each feature does, why each decision was made, and what must happen before launch. None of them needs Asmeant to stay useful. The only edit worth making, and it is optional, is to the lines that tell the reader to run an Asmeant skill, such as a note that `asmeant-close` keeps a file current: delete them or say who does it now.
+- **The project brief, decision records, slice docs, research notes and launch gate.** By default they are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/` and `docs/launch-gate.md`. They are the project's own docs: what each feature does, why each decision was made, and what must happen before launch. None of them needs Asmeant to stay useful. The only edit worth making, and it is optional, is to the lines that tell the reader to run an Asmeant skill, such as a note that `asmeant-close` keeps a file current: delete them or say who does it now. A project whose brief says "Real users: no" has no launch gate file, so there is nothing to keep for it.
 - **The `@AGENTS.md` line in `CLAUDE.md`.** It makes Claude Code read `AGENTS.md`, which is still worth doing. Remove it only if setup added it (`git log -p -- CLAUDE.md` shows when it came in) and the owner no longer wants it.
 - **Branch protection on the base branch.** It keeps every change going through a pull request, which is worth having without Asmeant.
 
@@ -137,8 +137,8 @@ Removing Asmeant costs no history: Asmeant keeps everything in plain files the p
 
 Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `agents/openai.yaml` for Codex. Each is named `asmeant-` and then its step, so it cannot be mixed up with another skill called `plan` or `build`. The links inside a skill are relative, so keep the `skills/`, `method/`, `templates/` and `schema/` folders together.
 
-- [asmeant-setup](skills/asmeant-setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders, the `AGENTS.md` section and the launch gate.
-- [asmeant-frame](skills/asmeant-frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and the first launch gate items, up to the Frame checkpoint.
+- [asmeant-setup](skills/asmeant-setup/SKILL.md): prepares a project: `asmeant.json`, the docs folders and the `AGENTS.md` section.
+- [asmeant-frame](skills/asmeant-frame/SKILL.md): interviews the owner and writes the project brief, the first decision records and, for a project with real users, the launch gate, up to the Frame checkpoint.
 - [asmeant-shape](skills/asmeant-shape/SKILL.md): starts a slice: the owner's cases, research if the slice needs it, the behaviour sheet, the contract and a fresh review, up to the Approve checkpoint.
 - [asmeant-plan](skills/asmeant-plan/SKILL.md): writes the slice's task cards, has a fresh reviewer check them, and opens the slice issue.
 - [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review in two passes (the task card, then code and security), then one pull request into the slice branch.
@@ -148,6 +148,16 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 
 ## Templates
 
+Three of these docs are close to ones you may already know by another name:
+
+| Asmeant | Close to | Holds |
+|---|---|---|
+| Project brief | A short PRD plus a roadmap | Problem, users, scope, rules, constraints, slice map |
+| Slice doc (behaviour sheet and contract) | A spec, `spec.md`, `requirements.md` | The exact behaviour of one slice |
+| Task card | `tasks.md` | One unit of build work |
+
+A team that prefers other file names can change where the docs live under `paths` in `asmeant.json`, such as `PRD.md` for the brief or `specs/` for the slice docs. The brief's file name and the folders can change; the files inside the folders keep Asmeant's names, such as `02-checkout.md`.
+
 - [Project brief](templates/project.md): the whole project on one page: problem, users, scope, always-true rules, constraints, decisions, open questions, slice map and launch gate seed.
 - [Decision record](templates/decision-record.md): one binding decision, with its context and consequences; once accepted, replaced rather than edited.
 - [Slice doc](templates/slice.md): one slice's behaviour sheet, contract, decisions, task-card list and remaining risks, and, with Learning on, its options and how it works.
@@ -156,7 +166,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [Slice issue](templates/slice-issue.md): the GitHub issue body for a slice: checkpoint results, task-card checklist and links.
 - [Acceptance pack](templates/acceptance-pack.md): what the owner gets at Accept: scenario report, security review, hands-on demo and remaining risks.
 - [Review checklist](templates/review-checklist.md): what to look for in code, in two halves, security and quality. Reviews use it unless the project names its own rules.
-- [Launch gate](templates/launch-gate.md): everything that must be done before going public, starting with an outside review of Core.
+- [Launch gate](templates/launch-gate.md): everything that must be done before launch, the day the project first reaches real users, starting with an outside review of Core. Only a project with real users has one.
 - [AGENTS.md section](templates/agents-md-section.md): the block `setup` adds to a project's `AGENTS.md`.
 - [Config schema](schema/asmeant.schema.json): the JSON Schema for a project's `asmeant.json`.
 

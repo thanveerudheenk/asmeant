@@ -3,11 +3,14 @@
 Approved at Frame: not yet
 Last verified: not yet
 Learning: {on or off}
+Real users: {yes or no}
 ID scheme: {how this project already numbers its rules and decisions, for example "rules are INV-1, INV-2…; decision records are ADR-NNN"}
 
-> How to fill this in: `frame` writes this file once, `shape` adds any new always-true rule, marks its slice "In progress" on the slice map and updates the map when a slice is split or added, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
+> How to fill this in: `frame` writes this file once, and changes the "Real users" line if real users come later, `shape` adds any new always-true rule, marks its slice "In progress" on the slice map and updates the map when a slice is split or added, and `close` keeps it current after every slice. Leave "Approved at Frame" and "Last verified" reading "not yet" until the owner approves the brief at Frame; then `frame` sets both to that date. Replace each `>` guidance block with the real content, and delete the guidance. Until the owner confirms an answer, mark it: "(researched: {source})" for an answer that came from research, "(guess)" for the agent's own guess.
 >
 > "Learning" is on when the owner wants to understand how each slice is built, as well as what it does. `frame` asks, and recommends on. It adds an Options section and a How it works section to each slice doc, and exercises to the acceptance pack. With no such line, it is off.
+>
+> "Real users" says whether the project is for real users ("yes") or just for the owner to try out ("no"). `frame` asks, in the words "Is this for real users, or just for you to try out?" With "yes", the project has a launch gate. With "no", it has none: anything that must be done before launch is marked "before real users" and stays here or in the slice docs, until the owner wants real users and runs `frame` again, which changes the line and creates the gate. Once there is a gate, the line stays yes. With no such line, it counts as yes.
 >
 > "ID scheme" is for an existing project that already numbers its always-true rules or its decisions. It keeps that numbering here and everywhere else, and this line is the one place that says so. On any other project, delete the line: rules are then R1, R2…, a slice's decisions D1, D2… and decision records 001, 002….
 
@@ -84,6 +87,6 @@ ID scheme: {how this project already numbers its rules and decisions, for exampl
 
 ## Launch gate seed
 
-> What goes here: the first "before launch" items found while framing. `frame` copies each one to the launch gate (`docs/launch-gate.md`), which is the list that counts from then on.
+> What goes here: the first "before launch" items found while framing. With "Real users: yes", `frame` copies each one to the launch gate (`docs/launch-gate.md`), which is the list that counts from then on. With "Real users: no", there is no launch gate yet: mark each item "before real users" and leave it here. A fix that turns up a "before launch" item adds it here too, the same way. `frame` copies them all onto the launch gate when the owner wants real users.
 >
 > Example: A lawyer has checked the returns policy. The payment provider's live account is approved.

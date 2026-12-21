@@ -9,7 +9,8 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 ## Before you start
 
-- Read `asmeant.json` and the slice doc. If it says "Kind: research slice", follow [a research slice](#a-research-slice) below, which has no task cards and may have no slice issue yet.
+- If two slices are open and the owner has not said which one this is for, ask. Work in that slice's own worktree or clone, never in a checkout another session is using. See [two slices at once](../../method/asmeant.md#two-slices-at-once).
+- Read `asmeant.json`, the brief's "Real users" line, and the slice doc. If the slice doc says "Kind: research slice", follow [a research slice](#a-research-slice) below, which has no task cards and may have no slice issue yet.
 - Read the slice issue and the task cards in `paths.taskCards/NN-topic/`. If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
 - Pull the latest slice branch `slice/NN-topic`, if it has been pushed, and work on it.
@@ -22,10 +23,10 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 3. **Review the security of the whole slice.** Some holes appear only when task cards are put together. Give a fresh agent that wrote none of the code the slice doc's contract, with its Security part, the whole slice diff (`git diff {base branch}...slice/NN-topic`), and the review rules: the files under `reviewRules` in `asmeant.json`, or the security half of [the default checklist](../../templates/review-checklist.md) if there are none or they say nothing about security. If your tool has a security review command of its own (in Claude Code, `/security-review`), run it as part of this. Each finding is "blocking" or "note", as in `asmeant-build`.
    - **Blocking:** write a task card for it, as for a failed row in step 2, and start again at step 1 once it is built. If you recommend leaving it instead, ask the owner.
-   - **Anything not fixed** goes in the slice doc's "Remaining risks", marked as a launch gate item if it must be dealt with before launch.
+   - **Anything not fixed** goes in the slice doc's "Remaining risks", marked if it must be dealt with before launch, as step 4 says.
    - Keep every finding, with what was done about it, for the acceptance pack.
 
-4. **Update the slice doc.** Under "Remaining risks", list what is still unproven, in plain words, every Core protection a task card skipped, with the reason, and every review finding that was not fixed. Mark each item that must be done before launch. If the slice doc says "Learning: on", also write its "How it works" section from [the template](../../templates/slice.md), in plain words, from the code as it is now and not from the plan. Name routes, types and tests named after a rule, not file paths. Commit and push, and note the commit hash.
+4. **Update the slice doc.** Under "Remaining risks", list what is still unproven, in plain words, every Core protection a task card skipped, with the reason, and every review finding that was not fixed. Mark each item that must be done before launch "before launch", or "before real users" if the brief says "Real users: no". With "no" there is no launch gate, and `asmeant-frame` copies these items onto one when the owner wants real users. If the slice doc says "Learning: on", also write its "How it works" section from [the template](../../templates/slice.md), in plain words, from the code as it is now and not from the plan. Name routes, types and tests named after a rule, not file paths. Commit and push, and note the commit hash.
 
 5. **Prepare the demo.** Get the slice running locally with realistic sample data. Write a few steps for the owner to follow, then ways to try to break it: edge values, failed payments or inputs, two people at once, and each "must never happen" row. Follow the steps yourself before posting them. If the demo needs code the task cards did not build, such as sample data, write a task card for it first, as for a failed row in step 2.
 
