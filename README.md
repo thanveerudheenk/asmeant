@@ -42,6 +42,23 @@ Both do the same. The second works on versions of Claude Code that do not have t
 
 The skills appear as `/asmeant:asmeant-setup`, `/asmeant:asmeant-frame` and so on, and the guard hook turns on for any project that has an `asmeant.json`. Start in your project with `/asmeant:asmeant-setup`.
 
+A project can also turn the plugin on for everyone who works in it, in its committed `.claude/settings.json`. `extraKnownMarketplaces` tells Claude Code where the Asmeant marketplace is, and `enabledPlugins` turns the plugin on. If the file already exists, add these two entries to what is there; do not replace the file.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "asmeant": {
+      "source": { "source": "github", "repo": "thanveerudheenk/asmeant" }
+    }
+  },
+  "enabledPlugins": {
+    "asmeant@asmeant": true
+  }
+}
+```
+
+The entries apply only once each person trusts the project folder, and each person still installs the plugin once.
+
 Claude Code may warn that the plugin's hook can approve or rewrite tool calls. Any hook of this kind could. [Asmeant's guard](hooks/guard.mjs) only ever asks: it stays silent, or it has Claude Code ask you before the call runs. It never approves, blocks or rewrites one.
 
 ### Codex
@@ -99,6 +116,7 @@ Then, for each open fix branch (`fix/…`), have the owner merge its pull reques
 
 - **The task-card folder**, if it exists. It is `tasks/`, unless `paths.taskCards` in `asmeant.json` names another folder, so look before you delete `asmeant.json`. It only holds the task cards of open slices, so once step 1 is done nothing in it is needed.
 - **The Asmeant section of `AGENTS.md`.** Delete everything from the line `<!-- asmeant:start -->` to the line `<!-- asmeant:end -->`, both marker lines included. Leave the rest of the file as it is.
+- **The plugin entries in `.claude/settings.json`**, if the project added them to turn the plugin on for everyone: the `asmeant@asmeant` entry under `enabledPlugins`, and the `asmeant` entry under `extraKnownMarketplaces`. Leave the rest of the file as it is. If either key is left empty, you can remove the key too.
 - **`asmeant.json`**, at the project root. The guard hook only acts in a project that has this file, so it goes silent at once on this branch, even while the plugin is still installed, and everywhere else once the pull request is merged.
 
 Until `asmeant.json` is gone, the guard hook may have Claude Code ask you before one of these edits or commands, if it matches `protectedPaths` or `gatedCommands` in that file. That is expected: say yes. The hook only asks, and never blocks.
