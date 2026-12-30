@@ -314,6 +314,19 @@ describe('the limit on open slices', () => {
     }
   });
 
+  it('has shape offer to update an older AGENTS.md section once the brief has the line', () => {
+    const shape = read('../skills/asmeant-shape/SKILL.md');
+    assert.match(shape, /This line counts, even if an older Asmeant section in the project's `AGENTS\.md` still gives a fixed limit\./);
+    const limit = shape.indexOf('- **Write the new limit,**');
+    const offer = shape.indexOf('- **Offer to update an older `AGENTS.md`.**');
+    assert.ok(limit >= 0 && offer > limit, 'shape should offer the update after it writes the new limit');
+    const bullet = shape.slice(offer, shape.indexOf('\n- ', offer));
+    assert.ok(bullet.includes('../../templates/agents-md-section.md'), 'the new rules should come from the template');
+    assert.match(bullet, /only after they say yes/);
+    // What the offer looks for has to be in the template, or it would be made at every slice.
+    assert.ok(read('../templates/agents-md-section.md').includes('"Open slices" line'));
+  });
+
   it('leaves no fixed limit in any method, skill or template file', () => {
     for (const folder of ['method', 'skills', 'templates']) {
       const files = filesUnder(new URL(`../${folder}/`, import.meta.url));

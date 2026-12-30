@@ -179,7 +179,7 @@ With no such line, the limit is two.
 
 An extra condition is part of the limit: a new slice that would break it does not start, even when the number allows one more, or there is no number. `shape` says which open slice stands in the way, and the owner picks another slice, carries on with an open one, or changes the condition.
 
-**Changing it.** The owner can change the line at any time, and only the owner changes it. They edit it in the brief on the base branch, or tell `shape`, which writes the new line on the branch of the slice it is starting. The base branch shows that line once the slice merges; until then, `shape` finds it on the open slice's branch, and asks the owner which line counts. Lowering the number closes nothing: every open slice carries on, and no new slice starts until fewer are open than the limit.
+**Changing it.** The owner can change the line at any time, and only the owner changes it. They edit it in the brief on the base branch, or tell `shape`, which writes the new line on the branch of the slice it is starting. The base branch shows that line once the slice merges; until then, `shape` finds it on the open slice's branch, and asks the owner which line counts. If the project's `AGENTS.md` still has a fixed limit from an earlier version of Asmeant, `shape` offers to update that rule on the same branch. Lowering the number closes nothing: every open slice carries on, and no new slice starts until fewer are open than the limit.
 
 **"No limit" removes only the count.** These checks stay at every number:
 
