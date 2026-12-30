@@ -37,6 +37,7 @@ One answer per section of the brief, in the order frame asks.
 - **What posting costs the customer.** **Added during the run:** frame asked, under open questions. "I'll decide when we get to posting."
 - **Learning.** **Added after the run:** frame now asks whether to turn Learning on. "Yes. I don't read code, but I want to know what I'm paying for and why it was done that way."
 - **Real users.** **Added after the run:** frame now asks "Is this for real users, or just for you to try out?" "Real users. I want people in town buying from us online."
+- **Open slices.** **Added after the run:** frame now asks "How many slices may be open at once?", and recommended 2. "Two is fine. I can look at one while you build the other."
 - **Gift cards.** **Added after the run:** frame now asks for a reason when a slice is deferred. "Put gift cards on the list, but not yet. I want to see people buying online first."
 - **Frame checkpoint:** one change, then approve. The change: "Collecting in the shop is enough to start. Posting books can be its own slice, after the staff order list."
 

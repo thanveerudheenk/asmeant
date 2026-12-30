@@ -9,7 +9,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 
 ## Before you start
 
-- If two slices are open and the owner has not said which one this is for, ask. Work in that slice's own worktree or clone, never in a checkout another session is using. See [two slices at once](../../method/asmeant.md#two-slices-at-once).
+- If more than one slice is open and the owner has not said which one this is for, ask. Work in that slice's own worktree or clone, never in a checkout another session is using. See [open slices at once](../../method/asmeant.md#open-slices-at-once).
 - Read `asmeant.json`, the brief's "Real users" line, and the slice doc. If the slice doc says "Kind: research slice", follow [a research slice](#a-research-slice) below, which has no task cards and may have no slice issue yet.
 - Read the slice issue and the task cards in `paths.taskCards/NN-topic/`. If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.

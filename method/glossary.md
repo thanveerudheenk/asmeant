@@ -140,7 +140,7 @@ The one person who decides what is built. The owner passes the three checkpoints
 
 ## Project brief
 
-The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the launch gate seed. It also says whether Learning is on, and whether the project is for real users. The `asmeant-frame` skill writes it once, and changes its "Real users" line if real users come later, the `asmeant-shape` skill adds new rules and marks the slice it starts, and the `asmeant-close` skill keeps it current.
+The file `docs/project.md`, which describes the whole project: the problem, the users, the scope, the rules that are always true, the constraints, the decisions made so far, the open questions, the slice map and the launch gate seed. It also says whether Learning is on, whether the project is for real users, and how many slices may be open at once. The `asmeant-frame` skill writes it once, and changes its "Real users" line if real users come later, the `asmeant-shape` skill adds new rules, marks the slice it starts and writes the "Open slices" line again if the owner changes the limit, and the `asmeant-close` skill keeps it current.
 
 ## Protected paths
 
@@ -180,7 +180,7 @@ One row of the behaviour sheet turned into a check in a task card: the scenario,
 
 ## Slice
 
-One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout. At most two slices are open at once, and only when everything the second one needs is done and their "Owns" lists share nothing. A slice is open from the moment `asmeant-shape` marks it "In progress" until the owner merges its slice pull request.
+One feature or module, designed, built and accepted as a whole. A bookshop might have one slice for the catalogue and another for checkout. More than one slice can be open at once, up to the limit on the "Open slices" line of the project brief; with no such line, the limit is two. At any limit, a new slice starts only when everything it needs is done, and its "Owns" list may share nothing with any open slice's. A slice is open from the moment `asmeant-shape` marks it "In progress" until the owner merges its slice pull request.
 
 ## Slice branch
 
@@ -196,7 +196,7 @@ The one GitHub issue for each slice. It holds a checklist of the slice's task ca
 
 ## Slice map
 
-The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. At most two slices are open at once, and a slice counts as Done only once its slice pull request has merged. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
+The table of slices in the project brief, in build order. Each row has what the owner can try once the slice is done, the slices it needs, and its status: Planned, In progress, Done, Deferred or Dropped. The brief's "Open slices" line says how many slices may be open at once. A slice counts as Done only once its slice pull request has merged. A deferred or dropped slice carries a date and a one-line reason. A slice's number is its ID, not its place in the order, and is never used again.
 
 ## Spike
 

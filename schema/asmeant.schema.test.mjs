@@ -2,12 +2,13 @@
 // description, the default paths are the ones method/asmeant.md names, and the
 // "set later by asmeant-frame" state that setup writes on a new project is
 // accepted, with the same words wherever the skills and the method use them,
-// reviewRules is optional, with a default checklist that exists, and a project
-// with no real users needs no launch gate file, with the same "Real users" words
-// wherever the skills, templates and method use them.
+// reviewRules is optional, with a default checklist that exists, a project with
+// no real users needs no launch gate file, with the same "Real users" words
+// wherever the skills, templates and method use them, and the limit on open
+// slices is each project's own, on the brief's "Open slices" line.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 const read = (relative) => readFileSync(new URL(relative, import.meta.url), 'utf8');
@@ -281,5 +282,45 @@ describe('a project with no real users', () => {
   it('leaves the launch gate to frame: setup no longer creates it from the template', () => {
     assert.ok(!read('../skills/asmeant-setup/SKILL.md').includes('templates/launch-gate.md'));
     assert.ok(read('../skills/asmeant-frame/SKILL.md').includes('templates/launch-gate.md'));
+  });
+});
+
+describe('the limit on open slices', () => {
+  const QUESTION = 'How many slices may be open at once?';
+  const NO_LINE = 'With no such line, the limit is two';
+
+  /** Every file under a folder, at any depth, as URLs. */
+  function filesUnder(folder) {
+    return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => (
+      entry.isDirectory() ? filesUnder(new URL(`${entry.name}/`, folder)) : [new URL(entry.name, folder)]
+    ));
+  }
+
+  it('gives the brief template an "Open slices" line, and the bookshop brief "Open slices: 2"', () => {
+    assert.match(read('../templates/project.md'),
+      /^Open slices: \{a whole number from 1, or "no limit"\}\{, any extra condition in the owner's words\}$/m);
+    assert.match(read('../examples/bookshop/docs/project.md'), /^Open slices: 2$/m);
+  });
+
+  it('asks the question in the same words in the method and in frame', () => {
+    for (const file of ['../method/asmeant.md', '../skills/asmeant-frame/SKILL.md']) {
+      assert.ok(read(file).includes(QUESTION), `${file} should ask "${QUESTION}"`);
+    }
+  });
+
+  it('says that no line means two in the method, in shape and in the AGENTS.md template', () => {
+    for (const file of ['../method/asmeant.md', '../skills/asmeant-shape/SKILL.md', '../templates/agents-md-section.md']) {
+      assert.ok(read(file).includes(NO_LINE), `${file} should say "${NO_LINE}"`);
+    }
+  });
+
+  it('leaves no fixed limit in any method, skill or template file', () => {
+    for (const folder of ['method', 'skills', 'templates']) {
+      const files = filesUnder(new URL(`../${folder}/`, import.meta.url));
+      assert.ok(files.length > 0, `${folder} should hold files`);
+      for (const file of files) {
+        assert.doesNotMatch(readFileSync(file, 'utf8'), /at most two slices/i, file.pathname);
+      }
+    }
   });
 });

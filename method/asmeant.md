@@ -71,12 +71,13 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It turns each binding decision into a decision record.
 - It asks whether to turn on [Learning](#learning), and recommends it.
 - It asks whether the project is for real users, and writes the answer on the brief's "Real users" line. If it is, `frame` creates the [launch gate](#launch-gate) and adds the first items from the brief.
+- It asks how many slices may be open at once, and writes the answer on the brief's "Open slices" line. See [open slices at once](#open-slices-at-once).
 - On a new project, once the tools to build with are decided and the rules are written, it asks the owner for the verify command and the Core paths that `setup` left for later, and writes them to `asmeant.json`.
 - It orders the **slice map** so that something the owner can use and demo comes early, and fills in which slices each one needs. See [the slice map](#the-slice-map).
 
 **shape** starts each **slice**.
 - It picks the slice, and stops if a slice it needs is not done yet. See [the slice map](#the-slice-map).
-- If another slice is already open, it checks that the two can be open together. See [two slices at once](#two-slices-at-once).
+- If other slices are already open, it checks the project's limit, and that the new slice can be open beside each of them. See [open slices at once](#open-slices-at-once).
 - It reads the project brief, so the slice inherits its rules. If the slice needs a new always-true rule, it adds it to the brief with the next number. If one of the brief's open questions now has to be answered first, it asks the owner before drafting anything.
 - It reads every earlier slice doc whose "Owns" list overlaps the new slice's contract or rules. A change to one of their decisions or contract lines becomes a decision for the owner. See [keeping slice docs current](#keeping-slice-docs-current).
 - When the slice depends on something the brief does not answer, such as a technology, a provider, a law or how others solve the problem, it writes a **research note** before the behaviour sheet. When nothing needs research, it says so in one line and skips the note. See [research](#research).
@@ -100,7 +101,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It deletes the slice's task-card folder, and updates "Last verified" on every slice doc the slice touched: its own, and each earlier one it marked "Changed by".
 - It adds any "before launch" items to the launch gate, if the project has one, and marks the slice done on the brief's slice map.
 - It opens the slice pull request into the base branch, which the owner merges.
-- It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done". If another slice is still open, it says so: the next slice can start beside it, as [two slices at once](#two-slices-at-once) allows.
+- It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done". If other slices are still open, it says so: the next slice can start beside them, as [open slices at once](#open-slices-at-once) allows.
 
 **fix** runs outside the loop, at any time after Frame. It makes one bug fix or refactor that no open slice needs, on its own branch, and opens a pull request that the owner merges. See [the fix path](#the-fix-path).
 
@@ -145,19 +146,49 @@ When `shape` picks a slice and something it needs is not done, it stops and offe
 2. **Build the minimum part here.** This slice builds only as much of the needed slice as it depends on, and lists that part under "Owns" in its slice doc. It no longer waits for that slice, so the map's "Needs" changes to match. When the later slice arrives, it marks that part "Changed by", as for any other [change to an earlier slice](#keeping-slice-docs-current).
 3. **Plan again.** Split or reorder the slices, and update the slice map.
 
-When the slice it needs is the other [open slice](#two-slices-at-once), choice 2 does not apply: the part it would build is already owned by that slice.
+When the slice it needs is itself [open](#open-slices-at-once), choice 2 does not apply: the part it would build is already owned by that slice.
 
-### Two slices at once
+### Open slices at once
 
-`build` runs a slice's task cards one at a time, in order. Slices are different: two can be open at the same time, and no more. A slice stays open until the owner merges its slice pull request.
+`build` runs a slice's task cards one at a time, in order. Slices are different: more than one can be open at the same time, up to a limit that each project chooses for itself. A slice stays open until the owner merges its slice pull request.
 
-- **A second slice starts only when every slice it needs is "Done".** A slice that is still open is not done, so a slice that needs the open one waits for it.
-- **The two slices own nothing in common.** "Owns" is known only once `shape` has drafted the second slice's doc, so `shape` compares the two "Owns" lists then, before Approve. Changing the same line of an earlier slice doc counts as owning something in common too. If they share anything, `shape` tells the owner what both slices own, and the owner chooses: wait for the first slice's pull request to merge, or change the second slice's scope so the lists share nothing. An [amendment](#amending-a-slice-after-approve) that adds to either slice's "Owns" is checked against the other open slice in the same way.
-- **Numbers are shared.** A new rule, decision record or slice takes the next number not used on the base branch or on the other open slice's branch, so the two slices never take the same one.
-- **The slice map is edited on both branches.** Each slice marks itself on the brief's slice map on its own branch, so the second slice to close meets the first one's changes. `close` merges the base branch into the slice branch before anything else, and resolves the slice map: the other slice's row from the base branch, this slice's row from this branch. Then it runs the verify command, and only then tidies the docs and opens the slice pull request.
-- **Each open slice has its own working folder.** Two lead agents working at once never share one checkout: each works in its own worktree or clone, so that switching branches for one slice cannot overwrite the other's work. Each skill asks which slice to work on when two are open and the owner has not said.
+**The limit** is the "Open slices" line of the project brief, and the brief is the only place that holds it. `frame` asks the owner "How many slices may be open at once?", and writes the answer: a whole number from 1, or "no limit", then any extra condition in the owner's words. A bookshop with a shop site and a separate stock system might have any one of these:
 
-The limit is two because the owner is the bottleneck, not the agents. Agents could build more slices at once, but the owner reviews every Approve and Accept, and a third open slice would leave more checkpoints waiting than one person can give proper time to.
+```text
+Open slices: 1
+Open slices: 3, at most one each for the shop site and the stock system
+Open slices: no limit
+```
+
+With no such line, the limit is two.
+
+**Choosing it.** There is a limit because the owner is the bottleneck, not the agents. Agents could build many slices at once, but each slice needs the owner's time at Approve and again at Accept. So each extra open slice costs two more checkpoints, and past what one person can give proper time to, finished work only waits.
+
+- **2** suits most projects, so it is the default. While agents build one slice, the owner can approve or try the other.
+- **1** suits an owner who is new to this way of working: there is one slice to follow at a time.
+- **3 or more** fits when the parts are separate programs, so that their slices seldom own the same things, and the owner has time for the checkpoints.
+- **"No limit"** leaves it to the owner to judge, each time a slice starts, whether they have time for one more.
+
+**When a new slice is asked for,** `shape` reads the line on the base branch and counts the slices that are open:
+
+| The line says | Open now | What `shape` does |
+|---|---|---|
+| A number | Fewer than the number: with 1, none; with 2, none or one; with 3, two or fewer | A new slice can start. If any slice is open, the owner chooses between carrying on with it and starting a new one beside it. |
+| A number | As many as the number, or more | No new slice starts. `shape` says that the limit is reached, and offers two choices: carry on with an open slice, or change the limit. |
+| "No limit" | Any number | A new slice can start. If any slice is open, the owner chooses, as in the first row. |
+
+An extra condition is part of the limit: a new slice that would break it does not start, even when the number allows one more, or there is no number. `shape` says which open slice stands in the way, and the owner picks another slice, carries on with an open one, or changes the condition.
+
+**Changing it.** The owner can change the line at any time, and only the owner changes it. They edit it in the brief on the base branch, or tell `shape`, which writes the new line on the branch of the slice it is starting. The base branch shows that line once the slice merges; until then, `shape` finds it on the open slice's branch, and asks the owner which line counts. Lowering the number closes nothing: every open slice carries on, and no new slice starts until fewer are open than the limit.
+
+**"No limit" removes only the count.** These checks stay at every number:
+
+- **A new slice starts only when every slice it needs is "Done".** A slice that is still open is not done, so a slice that needs an open one waits for it.
+- **No two open slices own anything in common.** "Owns" is known only once `shape` has drafted the new slice's doc, so `shape` compares it then, before Approve, with the "Owns" list of every open slice. Changing the same line of an earlier slice doc counts as owning something in common too. If the new slice shares anything with an open one, `shape` tells the owner what both slices own, and the owner chooses: wait for that slice's pull request to merge, or change the new slice's scope so that it shares nothing. An [amendment](#amending-a-slice-after-approve) that adds to a slice's "Owns" is checked against every other open slice in the same way.
+- **Each open slice has its own working folder.** Lead agents working at the same time never share a checkout: each works in its own worktree or clone, so that switching branches for one slice cannot overwrite another's work. Each skill asks which slice to work on when more than one is open and the owner has not said.
+- **Numbers are shared.** A new rule, decision record or slice takes the next number not used on the base branch or on any open slice's branch, so no two slices take the same one.
+
+**The slice map is edited on every open slice's branch.** Each slice marks itself on the brief's slice map on its own branch, so a slice that closes after another one meets that one's changes. `close` merges the base branch into the slice branch before anything else, and resolves the slice map: every other slice's row from the base branch, this slice's row from this branch. Then it runs the verify command, and only then tidies the docs and opens the slice pull request.
 
 ### Branches and merges
 
