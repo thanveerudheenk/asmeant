@@ -103,6 +103,8 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It opens the slice pull request into the base branch, which the owner merges.
 - It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done". If other slices are still open, it says so: the next slice can start beside them, as [open slices at once](#open-slices-at-once) allows.
 
+**status** runs at any time, and changes nothing. It shows every slice that is open, with its step, its task cards ticked, its slice issue, its branch and the folder on this machine that has the branch checked out. See [seeing what is open](#seeing-what-is-open).
+
 **fix** runs outside the loop, at any time after Frame. It makes one bug fix or refactor that no open slice needs, on its own branch, and opens a pull request that the owner merges. See [the fix path](#the-fix-path).
 
 ### Research
@@ -190,13 +192,27 @@ An extra condition is part of the limit: a new slice that would break it does no
 
 **The slice map is edited on every open slice's branch.** Each slice marks itself on the brief's slice map on its own branch, so a slice that closes after another one meets that one's changes. `close` merges the base branch into the slice branch before anything else, and resolves the slice map: every other slice's row from the base branch, this slice's row from this branch. Then it runs the verify command, and only then tidies the docs and opens the slice pull request.
 
+### Seeing what is open
+
+Opening a project cold, the base branch does not say what is in progress: "In progress" is written on each slice's own branch, and the base branch shows a slice only once it is "Done". Every skill that needs the open slices finds them by one rule: a slice is **open** when its `slice/*` branch marks it "In progress" or "Done" and the base branch's slice map does not yet mark it "Done". The skills read the base branch's map, not git's record of merged branches, which a squash merge leaves wrong.
+
+`asmeant-status` applies that rule for the owner, and reads nothing but git and the slice issues, so it needs no tool of the project's own. For each slice it gives:
+
+- its state: open, or **left behind**, when the base branch marks it "Done" but its branch is still there;
+- its step, worked out from the slice doc and the slice issue: shaping, approved, building with how many task cards are ticked, built, waiting for Accept, rejected (waiting for plan, being rebuilt, or waiting for prove), accepted, or waiting for the owner to merge, and for a research slice, researching or answered;
+- its slice issue, its branch, and the folder on this machine where that branch is checked out, from `git worktree list`, or "none";
+- and the same branch-and-folder view for `task/*`, `fix/*`, `try/*` and `asmeant/setup` branches.
+
+It warns where the branches, the slice map and the slice issues disagree: an open slice issue with no branch, a slice left behind, a merged task-card branch or fix branch still there, more slices open than the "Open slices" line allows, or a worktree whose folder is gone. It changes nothing: each warning names the skill or step that tidies it. So that a leftover branch always means unfinished work, every slice, task-card and fix branch is deleted, local and pushed, once its work has merged: `build` deletes a task-card branch, `close` a slice branch and its worktree, and `fix` a fix branch.
+
 ### Branches and merges
 
-- Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`.
-- Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves. A [spike](#research)'s branch is the exception: it is never merged, and is deleted once its answer is recorded.
+- Each slice has its own branch, made from the base branch named in `asmeant.json`. It is named `slice/` and then its number and topic, like its slice doc: `slice/02-checkout`. `close` deletes it, local and pushed, once the owner has merged it.
+- Each task card has its own branch, named `task/`, then the slice, then the task card: `task/02-checkout/02-stock-hold`. It becomes one pull request into the slice branch. The lead agent merges it once the checks pass and the fresh reviewer approves, then deletes it. A [spike](#research)'s branch is the exception: it is never merged, and is deleted once its answer is recorded.
 - `setup` and `frame` work on one branch, `asmeant/setup`, made from the base branch. The owner merges it after approving the brief at Frame, so no slice starts before then. If `frame` runs again later, when real users come, it makes `asmeant/setup` again from the base branch if the branch was deleted, and the owner merges it once they have seen the new launch gate.
-- Each fix outside a slice has its own branch, made from the base branch and named `fix/` and then its topic: `fix/stock-label-at-zero`. It becomes one pull request into the base branch.
+- Each fix outside a slice has its own branch, made from the base branch and named `fix/` and then its topic: `fix/stock-label-at-zero`. It becomes one pull request into the base branch, and is deleted once the owner has merged it.
 - Only the owner merges into the base branch: a slice branch only after Accept, `asmeant/setup` only after Frame or after seeing the new launch gate, and a fix branch once its review has passed.
+- **Deleting a merged branch.** First check that neither the local branch nor its pushed copy has a commit that the merged pull request lacks: after a fetch, `git log {head}..{branch}` and `git log {head}..origin/{branch}` both print nothing, where `{head}` is the pull request's head commit. If either has one, ask the owner. After a squash merge, git may refuse a plain delete; force it only after that check. If the pushed copy is already gone, for example because GitHub deleted it on merge, skip that part.
 - Agents may push `asmeant/setup`, slice branches, task-card branches and fix branches, so that pull requests can be opened from them. They never push to the base branch. A project's own rules can be stricter.
 
 ### Configuration
@@ -307,7 +323,7 @@ A task card is one unit of agent work.
 - **One pull request.** Each task card becomes one pull request into the slice branch. It is done when that pull request merges.
 - **Tracked on the slice issue.** The issue's checklist shows which task cards are merged. Agents may tick and edit it without asking.
 - **A file, not an issue.** Task cards live as files in the slice's task-card folder, because executors read them inside their worktrees, and a long task card can outgrow a tracker's size limit for an issue's text.
-- **Deleted at close.** When the slice closes, its task-card folder is deleted. Git history keeps it, and the slice doc links to the folder at its last commit.
+- **Deleted at close.** When the slice closes, its task-card folder is deleted. The slice doc links to the folder at its last commit. That commit outlives the slice branch: the base branch's history keeps it after a merge commit, and GitHub keeps it with the slice pull request after a squash merge.
 
 ## Work outside the slice
 
@@ -415,7 +431,7 @@ Every doc has a lifetime, and the rules follow from it.
 | **Dated record** | Research notes | True on the date they carry, and never updated after the checkpoint they were written for. What they decided lives in slice decisions and decision records, which are kept current. If a question comes up again, a new note answers it and names the old one. |
 | **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
 | **In flight** | Task cards | Exist only while their slice is open. |
-| **Gone** | A finished slice's task cards | Deleted at close. Git history keeps them. |
+| **Gone** | A finished slice's task cards | Deleted at close. The slice doc links to their last commit, which outlives the slice branch: see [task cards](#task-cards). |
 
 ### Keeping slice docs current
 

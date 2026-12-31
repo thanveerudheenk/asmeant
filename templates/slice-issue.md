@@ -2,7 +2,7 @@
 
 > How to fill this in: `plan` opens this as a GitHub issue titled "Slice {NN}: {Topic}" once the owner has approved the behaviour sheet; for a research slice, `prove` opens it. Agents may create, comment on and edit it without asking. Each task-card pull request says "Refs #{this issue}". The slice pull request says "Closes #{this issue}", which closes it when that pull request merges, if the base branch is the repository's default branch; otherwise `close` closes it by hand.
 >
-> The issue keeps the task-card checklist, the checkpoint results and links. The slice's decisions and remaining risks live only in the slice doc: link to them, never copy them here. When the owner answers a question in a comment on this issue, record the answer as a decision in the slice doc. Delete the guidance blocks.
+> The issue keeps the task-card checklist, the checkpoint results and links. The slice's decisions and remaining risks live only in the slice doc: link to them, never copy them here. When the owner answers a question in a comment on this issue, record the answer as a decision in the slice doc. The slice doc links point at the slice branch until `close` repoints them to the base branch after the merge. Delete the guidance blocks.
 
 Slice doc: {link to `docs/slices/{NN}-{topic}.md` on the slice branch}
 Slice branch: `slice/{NN}-{topic}`

@@ -34,7 +34,7 @@ Works through a slice's task cards, in order. The method explains why: [build](.
 
 5. **Open the pull request and merge it.** Push the task-card branch and open a pull request into the slice branch. Its description says "Refs #{slice issue}", what the task card builds, the result of each accept check, and the reviewer's report under its two headings, with what was done about each finding. Before merging, run `verifyCommand` yourself on the task-card branch, whether or not the project has CI; it must exit 0. Merge into the slice branch when it passes and any CI checks pass.
 
-6. **Tick and tidy.** Tick the task card on the slice issue, with the pull request number. Remove the worktree. Go on to the next task card.
+6. **Tick and tidy.** Tick the task card on the slice issue, with the pull request number. Remove the worktree, and delete the task-card branch, local and pushed, as [deleting a merged branch](../../method/asmeant.md#branches-and-merges) says. Go on to the next task card.
 
 7. **Hand-backs.** When an executor or reviewer hands back:
    - If the task card is wrong or too big, send it back to `asmeant-plan` to be rewritten or split. Never give it to a bigger model to push through.

@@ -1,6 +1,6 @@
 # Asmeant in Codex
 
-Codex reads Agent Skills, so the eight Asmeant skills work there as they are: `$asmeant-setup`, `$asmeant-frame`, `$asmeant-shape`, `$asmeant-plan`, `$asmeant-build`, `$asmeant-prove`, `$asmeant-close` and `$asmeant-fix`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
+Codex reads Agent Skills, so the nine Asmeant skills work there as they are: `$asmeant-setup`, `$asmeant-frame`, `$asmeant-shape`, `$asmeant-plan`, `$asmeant-build`, `$asmeant-prove`, `$asmeant-close`, `$asmeant-status` and `$asmeant-fix`. What Codex does not get is the Claude Code plugin's guard hook. This page covers installing the skills, the `AGENTS.md` section, and what replaces the hook.
 
 ## Install the whole set, not single skills
 
@@ -10,7 +10,7 @@ Codex looks for skills in a `.agents/skills/` folder, in the project or in your 
 
 ```text
 .agents/
-├── skills/      asmeant-setup, asmeant-frame … asmeant-close, asmeant-fix
+├── skills/      asmeant-setup, asmeant-frame … asmeant-close, asmeant-status, asmeant-fix
 ├── method/
 ├── templates/
 └── schema/

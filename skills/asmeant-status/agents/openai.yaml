@@ -1,0 +1,7 @@
+interface:
+  display_name: "Asmeant: status"
+  short_description: "See which slices are open, their step and their folders"
+  default_prompt: "Use $asmeant-status to show which slices are open, what step each is at, and which folder holds each branch."
+
+policy:
+  allow_implicit_invocation: true

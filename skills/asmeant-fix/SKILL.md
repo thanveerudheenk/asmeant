@@ -13,7 +13,7 @@ Makes one small change outside any slice. The method explains why: [work outside
 
 - Read `asmeant.json`, and the brief at `paths.brief` on the base branch. If `asmeant.json` is missing, stop and offer `asmeant-setup`. If the brief has no "Approved at Frame" date, stop and offer `asmeant-frame`: fix runs only after Frame. If `verifyCommand` or `corePaths` still reads `set later by asmeant-frame`, stop and offer `asmeant-frame`.
 - Check that the repo is on GitHub and that you can create pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
-- Find the open slices. The base branch does not show them, so look for open slice issues, and at `slice/*` branches: a slice is open when its `slice/*` branch marks it "In progress" or "Done" and the slice map on the base branch does not yet mark it "Done". Read the base branch's map, not git's record of merged branches, which a squash merge leaves wrong.
+- Find the open slices. The base branch does not show them, so look for open slice issues, and at `slice/*` branches: a slice is open when its `slice/*` branch marks it "In progress" or "Done" and the slice map on the base branch does not yet mark it "Done". [`asmeant-status`](../asmeant-status/SKILL.md) applies the same rule. Read the base branch's map, not git's record of merged branches, which a squash merge leaves wrong.
 - Read every slice doc in `paths.slices` whose "Owns" list covers the code you would change, on the base branch and on each open slice's branch.
 - **Check that it belongs here.**
   - An open slice needs it, or built the code and is not merged yet: stop. It is a task card in that slice. Offer `asmeant-plan`.
@@ -48,7 +48,7 @@ Makes one small change outside any slice. The method explains why: [work outside
 
    Then run `verifyCommand` yourself on the branch; it must exit 0. Push the branch, and open a pull request from it into the base branch straight away. Use the description, and add the result of each accept check, every Core protection skipped, and the reviewer's report with what was done about each finding. If the problem was found while building a slice, say "Refs #{slice issue}". Ask the owner to merge it.
 
-6. **After the owner merges.** Remove the worktree and delete the branch. If a slice is open and touches the same code, merge the base branch into its slice branch, run `verifyCommand` there, and say so on its slice issue.
+6. **After the owner merges.** Remove the worktree and delete the branch, local and pushed, as [deleting a merged branch](../../method/asmeant.md#branches-and-merges) says. If a slice is open and touches the same code, merge the base branch into its slice branch, run `verifyCommand` there, and say so on its slice issue.
 
 ## Stop and ask
 

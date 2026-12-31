@@ -15,7 +15,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 
 ## Requirements
 
-- **A git repository.** `asmeant-setup`, `asmeant-frame` and `asmeant-shape` need nothing more.
+- **A git repository.** `asmeant-setup`, `asmeant-frame` and `asmeant-shape` need nothing more. `asmeant-status` reads the slice issues too when it can reach GitHub, and works from git alone when it cannot.
 - **GitHub, from `asmeant-plan` on.** `asmeant-plan`, `asmeant-build`, `asmeant-prove` and `asmeant-close` keep each slice on a GitHub issue and move work through GitHub pull requests, and `asmeant-fix` opens one. The project must be a GitHub repository, and the agent must be able to create issues and pull requests in it, for example with the GitHub CLI (`gh`), signed in. There is no way to run these five skills without GitHub: each one stops if it cannot reach it.
 - **Branch protection on the base branch, if your GitHub plan has it.** `asmeant-setup` asks you to turn it on, so nothing reaches the base branch without a pull request. GitHub Free has no branch protection on private repositories. On a free private repository, the guard hook (in Claude Code) and the written rules in `AGENTS.md` are all that keep agents off the base branch, and both are a safety net against mistakes, not a security boundary. Watch what agents push, or make the repository public or move to a paid plan to get branch protection.
 - **An agent tool that reads Agent Skills**, such as Claude Code or Codex.
@@ -144,6 +144,7 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review in two passes (the task card, then code and security), then one pull request into the slice branch.
 - [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, has the security of the whole slice reviewed, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
 - [asmeant-close](skills/asmeant-close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
+- [asmeant-status](skills/asmeant-status/SKILL.md): at any time, shows which slices are open, the step each one is at, its slice issue, its branch and the folder on this machine that has the branch checked out, and warns where they disagree. It changes nothing.
 - [asmeant-fix](skills/asmeant-fix/SKILL.md): outside the loop, makes one bug fix or behaviour-preserving refactor that no open slice needs, and opens a pull request for the owner to merge.
 
 ## Templates

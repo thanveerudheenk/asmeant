@@ -1,6 +1,6 @@
 ---
 name: asmeant-close
-description: Closes an Asmeant slice after the owner accepts it. Merges the latest base branch into the slice branch, deletes the task-card folder, updates "Last verified" on every slice doc the slice touched, adds the slice's before-launch items to the launch gate if the project has one, marks the slice done on the slice map, and opens the slice pull request for the owner to merge. Use only after the owner has accepted the slice at Accept.
+description: Closes an Asmeant slice after the owner accepts it. Merges the latest base branch into the slice branch, deletes the task-card folder, updates "Last verified" on every slice doc the slice touched, adds the slice's before-launch items to the launch gate if the project has one, marks the slice done on the slice map, opens the slice pull request for the owner to merge, and removes the slice branch and its worktree once the owner has merged it. Use only after the owner has accepted the slice at Accept.
 ---
 
 # asmeant-close
@@ -28,7 +28,7 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
    Then run `verifyCommand` on the slice branch; it must exit 0. If it does not, hand back to the owner with what fails and a recommended fix. The steps after this one change only docs.
 
-2. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit, where git history keeps it. A research slice has no folder and no such line: skip this step.
+2. **Delete the task-card folder** `paths.taskCards/NN-topic/`. First note the current commit hash, and change the slice doc's "Task cards" line to a link to that folder at that commit on GitHub, which keeps the commit after the slice branch is deleted in step 8, even when the owner squashes the merge. A research slice has no folder and no such line: skip this step.
    If Learning was on and the owner did the exercises, ask them whether the exercise branch, `try/NN-topic`, can go, then delete it. Nothing from it is merged.
 
 3. **Update "Last verified"** to today on every slice doc the slice touched: its own, where it still reads "not yet, slice open", and each earlier one with a line marked "Changed by slice NN". The date covers "How it works" too, if the doc has that section: check that it still holds, and mark any line this slice changed "Changed by slice NN, D#".
@@ -44,7 +44,11 @@ Tidies an accepted slice and hands it to the owner to merge. The method explains
 
 7. **While the pull request waits.** If it stops merging cleanly before the owner merges it, because the base branch moved on, for example when another slice merged first, do step 1 again on the slice branch. Push, and tell the owner.
 
-8. **After the owner merges.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Then offer `asmeant-shape` for the next slice: name the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned", is not open on a slice branch, and whose "Needs" are all "Done". If other slices are still open, name them: the next slice can start beside them, if the brief's "Open slices" line allows one more, everything it needs is "Done" and its "Owns" list shares nothing with any open slice's, which `asmeant-shape` checks. If every "Planned" slice still needs something, say what each one waits for, and ask the owner which to do. If none is left, say so, and point to the launch gate, or, with "Real users: no", to the items marked "before real users".
+8. **After the owner merges.** If the base branch is not the repository's default branch, "Closes" does nothing, so close the slice issue by hand, with a link to the pull request. Change the issue's "Slice doc", "Decisions" and "Remaining risks" links to the slice doc on the base branch. Then tidy the branch, so that a slice branch still there always means a slice still open; `asmeant-status` reports any left behind:
+   - if this machine has a worktree on the slice branch, move to a folder outside it, check that it has no uncommitted changes, and remove it, never with force. If it has changes, or the removal refuses, ask the owner. If the slice branch is checked out in the main checkout instead, and no other session is using it, check that it is clean and switch it to the base branch. If git refuses because the base branch is checked out elsewhere, detach it at the base branch's pushed commit instead, such as `git switch --detach origin/{base branch}`. If another session may be using it, ask the owner;
+   - delete the slice branch, local and pushed, as [deleting a merged branch](../../method/asmeant.md#branches-and-merges) says.
+
+   Then offer `asmeant-shape` for the next slice: name the first row of the [slice map](../../method/asmeant.md#the-slice-map) that is "Planned", is not open on a slice branch, and whose "Needs" are all "Done". If other slices are still open, name them: the next slice can start beside them, if the brief's "Open slices" line allows one more, everything it needs is "Done" and its "Owns" list shares nothing with any open slice's, which `asmeant-shape` checks. If every "Planned" slice still needs something, say what each one waits for, and ask the owner which to do. If none is left, say so, and point to the launch gate, or, with "Real users: no", to the items marked "before real users".
 
 ## Stop and ask
 

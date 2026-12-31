@@ -184,7 +184,7 @@ One feature or module, designed, built and accepted as a whole. A bookshop might
 
 ## Slice branch
 
-The branch a slice is built on, named `slice/NN-topic`, such as `slice/02-checkout`. It is made from the base branch, and only the owner merges it back, after Accept. Each task card has its own branch, named `task/NN-topic/NN-topic` for the slice and then the task card, such as `task/02-checkout/02-stock-hold`, which merges into the slice branch.
+The branch a slice is built on, named `slice/NN-topic`, such as `slice/02-checkout`. It is made from the base branch, and only the owner merges it back, after Accept. Then `close` deletes it. Each task card has its own branch, named `task/NN-topic/NN-topic` for the slice and then the task card, such as `task/02-checkout/02-stock-hold`, which merges into the slice branch.
 
 ## Slice doc
 

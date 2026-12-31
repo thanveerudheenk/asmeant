@@ -26,6 +26,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - **prove** runs every scenario, has a fresh reviewer check the security of the whole slice, and posts the acceptance pack on the slice issue.
 - A **research slice** answers questions and writes no code. The owner approves the questions at Approve, and it goes from **shape** straight to **prove**.
 - **close** runs after Accept. Only the owner merges the slice into `{base branch}`.
+- **status** shows which slices are open, the step each is at, and the folder that has each branch checked out. It changes nothing.
 - **fix** makes one bug fix or refactor that no open slice needs, on its own `fix/` branch, with the same two-pass review. Only the owner merges it.
 
 ### Rules
@@ -74,9 +75,9 @@ An executor hands back to the lead agent. The lead agent hands back to the owner
 | Task cards | `tasks/NN-{slice topic}/NN-{topic}.md`, one folder per open slice | Deleted at close |
 | Launch gate | `docs/launch-gate.md`, unless the brief says "Real users: no" | Durable, until launch |
 | Setup branch | `asmeant/setup`, made from `{base branch}` | Merged by the owner after Frame |
-| Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept |
-| Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch. The branch of a spike, a task card that only answers a question with throwaway code, is deleted instead |
-| Fix branch | `fix/{topic}`, made from `{base branch}` | Merged by the owner after its review |
+| Slice branch | `slice/NN-{topic}`, made from `{base branch}` | Merged by the owner after Accept, then deleted by `close` |
+| Task-card branch | `task/NN-{slice topic}/NN-{topic}` | Merged into the slice branch, then deleted. The branch of a spike, a task card that only answers a question with throwaway code, is deleted without merging |
+| Fix branch | `fix/{topic}`, made from `{base branch}` | Merged by the owner after its review, then deleted |
 | Slice issue | GitHub Issues, one per slice: task-card checklist, checkpoint results, links | Closed by the slice pull request |
 | Config | `asmeant.json` | Durable |
 <!-- asmeant:end -->
