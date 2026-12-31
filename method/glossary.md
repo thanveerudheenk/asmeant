@@ -76,7 +76,7 @@ Checkpoint 0, once per project, before the first slice. The owner reads and appr
 
 ## Fresh reviewer
 
-An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, reviews each task card's work in two passes, and reviews the security of the whole slice before Accept. It also re-checks the changed rows of an amendment, and the questions and answers of a research slice.
+An agent that did not write what it reviews, started with no context from the session that did. It checks the contract against the behaviour sheet, and the slice doc against any research notes, before Approve, checks that the task cards can be followed and cover every behaviour-sheet row, reviews each task card's work in two passes, and reviews the security of the whole slice before Accept. It also re-checks the changed rows of an amendment, and the questions and answers of a research slice.
 
 ## Gated commands
 
@@ -164,7 +164,7 @@ A dated record of what was looked up for a slice: the question, the options, the
 
 ## Researcher
 
-A fresh agent that answers one research question in a research note of its own, when a slice has more than one, and reports back to the lead agent in a few lines.
+A fresh agent that answers one research question in a research note of its own, when a slice has more than one, and reports back to the lead agent briefly, with every doubt it has.
 
 ## Research slice
 

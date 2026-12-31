@@ -40,7 +40,7 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 | **Researcher** | A fresh agent, one per question | When a slice has more than one question to research, answers one of them in a research note of its own. See [keeping context small](#keeping-context-small). |
 | **Task-card writer** | A fresh agent, one per task card | On a slice with more than about five task cards, writes one of them, from the list the lead agent has settled. |
 | **Executor** | A fresh agent, one per task card or fix | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
-| **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract, its Security part included, against its behaviour sheet. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task card's work in two passes: against the task card, then for code quality and security. Before Accept, reviews the security of the whole slice. See [reviews](#reviews). |
+| **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract, its Security part included, against its behaviour sheet, and the slice doc against any research notes. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task card's work in two passes: against the task card, then for code quality and security. Before Accept, reviews the security of the whole slice. See [reviews](#reviews). |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
 
 The owner's time goes to the three checkpoints and to the decisions only they can make. Everything else is agent work.
@@ -133,7 +133,8 @@ An agent works worse as its session fills up: early details get lost, and a long
 
 - **A new session for each step.** Everything the next step needs is in the slice doc, the research notes, the task cards and the slice issue. At the end of `shape`, `plan`, `build` and `prove`, the lead agent writes down anything the owner said that is in none of them yet, commits, and asks the owner to start the next step in a new session, in the slice's folder. In Claude Code, `/clear` starts one. `build` can also change session between any two task cards, because the slice issue shows which one is next.
 - **Fresh agents do the heavy reading and writing.** The lead agent keeps the conversation with the owner, the behaviour sheet and the contract. When a slice has more than one question to research, each question goes to a researcher of its own. When it has more than about five task cards, the lead agent first settles the list of task cards and what each one provides to the ones after it, and then a fresh task-card writer writes each one. On a smaller slice the lead agent does both itself, because every handover costs tokens and loses some detail.
-- **Short reports.** A researcher or a task-card writer reports back in under about 200 words: the result, the file it saved, what it is unsure about, and what needs the owner's decision. The detail stays in the file, and the lead agent opens it when it needs to.
+- **Short reports, with every doubt in them.** A researcher or a task-card writer reports back briefly: the result, the file it saved, what it is unsure about, any risk, and what needs the owner's decision. It never leaves out a doubt, a risk or a decision to keep the report short. The detail stays in the file.
+- **The file is the source, not the report.** Before the lead agent writes a decision or a contract line that rests on a research note, it reads the part of the note behind it. The fresh reviewer gets the notes too, and checks that the slice doc says what they say.
 - **A slice that is too big is split.** When a slice would take more than about ten task cards, the lead agent recommends splitting it, before Approve if it can tell by then. The owner decides.
 
 Five and ten are starting points, not measured limits. Change them when [the numbers](#what-to-add-later-and-when) say so.
@@ -437,7 +438,7 @@ An agent that reviews its own work repeats its own misunderstanding. So every re
 
 | When | What is reviewed |
 |---|---|
-| Before Approve | The contract, with its Security part, against the behaviour sheet. For a research slice, the questions, and later the answers and their sources |
+| Before Approve | The contract, with its Security part, against the behaviour sheet, and the slice doc against any research notes. For a research slice, the questions, and later the answers and their sources |
 | When a slice is amended | Only the changed rows, against the contract |
 | After `plan` writes the task cards | Whether each task card can be followed on its own, and whether together they cover every behaviour-sheet row |
 | Before the pull request of a task card or a fix merges | The work, in two passes |
