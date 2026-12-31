@@ -49,7 +49,7 @@ Writes a slice's task cards and opens its slice issue. The method explains why: 
 
 6. **Fresh review.** Give each task card on its own to a fresh agent that did not write the task cards, one agent per task card so it sees no other, and ask whether an agent that has never seen the project could do it with only that file and the code. Then give a fresh agent the slice doc and every task card, with your list of row → task card, and ask whether every B and N row is covered or marked as waiting for a spike, and whether "Core" is right for each. Fix what it finds, and review again until it passes. If you cannot start a fresh agent, ask the owner to open a new session for the review.
 
-7. **Commit, push and open the slice issue.** Commit on the slice branch and push it.
+7. **Commit, push and open the slice issue.** Commit on the slice branch and push it; if it has no upstream yet, push with `git push -u origin slice/NN-topic`.
    - **First run:** open the slice issue on GitHub from [the template](../../templates/slice-issue.md): the links, the Approve line copied from the slice doc's "Approved" line and any "Amended" lines, and one unticked line per task card. Put the issue number on the slice doc's "Slice issue" line and on each task card, commit and push.
    - **Issue already open:** edit the existing issue's "Task cards" checklist; do not open a new issue. Add an unticked line for each new task card, in build order. For a rewritten task card, untick its line if it was ticked and say "rewritten" on it; for a split one, replace its line with one line per new task card. Leave the lines of merged task cards ticked. Add a comment on the issue saying which task cards changed and why.
 
