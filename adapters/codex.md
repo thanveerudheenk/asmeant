@@ -56,6 +56,10 @@ enabled = false
 
 Run `$asmeant-setup` in the project. Among other things, it writes the Asmeant section into the project's `AGENTS.md`, between the `<!-- asmeant:start -->` and `<!-- asmeant:end -->` markers, from [the template](../templates/agents-md-section.md). Codex reads `AGENTS.md` from the project root down to the current folder, so every Codex session in the project sees the rules.
 
+## Models for subagents
+
+Codex starts a subagent on the session's model unless it is told otherwise. To choose, add a `codex` entry to `models` in `asmeant.json`, with model names Codex accepts: see [models for subagents](../method/asmeant.md#models-for-subagents). If the agent Codex starts has a file of its own in `.codex/agents/` that sets a `model`, Codex uses that one instead.
+
 ## No guard hook: the rules are followed as written
 
 The guard hook is part of the Claude Code plugin, and it does not run in Codex. In Codex, `protectedPaths` and `gatedCommands` in `asmeant.json` are rules the agent follows as written, from the `AGENTS.md` section. Nothing asks the owner before a protected edit or a gated command.

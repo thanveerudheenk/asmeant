@@ -84,7 +84,7 @@
           "default": "docs/research"
         },
         "taskCards": {
-          "description": "The folder that holds one subfolder per open slice, named like its slice doc, with the slice's task cards inside, each named NN-topic.md. A slice's subfolder is deleted at close.",
+          "description": "The folder that holds one subfolder per open slice, named like its slice doc, with the slice's task cards inside, each named NN-topic.md, and an overview.md that lists them. A slice's subfolder is deleted at close.",
           "type": "string",
           "minLength": 1,
           "default": "tasks"
@@ -132,6 +132,38 @@
         "minLength": 1
       },
       "examples": [["CONTRIBUTING.md", "docs/security-rules.md"]]
+    },
+    "models": {
+      "description": "Optional. The model each kind of subagent runs on, with one entry per agent tool, such as claude-code or codex. The lead agent reads only the entry for the tool it is running in. With no entry, or no model for a role, it starts the subagent without naming a model, which in Claude Code and Codex means the session's model. The lead agent itself is not here: the owner chooses its model in the tool.",
+      "type": "object",
+      "additionalProperties": {
+        "description": "The models for one agent tool. Each is a name that tool accepts when it starts a subagent.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "executor": {
+            "description": "Builds task cards and fixes marked standard.",
+            "type": "string",
+            "minLength": 1
+          },
+          "strongExecutor": {
+            "description": "Builds task cards and fixes marked strong, which need judgment that no check can settle.",
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "description": "Does every fresh review.",
+            "type": "string",
+            "minLength": 1
+          },
+          "researcher": {
+            "description": "Answers one research question in a note of its own.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "examples": [{ "claude-code": { "executor": "sonnet", "strongExecutor": "opus", "reviewer": "opus" } }]
     }
   },
   "$defs": {

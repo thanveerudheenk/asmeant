@@ -1,6 +1,6 @@
 ---
 name: asmeant-status
-description: Shows where every Asmeant slice stands, without changing anything. Lists each slice that is open or left behind, with its step, its task cards ticked, its slice issue, its branch and the folder on this machine where that branch is checked out, and the same for fix, task-card, exercise and setup branches. Warns where the branches, the slice map and the slice issues disagree. Use when opening a project to see what is in progress, before starting or carrying on a slice, or to find which worktree holds which branch.
+description: Shows where every Asmeant slice stands, without changing anything. Says first what is waiting on the owner. Lists each slice that is open or left behind, with its step, its task cards ticked, its slice issue, its branch and the folder on this machine where that branch is checked out, and the same for fix, task-card, exercise and setup branches. Warns where the branches, the slice map and the slice issues disagree. Use when opening a project to see what is in progress, before starting or carrying on a slice, or to find which worktree holds which branch.
 ---
 
 # asmeant-status
@@ -19,12 +19,12 @@ Reports where each slice stands, so that anyone opening the project sees what is
 
 1. **Read the base branch.** From the base branch named in `asmeant.json`, as pushed when there is a remote, read the brief at `paths.brief`: its slice map, its "Open slices" line, and its "Approved at Frame" date. If the brief there has no Frame date, report that the project is not framed yet, and stop: if the brief is approved on `asmeant/setup` but not merged, ask the owner to merge that branch; otherwise offer `asmeant-frame`.
 
-2. **Read each slice branch.** List the `slice/*` branches, local and pushed. Where a branch has both copies, read the newer one, and note when the local copy has commits not pushed, or is behind. On each branch, read its own brief and its slice doc at `paths.slices`: the slice's row on the slice map, the slice doc's "Kind" line, if any, and its "Approved" and "Slice issue" lines. Then give the slice one state, by [the rule the skills share](../../method/asmeant.md#seeing-what-is-open):
+2. **Read each slice branch.** List the `slice/*` branches, local and pushed. Where a branch has both copies, read the newer one, and note when the local copy has commits not pushed, or is behind. On each branch, read its own brief and its slice doc at `paths.slices`: the slice's row on the slice map, the slice doc's "Kind" line, if any, and its "Approved", "Fresh review" and "Slice issue" lines. Then give the slice one state, by [the rule the skills share](../../method/asmeant.md#seeing-what-is-open):
    - **Open:** its branch marks it "In progress" or "Done", and the base branch's slice map does not mark it "Done".
    - **Left behind:** the base branch marks it "Done", but its branch is still there. The owner merged it, and step 8 of `asmeant-close` removes the branch and any worktree.
    - **Unclear:** anything else. Say what you found. Two known cases: a branch whose row is "Planned" again, because `asmeant-shape` set the slice aside for a research slice and kept the branch for work to come back to; and a branch with no slice doc yet, because `asmeant-shape` has only just started it.
 
-3. **Read the slice issues and pull requests.** Read the open issues titled "Slice NN: …", and any closed one whose slice branch, or any of whose `task/*` branches, is still there. From each, read how many task-card lines are ticked out of how many, the "Acceptance pack" line, how many acceptance pack comments the issue has (comments whose first line is the template's heading, `# Acceptance pack: slice NN, …`), and when the last one was posted, and every round on the Accept line. Look for a pull request from each slice branch into the base branch, and from each `fix/*` branch.
+3. **Read the slice issues and pull requests.** Read the open issues titled "Slice NN: …", and any closed one whose slice branch, or any of whose `task/*` branches, is still there. From each, read how many task-card lines are ticked out of how many, the "Acceptance pack" line, how many acceptance pack comments the issue has (comments whose first line is the template's heading, `# Acceptance pack: slice NN, …`), and when the last one was posted, and every round on the Accept line. Read the comments on each open slice issue for a question to the owner that has no answer after it. Judge by what the comments say, not by who posted them: agents often post from the owner's own account. Look for a pull request into the base branch from each slice branch, each `fix/*` branch and `asmeant/setup`, and note which are drafts.
 
 4. **Work out each open slice's step.** Go down the list for its kind, and take the last line that matches.
 
@@ -58,7 +58,13 @@ Reports where each slice stands, so that anyone opening the project sees what is
    - a local slice branch with commits not pushed: the session working on it;
    - a worktree whose folder is gone, or whose branch git marks "[gone]": the owner, who can remove it with `git worktree prune` or `git worktree remove`.
 
-7. **Report.** Lead with one line: how many slices are open, out of the limit on the "Open slices" line, or out of two, the default, if the brief has no such line. Then one table, one row per slice, open ones first:
+7. **Report.** Lead with one line: how many slices are open, out of the limit on the "Open slices" line, or out of two, the default, if the brief has no such line. Then **Waiting on you**, one line for each thing only the owner can do, with a link and the folder to do it in, or "Nothing is waiting on you":
+   - a draft ready for Approve: the slice doc has a date on its "Fresh review" line and none on its "Approved" line;
+   - a slice waiting for Accept;
+   - a pull request into the base branch that is ready to merge, not a draft: a slice's, a fix's or the setup branch's;
+   - a question on a slice issue with no answer yet, quoted in a few words.
+
+   If GitHub could not be reached, say that this list leaves out pull requests and questions. Then one table, one row per slice, open ones first:
 
    | Slice | State | Step | Task cards ticked | Issue | Branch | Folder |
    |---|---|---|---|---|---|---|

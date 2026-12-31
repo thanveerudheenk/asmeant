@@ -36,7 +36,9 @@ The [glossary](glossary.md) defines the terms this page uses. The examples on th
 | Role | Who | Does |
 |---|---|---|
 | **Owner** | The one person who decides what is built | Approves the project brief, and each slice's behaviour sheet with a plain summary of its contract: the owner approves behaviour, not technical detail. Makes the business decisions, tries each slice and accepts or rejects it, and merges each slice and each fix into the base branch. |
-| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, dispatches executors, merges task-card pull requests into the slice branch, sorts problems found [outside the slice](#work-outside-the-slice), and keeps the slice issue current. |
+| **Lead agent** | The agent session the owner talks to | Runs the skills, writes the docs, behaviour sheets, contracts and task cards, hands the heavy reading and writing of a big slice to fresh agents, dispatches executors, merges task-card pull requests into the slice branch, sorts problems found [outside the slice](#work-outside-the-slice), and keeps the slice issue current. |
+| **Researcher** | A fresh agent, one per question | When a slice has more than one question to research, answers one of them in a research note of its own. See [keeping context small](#keeping-context-small). |
+| **Task-card writer** | A fresh agent, one per task card | On a slice with more than about five task cards, writes one of them, from the list the lead agent has settled. |
 | **Executor** | A fresh agent, one per task card or fix | Works on one task card in its own worktree, on the task card's own branch, and hands back when its accept checks pass. |
 | **Fresh reviewer** | A fresh agent that did not write what it reviews | Before Approve, checks each slice's contract, its Security part included, against its behaviour sheet. After Approve, checks that each task card can be followed on its own and that the task cards cover every behaviour-sheet row. Then reviews each task card's work in two passes: against the task card, then for code quality and security. Before Accept, reviews the security of the whole slice. See [reviews](#reviews). |
 | **Outside reviewer** | A human who did not build the project | Reviews the Core code before launch. Arranged by the owner and tracked on the launch gate. |
@@ -89,7 +91,8 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 
 **plan** turns the approved behaviour sheet and contract into work.
 - It stops if the verify command or the Core paths still read `set later by asmeant-frame`.
-- It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card.
+- It first settles the list of task cards, and what each one provides to the ones after it.
+- It writes the task cards, turning every row of the behaviour sheet into a scenario check in some task card. On a big slice, a fresh agent writes each one.
 - It opens the **slice issue** on GitHub.
 
 **build** works through the task cards. For each one, it dispatches an executor in its own worktree, has a fresh reviewer check the result in [two passes](#two-passes-for-each-task-card), opens the pull request into the slice branch, runs the verify command on the task-card branch, merges it, and ticks the task card on the slice issue. It runs the verify command itself before every merge, whether or not the project has CI.
@@ -103,7 +106,7 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - It opens the slice pull request into the base branch, which the owner merges.
 - It offers the next slice: the first one on the slice map that is "Planned" and whose needs are all "Done". If other slices are still open, it says so: the next slice can start beside them, as [open slices at once](#open-slices-at-once) allows.
 
-**status** runs at any time, and changes nothing. It shows every slice that is open, with its step, its task cards ticked, its slice issue, its branch and the folder on this machine that has the branch checked out. See [seeing what is open](#seeing-what-is-open).
+**status** runs at any time, and changes nothing. It shows every slice that is open, with its step, its task cards ticked, its slice issue, its branch and the folder on this machine that has the branch checked out. It lists what is waiting on the owner first. See [seeing what is open](#seeing-what-is-open).
 
 **fix** runs outside the loop, at any time after Frame. It makes one bug fix or refactor that no open slice needs, on its own branch, and opens a pull request that the owner merges. See [the fix path](#the-fix-path).
 
@@ -123,6 +126,17 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 | `plan` and `build` | Skipped. |
 | `prove` | Opens the slice issue, since `plan` did not. Its acceptance pack sets each question beside its answer, in place of the scenario report, the security review and the demo. A rejection goes back to `shape`, to change the notes or the questions. |
 | `close` | Works as usual, with no task cards to delete. |
+
+### Keeping context small
+
+An agent works worse as its session fills up: early details get lost, and a long session that its tool summarises to make room loses more. So the work is kept in files, and no session has to hold a whole slice.
+
+- **A new session for each step.** Everything the next step needs is in the slice doc, the research notes, the task cards and the slice issue. At the end of `shape`, `plan`, `build` and `prove`, the lead agent writes down anything the owner said that is in none of them yet, commits, and asks the owner to start the next step in a new session, in the slice's folder. In Claude Code, `/clear` starts one. `build` can also change session between any two task cards, because the slice issue shows which one is next.
+- **Fresh agents do the heavy reading and writing.** The lead agent keeps the conversation with the owner, the behaviour sheet and the contract. When a slice has more than one question to research, each question goes to a researcher of its own. When it has more than about five task cards, the lead agent first settles the list of task cards and what each one provides to the ones after it, and then a fresh task-card writer writes each one. On a smaller slice the lead agent does both itself, because every handover costs tokens and loses some detail.
+- **Short reports.** A researcher or a task-card writer reports back in under about 200 words: the result, the file it saved, what it is unsure about, and what needs the owner's decision. The detail stays in the file, and the lead agent opens it when it needs to.
+- **A slice that is too big is split.** When a slice would take more than about ten task cards, the lead agent recommends splitting it, before Approve if it can tell by then. The owner decides.
+
+Five and ten are starting points, not measured limits. Change them when [the numbers](#what-to-add-later-and-when) say so.
 
 ### The slice map
 
@@ -196,7 +210,7 @@ An extra condition is part of the limit: a new slice that would break it does no
 
 Opening a project cold, the base branch does not say what is in progress: "In progress" is written on each slice's own branch, and the base branch shows a slice only once it is "Done". Every skill that needs the open slices finds them by one rule: a slice is **open** when its `slice/*` branch marks it "In progress" or "Done" and the base branch's slice map does not yet mark it "Done". The skills read the base branch's map, not git's record of merged branches, which a squash merge leaves wrong.
 
-`asmeant-status` applies that rule for the owner, and reads nothing but git and the slice issues, so it needs no tool of the project's own. For each slice it gives:
+`asmeant-status` applies that rule for the owner, and reads nothing but git, the slice issues and the pull requests, so it needs no tool of the project's own. It starts with what is **waiting on the owner**: a draft ready for Approve, a slice ready for Accept, a pull request ready to merge, or a question on a slice issue with no answer yet. Then, for each slice, it gives:
 
 - its state: open, or **left behind**, when the base branch marks it "Done" but its branch is still there;
 - its step, worked out from the slice doc and the slice issue: shaping, approved, building with how many task cards are ticked, built, waiting for Accept, rejected (waiting for plan, being rebuilt, or waiting for prove), accepted, or waiting for the owner to merge, and for a research slice, researching or answered;
@@ -224,13 +238,41 @@ A project lives in one repository; a project split across several repositories i
 - the path patterns that count as Core;
 - where the project brief, decision records, slice docs, research notes, task cards and launch gate live. The defaults are `docs/project.md`, `docs/decisions/`, `docs/slices/`, `docs/research/`, `tasks/` with one folder per open slice, and `docs/launch-gate.md`. The launch gate file exists only for a project with real users;
 - which paths agents may not edit, and which commands need the owner's say-so;
-- the project's own review and coding rules, under `reviewRules`, if it has any. See [reviews](#reviews).
+- the project's own review and coding rules, under `reviewRules`, if it has any. See [reviews](#reviews);
+- the models subagents run on, under `models`, if the owner wants to choose them. See [models for subagents](#models-for-subagents).
 
 Only the verify command and the Core paths are required. On a new project, `setup` writes each as the words `set later by asmeant-frame`, and `frame` replaces them with real values. The schema accepts those words; `plan` does not, and stops until they are replaced.
 
 In Claude Code, the plugin's guard hook asks the owner before an edit to a protected path or a gated command, so the owner decides in the permission prompt. With other tools, agents follow them as written rules.
 
 The guard hook is a safety net against mistakes, not a security boundary. A gated command is matched by how it starts, so the same command written another way, or run from a script, gets past it. The hook sees only the edit and write tools, so a shell command can still write a protected path without asking. Pushing a setup, slice, task-card or fix branch is not gated, because agents may push those; the gated commands that `setup` recommends stop only pushes to the base branch and force pushes. What keeps the base branch safe is branch protection on GitHub, so that nothing reaches it without a pull request. `setup` asks the owner to turn it on. GitHub Free has no branch protection on private repositories: there, only the guard hook and the written rules keep agents off the base branch, so the owner checks what agents push.
+
+### Models for subagents
+
+The lead agent starts other agents: executors, reviewers and researchers. `models` in `asmeant.json` lets the owner choose the model each of them runs on, for each agent tool the project is worked on with. It is optional. A project worked on in both Claude Code and Codex might have:
+
+```json
+{
+  "models": {
+    "claude-code": { "executor": "sonnet", "strongExecutor": "opus", "reviewer": "opus" },
+    "codex": { "executor": "the-name-of-a-model" }
+  }
+}
+```
+
+| Role | What it runs |
+|---|---|
+| `executor` | Task cards and fixes marked standard, which is most of them |
+| `strongExecutor` | Task cards and fixes marked strong. See [standard and strong](#standard-and-strong) |
+| `reviewer` | Every fresh review |
+| `researcher` | One research question each |
+
+- **How it is read.** The lead agent finds the entry for the tool it is running in, then the role. If either is missing, it starts the subagent without naming a model. In Claude Code and Codex, the subagent then runs on the session's model, unless the owner has set another default in the tool.
+- **Names.** Use a name the tool accepts when it starts a subagent. In Claude Code, that is a short name such as `opus`, `sonnet` or `haiku`, which moves to newer versions by itself. A name with a version in it has to be changed by hand when that version is retired.
+- **A name the tool refuses.** The lead agent starts the subagent without naming a model, tells the owner, and carries on.
+- **What the owner says in the session** comes before this setting.
+
+Two agents are left out on purpose. The lead agent is the session the owner opens, so the owner chooses its model in the tool: nothing written in a file can change the model of a session that is already running. A task-card writer always runs on the session's model, because a weak task card leads to weak code.
 
 ### ID schemes
 
@@ -317,6 +359,7 @@ A task card is one unit of agent work.
 - **Self-contained.** An executor can follow it without reading anything else, apart from the files it names. It states the goal, the part of the contract it builds, the files to touch, the rules it must keep (by number), its accept checks, and the Core protections that apply.
 - **Small.** About 400 changed lines, tests included and generated files left out. Past about 600, split it into two task cards.
 - **One of four kinds.** Most are a *build*: they make part of the contract. A *bug fix* puts right code that breaks what a doc says. A *refactor* changes how code is laid out and not what it does. A *spike* answers one question with code that is thrown away, so most of the rules below do not apply to it: see [research](#research).
+- **Standard or strong.** Its "Executor" line says which kind of executor builds it: see [standard and strong](#standard-and-strong).
 - **Bug fixes start with a failing test.** A bug fix starts with a failing test that shows the bug; the fix doesn't edit that test.
 - **On its own branch.** The executor first checks that it is on the task card's branch, and stops if it is not.
 - **Done means its checks pass.** A task card's accept checks include its scenarios, and they pass before the pull request is opened, not after the slice is merged. Each scenario check's expected result names the tests it runs, or how many, so a run that matches no test counts as a failure, not a pass.
@@ -324,6 +367,17 @@ A task card is one unit of agent work.
 - **Tracked on the slice issue.** The issue's checklist shows which task cards are merged. Agents may tick and edit it without asking.
 - **A file, not an issue.** Task cards live as files in the slice's task-card folder, because executors read them inside their worktrees, and a long task card can outgrow a tracker's size limit for an issue's text.
 - **Deleted at close.** When the slice closes, its task-card folder is deleted. The slice doc links to the folder at its last commit. That commit outlives the slice branch: the base branch's history keeps it after a merge commit, and GitHub keeps it with the slice pull request after a squash merge.
+
+### Standard and strong
+
+Most task cards are **standard**: the task card says exactly what to build, and its checks show whether it is right, so a cheaper model can build it. A **strong** task card needs judgment that no check can settle, so it goes to a stronger model. Two examples:
+
+- the first screen of its kind, with no design to copy. The screens after it reuse its parts, so they are standard;
+- a change whose parts depend on each other so closely that it cannot be split into simpler task cards.
+
+`plan` decides this before anything is built, and writes the reason on the task card. First it makes the task card as exact as it can: a picture to match, or sizes, spacing, wording and states that are written down, leave less to judge. Touching Core is not a reason on its own, because the [Core protections](#core-protections) and the fresh review are there for that.
+
+The models for both are in `asmeant.json`: see [models for subagents](#models-for-subagents).
 
 ## Work outside the slice
 
@@ -430,7 +484,7 @@ Every doc has a lifetime, and the rules follow from it.
 | **Durable** | The project brief, decision records, slice docs, `AGENTS.md` | Updated in the same pull request as the code they describe. A decision record is never edited once accepted, except to mark it replaced: a new record replaces it and names the one it replaces. Each slice doc carries a "Last verified" line, which reads "not yet, slice open" until `close` stamps it with a date. |
 | **Dated record** | Research notes | True on the date they carry, and never updated after the checkpoint they were written for. What they decided lives in slice decisions and decision records, which are kept current. If a question comes up again, a new note answers it and names the old one. |
 | **Source of detail** | Types, schemas, API snapshots, and tests named after the rule they check | Docs point to them rather than repeat them, so the two cannot drift apart. |
-| **In flight** | Task cards | Exist only while their slice is open. |
+| **In flight** | Task cards, and the `overview.md` that lists them | Exist only while their slice is open. |
 | **Gone** | A finished slice's task cards | Deleted at close. The slice doc links to their last commit, which outlives the slice branch: see [task cards](#task-cards). |
 
 ### Keeping slice docs current
@@ -487,7 +541,7 @@ Who hands back to whom:
 - An executor hands back to the lead agent.
 - The lead agent hands back to the owner, on the slice issue, when the question is one only the owner can answer.
 
-A task card that stays stuck goes back to `asmeant-plan`, to be rewritten or split. It is not handed to a bigger model to push through.
+A task card that stays stuck goes back to `asmeant-plan`, to be rewritten or split. It is not handed to a bigger model to push through. `plan` may mark the rewritten task card [strong](#standard-and-strong), but only when the work itself needs judgment, never just because the first try failed.
 
 A hand-back says what was done, what is blocked and why, and the question, with a recommended answer. The agent leaves the branch clean, with all work committed or none, so the next agent can pick it up.
 

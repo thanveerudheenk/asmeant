@@ -5,7 +5,9 @@
 // reviewRules is optional, with a default checklist that exists, a project with
 // no real users needs no launch gate file, with the same "Real users" words
 // wherever the skills, templates and method use them, and the limit on open
-// slices is each project's own, on the brief's "Open slices" line.
+// slices is each project's own, on the brief's "Open slices" line. models is
+// optional, takes only the roles the method names, and every skill that starts a
+// subagent reads it.
 
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -92,7 +94,7 @@ describe('default paths', () => {
 
 /**
  * Checks a value against the parts of JSON Schema this schema uses: type,
- * required, properties, additionalProperties: false, minLength, minItems,
+ * required, properties, additionalProperties, minLength, minItems,
  * uniqueItems, items, anyOf, const and local $ref. Returns a list of problems,
  * empty if none.
  */
@@ -119,6 +121,7 @@ function problems(value, node, where = '$') {
     for (const [key, v] of Object.entries(value)) {
       if (node.properties?.[key]) found.push(...problems(v, node.properties[key], `${where}.${key}`));
       else if (node.additionalProperties === false) found.push(`${where}: ${key} is not allowed`);
+      else if (typeof node.additionalProperties === 'object') found.push(...problems(v, node.additionalProperties, `${where}.${key}`));
     }
   }
   return found;
@@ -166,6 +169,50 @@ describe('reviewRules', () => {
       '../skills/asmeant-prove/SKILL.md',
     ]) {
       assert.ok(read(file).includes('reviewRules'), `${file} should name reviewRules`);
+    }
+  });
+});
+
+describe('models for subagents', () => {
+  const base = { verifyCommand: 'npm run verify', corePaths: [] };
+  const roles = Object.keys(schema.properties.models.additionalProperties.properties);
+  // The skills that start a subagent.
+  const STARTERS = ['shape', 'plan', 'build', 'prove', 'fix'];
+
+  it('is optional, and so is every tool and every role in it', () => {
+    assert.ok(!schema.required.includes('models'));
+    for (const models of [{}, { codex: {} }, { 'claude-code': { executor: 'sonnet' } }]) {
+      assert.deepEqual(problems({ ...base, models }, schema), [], JSON.stringify(models));
+    }
+  });
+
+  it('refuses a role it does not know, such as the lead agent, and an empty or missing name', () => {
+    for (const entry of [{ leadAgent: 'opus' }, { orchestrator: 'opus' }, { executor: '' }, { executor: null }, 'sonnet']) {
+      assert.notDeepEqual(problems({ ...base, models: { 'claude-code': entry } }, schema), [], JSON.stringify(entry));
+    }
+  });
+
+  it('has the same roles in the schema and in the table in the method', () => {
+    const section = method.slice(method.indexOf('### Models for subagents'), method.indexOf('### ID schemes'));
+    assert.deepEqual([...section.matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]), roles);
+  });
+
+  it('gives an example in the method that the schema accepts', () => {
+    const section = method.slice(method.indexOf('### Models for subagents'), method.indexOf('### ID schemes'));
+    const example = JSON.parse(/```json\n([\s\S]*?)```/.exec(section)[1]);
+    assert.deepEqual(problems({ ...base, ...example }, schema), []);
+  });
+
+  it('is read by every skill that starts a subagent', () => {
+    for (const name of STARTERS) {
+      assert.match(read(`../skills/asmeant-${name}/SKILL.md`), /look up its role in `models` in `asmeant\.json`/, name);
+    }
+  });
+
+  it('has a task card say standard or strong, and build and fix choose the executor by it', () => {
+    assert.match(read('../templates/task-card.md'), /^Executor: \{standard, or strong and why\}$/m);
+    for (const name of ['build', 'fix']) {
+      assert.ok(read(`../skills/asmeant-${name}/SKILL.md`).includes('`strongExecutor`'), name);
     }
   });
 });

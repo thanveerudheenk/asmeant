@@ -144,8 +144,12 @@ Each skill is a folder with a `SKILL.md` in the Agent Skills format, and an `age
 - [asmeant-build](skills/asmeant-build/SKILL.md): works through the task cards one at a time: a fresh executor, a fresh review in two passes (the task card, then code and security), then one pull request into the slice branch.
 - [asmeant-prove](skills/asmeant-prove/SKILL.md): runs every scenario, has the security of the whole slice reviewed, prepares the hands-on demo and posts the acceptance pack, up to the Accept checkpoint.
 - [asmeant-close](skills/asmeant-close/SKILL.md): after Accept, tidies the slice's docs and opens the slice pull request for the owner to merge.
-- [asmeant-status](skills/asmeant-status/SKILL.md): at any time, shows which slices are open, the step each one is at, its slice issue, its branch and the folder on this machine that has the branch checked out, and warns where they disagree. It changes nothing.
+- [asmeant-status](skills/asmeant-status/SKILL.md): at any time, shows what is waiting on you, which slices are open, the step each one is at, its slice issue, its branch and the folder on this machine that has the branch checked out, and warns where they disagree. It changes nothing.
 - [asmeant-fix](skills/asmeant-fix/SKILL.md): outside the loop, makes one bug fix or behaviour-preserving refactor that no open slice needs, and opens a pull request for the owner to merge.
+
+## Choosing models
+
+Subagents run on your session's model unless you choose otherwise. To build most task cards on a cheaper model, and the few that need more judgment on a stronger one, set `models` in `asmeant.json`, for each agent tool you use: see [models for subagents](method/asmeant.md#models-for-subagents).
 
 ## Templates
 

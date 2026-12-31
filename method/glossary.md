@@ -56,7 +56,7 @@ A short file in `docs/decisions/`, numbered 001, 002… unless the project has i
 
 ## Executor
 
-A fresh agent that does the work of one task card, or one fix, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens.
+A fresh agent that does the work of one task card, or one fix, in its own worktree on the task card's own branch. It sees only the task card and the files it names, and hands back to the lead agent when its accept checks pass or a stop condition happens. It is standard or, for work that needs judgment no check can settle, [strong](#strong-executor).
 
 ## Exercise
 
@@ -116,7 +116,7 @@ The section of the project brief that lists the first things to do before launch
 
 ## Lead agent
 
-The agent session the owner talks to. It runs the skills, writes the docs and task cards, starts executors and fresh reviewers, merges task-card pull requests into the slice branch, and keeps the slice issue current.
+The agent session the owner talks to. It runs the skills, writes the docs and task cards, starts researchers, task-card writers, executors and fresh reviewers, merges task-card pull requests into the slice branch, and keeps the slice issue current.
 
 ## Learning
 
@@ -162,6 +162,10 @@ The list, in each slice doc, of what is still unproven about the slice, in plain
 
 A dated record of what was looked up for a slice: the question, the options, the sources and a recommendation, with every claim marked "(researched: source)" or "(guess)". It lives in `docs/research/`, and is never updated after the checkpoint it was written for. What it decided is kept current in the slice doc and the decision records.
 
+## Researcher
+
+A fresh agent that answers one research question in a research note of its own, when a slice has more than one, and reports back to the lead agent in a few lines.
+
 ## Research slice
 
 A slice that answers questions and writes no code. The owner approves a list of questions, Q1, Q2…, at Approve and reads the answers at Accept. It has no behaviour sheet, contract or task cards, and skips `plan` and `build`.
@@ -202,9 +206,17 @@ The table of slices in the project brief, in build order. Each row has what the 
 
 A task card for a question that only code can answer. Its branch is never merged: the answer is recorded as a decision in the slice doc, and the branch is deleted. In a bookshop, one might find out whether the payment provider's test mode can send a failed payment.
 
+## Strong executor
+
+An executor on a stronger model, for a task card that needs judgment no check can settle, such as the first screen of its kind with no design to copy. `plan` marks the task card "strong" and says why, and `models` in `asmeant.json` can name the model.
+
 ## Task card
 
 One unit of agent work. A task card is one self-contained file that an agent can follow without any other context, and it becomes one pull request into the slice branch. It is one of four kinds: build, bug fix, refactor or spike. A spike is never merged.
+
+## Task-card writer
+
+A fresh agent that writes one task card, on a slice with more than about five, from the list the lead agent has settled.
 
 ## Two-pass review
 
