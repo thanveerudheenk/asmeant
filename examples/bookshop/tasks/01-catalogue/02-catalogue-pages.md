@@ -6,6 +6,7 @@ Task-card branch: `task/01-catalogue/02-catalogue-pages`
 Depends on: 01
 Kind: build
 Core: no
+Executor: standard
 Planned at: commit `7dd5363`, 2026-12-18
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.

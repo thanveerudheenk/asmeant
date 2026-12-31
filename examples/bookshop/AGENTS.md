@@ -21,12 +21,12 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - At any checkpoint, the owner may ask "why?" about any technical choice. Answer in plain words, with the trade-off: what was gained, what was given up, and what else was possible.
 - If the project brief says "Learning: on", each slice doc also has an Options section, which the owner chooses from at Approve, and a How it works section, written at prove. With no such line, Learning is off.
 - **shape** writes a research note first if the slice needs one, then drafts the slice's behaviour sheet and contract. A fresh reviewer checks the contract against the sheet before the owner sees either. At Approve, the owner approves behaviour, not technical detail.
-- **plan** writes the task cards from the approved sheet and contract, and opens the slice issue on GitHub.
+- **plan** settles the list of task cards, writes them from the approved sheet and contract, and opens the slice issue on GitHub.
 - **build** gives each task card to a fresh executor in its own worktree, on the task card's own branch. The lead agent opens one pull request per task card into the slice branch, and merges it once the checks pass and a fresh reviewer approves. The review has two passes: against the task card, then code and security, against `reviewRules` in `asmeant.json` or Asmeant's default checklist.
 - **prove** runs every scenario, has a fresh reviewer check the security of the whole slice, and posts the acceptance pack on the slice issue.
 - A **research slice** answers questions and writes no code. The owner approves the questions at Approve, and it goes from **shape** straight to **prove**.
 - **close** runs after Accept. Only the owner merges the slice into `main`.
-- **status** shows which slices are open, the step each is at, and the folder that has each branch checked out. It changes nothing.
+- **status** shows which slices are open, the step each is at, and the folder that has each branch checked out, and lists first what is waiting on the owner. It changes nothing.
 - **fix** makes one bug fix or refactor that no open slice needs, on its own `fix/` branch, with the same two-pass review. Only the owner merges it.
 
 ### Rules
@@ -35,6 +35,8 @@ fix: a bug fix or refactor that no open slice needs → pull request → owner m
 - A task card that touches a Core path (`corePaths` in `asmeant.json`) carries every Core protection that applies: constraints, race tests, property tests, mutation proof and a fresh review. Any it skips is named, with the reason, in the slice's remaining risks.
 - A review finding is "blocking" (a security hole, a wrong result or a broken rule) or a "note". Blocking findings are fixed before the work merges; in the security review of a whole slice, only the owner can choose to leave one. Notes are fixed, or listed in the slice's remaining risks. Nothing is dropped silently.
 - A bug fix starts with a failing test that shows the bug; the fix does not edit that test.
+- Each step of a slice starts in a new session, in the slice's folder. Before a step ends, write down anything the owner said that the next step needs. When a slice has more than one research question, or more than about five task cards, fresh agents write the notes and the task cards, and report back briefly, never leaving out a doubt, a risk or a decision for the owner. Read the part of a note behind a decision or contract line before writing it.
+- Subagents run on the models under `models` in `asmeant.json`, by the tool you are running in and the role. With nothing set there, name no model. A task card marked "strong" goes to `strongExecutor`; only `asmeant-plan` marks one, before it is built.
 - Docs that describe code change in the same pull request as the code. A decision record is never edited after it is accepted, except to mark it replaced.
 - After Approve, only the owner can change the behaviour sheet or the contract. Ask on the slice issue. If they agree, record the change as a new decision, add an "Amended: {date}, D#, {change}" line under "Approved:" in the slice doc, and have `asmeant-plan` rewrite or add task cards.
 - When a slice changes a decision or contract line in an earlier slice doc, mark the old line "Changed by slice NN, D#" instead of rewriting it. A refactor that keeps behaviour the same does not edit slice docs, except to fix the path of a file it moves.

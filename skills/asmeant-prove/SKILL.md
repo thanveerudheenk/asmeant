@@ -13,6 +13,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 - Read `asmeant.json`, the brief's "Real users" line, and the slice doc. If the slice doc says "Kind: research slice", follow [a research slice](#a-research-slice) below, which has no task cards and may have no slice issue yet.
 - Read the slice issue and the task cards in `paths.taskCards/NN-topic/`. If a task card on the slice issue is still unticked, stop and offer `asmeant-build`.
 - Check that the repo is on GitHub and that you can create issues and pull requests there, for example with `gh auth status`. If not, stop: this skill needs GitHub, and there is no way round it. Tell the owner what is missing.
+- **Models for subagents:** before you start a subagent, look up its role in `models` in `asmeant.json`, as [models for subagents](../../method/asmeant.md#models-for-subagents) says. With nothing set, name no model.
 - Pull the latest slice branch `slice/NN-topic`, if it has been pushed, and work on it.
 
 ## Steps
@@ -33,7 +34,7 @@ Shows the owner what the slice does, and takes it to Accept. The method explains
 6. **Post the acceptance pack** on the slice issue as a comment, from [the template](../../templates/acceptance-pack.md). List every "Amended:" line of the slice doc under "Amendments since Approve", so the owner judges the slice against the amended sheet. If the slice doc says "Learning: on", add one or two exercises under "Change it yourself": small changes the owner can make and test, with the exact steps. Do each one yourself first, on a branch you then delete. With Learning off, delete that section. The pack's remaining-risks part is a link to the slice doc's "Remaining risks" at the commit from step 4. Link the comment on the issue's "Acceptance pack" line.
 
 7. **Accept checkpoint.** Tell the owner the pack is ready, and wait. Never mark the checkpoint passed for the owner. If they ask "why?" about any technical choice, answer in plain words, with the trade-off.
-   - On Accept: write "{date}: accepted" on the issue's Accept line, then offer `asmeant-close`.
+   - On Accept: write "{date}: accepted" on the issue's Accept line, then offer `asmeant-close`, in a new session in the slice's folder (in Claude Code, `/clear` starts one).
    - On rejection: write the date and the owner's reasons on the Accept line, one line per round. Run `asmeant-plan` to turn each reason into new or changed task cards. Then run `asmeant-build`, and `asmeant-prove` again.
 
 ## A research slice

@@ -6,6 +6,7 @@ Task-card branch: `task/{slice NN}-{slice topic}/{NN}-{topic}`
 Depends on: {task card numbers, or "none"}
 Kind: {build, bug fix, refactor or spike}
 Core: {yes or no}
+Executor: {standard, or strong and why}
 Planned at: commit `{short hash}`, {YYYY-MM-DD}
 
 > How to fill this in: save as `tasks/{slice NN}-{slice topic}/{NN}-{topic}.md`. Write it for an executor that has seen nothing else: not the planning conversation, the slice doc or the other task cards. A capable agent follows clear instructions well but fills gaps badly, so put everything it needs in this file. Aim for about 400 changed lines, tests included; past about 600, split it. Replace each `>` guidance block, and delete the guidance, the examples and this note.
@@ -15,6 +16,8 @@ Planned at: commit `{short hash}`, {YYYY-MM-DD}
 > - **bug fix** puts right code that breaks what a slice doc, the project brief or a decision says. "Contract part it builds" quotes the line the code breaks. Step 1 adds a failing test that shows the bug, and that test is the scenario check.
 > - **refactor** changes how code is laid out, not what it does. "Contract part it builds" and "Scenario checks" read "None: refactor. Every existing test still passes, unedited."
 > - **spike** answers one question that only code can answer, and its code is thrown away. "Goal" holds the question and what depends on the answer. Leave out "Contract part it builds", "Scenario checks", "Core protections" and "Notes for maintainers". Its only accept checks are: the question is answered, what was run shows the answer, and the work is committed on this branch. Say so to the executor: "Do not push this branch. It is never merged. Report the answer, and what you ran that shows it."
+
+> **Executor** says which kind of agent builds this. Write "standard" unless the work needs judgment that no check can settle, such as "strong: the first screen of its kind, with no design to copy". Make the task card as exact as you can first: a picture to match, or sizes, spacing, wording and states that are written down, leave less to judge.
 
 **To the executor.** Everything you need is in this file and the files it names. Work through the steps in order. After each step, run its check and compare the result with the expected one before you go on. If a stop condition happens, stop and hand back; do not improvise.
 
@@ -123,7 +126,7 @@ All must pass before the pull request is opened:
 - [ ] For a bug fix: the failing test came first, and the fix does not edit it
 - [ ] {Any check specific to this task card}
 
-When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, the result of each check, and any problem you found outside this task card, which you did not fix. Do not open the pull request or merge; the lead agent does that after a fresh review.
+When every accept check passes, commit your work on the task-card branch and report back to the lead agent: what you did, the result of each check, anything you are unsure about, and any problem you found outside this task card, which you did not fix. Do not open the pull request or merge; the lead agent does that after a fresh review.
 
 ## Stop conditions
 

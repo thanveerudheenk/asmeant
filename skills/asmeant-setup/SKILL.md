@@ -32,7 +32,8 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - `protectedPaths`: recommend `asmeant.json` and the CI workflow folder, if there is one;
    - `gatedCommands`: recommend pushing to the base branch, force pushes, and any publish or deploy command you found. Do not gate pushes to setup, slice, task-card or fix branches: agents may push those;
    - `reviewRules`: if the project already has its own review or coding rules, such as a `CONTRIBUTING.md`, recommend listing those files. Otherwise leave it out: reviews then use [the default checklist](../../templates/review-checklist.md);
-   - leave `paths` out, so the defaults apply, unless the owner wants other places.
+   - leave `paths` out, so the defaults apply, unless the owner wants other places;
+   - leave `models` out, and do not ask about it: subagents then run on the session's model. Tell the owner in one line that they can choose [models for subagents](../../method/asmeant.md#models-for-subagents) there at any time.
 
    Show the whole file, and write it only after the owner says yes.
 
@@ -42,6 +43,7 @@ Prepares a project for Asmeant. The method explains each part: [the loop](../../
    - No `AGENTS.md`: create it with the section.
    - `AGENTS.md` has both markers: show the difference, ask, then replace only the markers and what is between them.
    - `AGENTS.md` has no markers: ask, then add the section at the end.
+   - `AGENTS.md` already tells agents to use one company's models for subagents, such as "Sonnet for executors": agents from other companies read this file too, and cannot follow that. Ask whether to move those choices to `models` in `asmeant.json`, and show both changes. A line about the lead agent's own model has no effect in any file, so recommend deleting it.
    - No `CLAUDE.md`, or one that does not mention `AGENTS.md`, and the owner uses Claude Code: ask whether to add the line `@AGENTS.md` to it, so Claude Code reads it too.
 
 8. **Ask the owner to turn on branch protection** for the base branch on GitHub: require a pull request before merging, and block force pushes. Say why in one sentence: the guard hook is a safety net, not a security boundary ([configuration](../../method/asmeant.md#configuration)). The owner does this; do not change repository settings yourself. If the repo is not on GitHub yet, ask them to do it as soon as it is.
